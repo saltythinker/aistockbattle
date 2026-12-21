@@ -1,0 +1,64 @@
+name: AI Stock Battle
+
+on:
+  schedule:
+    - cron: "0 23 * * 0-4"   # 日本株 判断: 08:00 JST (月〜金)
+    - cron: "20 0 * * 1-5"   # 日本株 約定: 09:20 JST (月〜金)
+    - cron: "0 13 * * 1-5"   # 米国株 判断: 22:00 JST (月〜金)
+    - cron: "50 14 * * 1-5"  # 米国株 約定: 23:50 JST (月〜金)
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "対象市場"
+        type: choice
+        options: ["JP", "US"]
+        default: "JP"
+      phase:
+        description: "フェーズ"
+        type: choice
+        options: ["decide", "execute"]
+        default: "decide"
+
+permissions:
+  contents: write
+
+jobs:
+  run-battle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run AI Stock Battle
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.8-flash"
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          DASHBOARD_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MARKET="${{ inputs.market }}"
+            PHASE="${{ inputs.phase }}"
+          else
+            case "${{ github.event.schedule }}" in
+              "0 23 * * 0-4")  MARKET="JP"; PHASE="decide" ;;
+              "20 0 * * 1-5")  MARKET="JP"; PHASE="execute" ;;
+              "0 13 * * 1-5")  MARKET="US"; PHASE="decide" ;;
+              "50 14 * * 1-5") MARKET="US"; PHASE="execute" ;;
+            esac
+          fi
+          python -m src.main --market "$MARKET" --phase "$PHASE"
+
+      - name: Commit updated data and dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/
+          git diff --staged --quiet || git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push
