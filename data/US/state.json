@@ -1,0 +1,155 @@
+{
+  "last_executed_date": "2026-12-21",
+  "trading_days": 1,
+  "portfolios": {
+    "technical": {
+      "cash": 490.4852552700015,
+      "positions": {
+        "PLTR": {
+          "qty": 9.689,
+          "avg_cost": 206.42,
+          "buy_date": "2026-12-21",
+          "buy_reason": "全移動平均上回りMACD強気、相対的高出来高で上昇継続を期待。"
+        },
+        "META": {
+          "qty": 2.7583,
+          "avg_cost": 725.08,
+          "buy_date": "2026-12-21",
+          "buy_reason": "全SMAプラス圏でMACD強いモメンタム、出来高伴う上昇トレンド。"
+        },
+        "TSLA": {
+          "qty": 4.9811,
+          "avg_cost": 401.52,
+          "buy_date": "2026-12-21",
+          "buy_reason": "全SMA上抜けでMACDプラス、RSI56台と過熱感なく上昇余地。"
+        },
+        "GOOGL": {
+          "qty": 6.7921,
+          "avg_cost": 294.46,
+          "buy_date": "2026-12-21",
+          "buy_reason": "出来高比最高水準で急伸、短期中期SMA上抜けMACDプラス転換。"
+        },
+        "AMZN": {
+          "qty": 5.5958,
+          "avg_cost": 268.06,
+          "buy_date": "2026-12-21",
+          "buy_reason": "移動平均パーフェクトオーダー形成、RSI適正水準でバンド上抜け。"
+        }
+      }
+    },
+    "news_event": {
+      "cash": 1992.030450420001,
+      "positions": {
+        "GOOGL": {
+          "qty": 10.1881,
+          "avg_cost": 294.46,
+          "buy_date": "2026-12-21",
+          "buy_reason": "新AIモデルGemini Helium発表による強いモメンタムを評価。"
+        },
+        "AMZN": {
+          "qty": 11.1915,
+          "avg_cost": 268.06,
+          "buy_date": "2026-12-21",
+          "buy_reason": "原子力エネルギーへの投資とAIショッピング提携の材料インパクト大。"
+        },
+        "META": {
+          "qty": 2.7583,
+          "avg_cost": 725.08,
+          "buy_date": "2026-12-21",
+          "buy_reason": "RBCによる推奨とAI動画ツールの評価上昇を材料視。"
+        }
+      }
+    },
+    "momentum": {
+      "cash": 990.9686186500012,
+      "positions": {
+        "PLTR": {
+          "qty": 14.5335,
+          "avg_cost": 206.42,
+          "buy_date": "2026-12-21",
+          "buy_reason": "高値圏かつ直近のモメンタムが非常に強く、出来高も増加傾向。"
+        },
+        "META": {
+          "qty": 4.1375,
+          "avg_cost": 725.08,
+          "buy_date": "2026-12-21",
+          "buy_reason": "高値圏に近く、20日モメンタムが良好でトレンドが継続している。"
+        },
+        "AVGO": {
+          "qty": 7.6181,
+          "avg_cost": 393.8,
+          "buy_date": "2026-12-21",
+          "buy_reason": "高値圏にあり、安定した上昇トレンドと出来高の裏付けがある。"
+        }
+      }
+    },
+    "contrarian": {
+      "cash": 4994.997740743001,
+      "positions": {
+        "CRM": {
+          "qty": 15.6534,
+          "avg_cost": 159.71,
+          "buy_date": "2026-12-21",
+          "buy_reason": "RSIが24.3と売られすぎており自律反発を狙う"
+        },
+        "MSTR": {
+          "qty": 42.7131,
+          "avg_cost": 58.53,
+          "buy_date": "2026-12-21",
+          "buy_reason": "25日線乖離が-19%と大きく売られすぎ水準にあるため"
+        }
+      }
+    },
+    "sentiment": {
+      "cash": 4994.988678690001,
+      "positions": {
+        "META": {
+          "qty": 3.4479,
+          "avg_cost": 725.08,
+          "buy_date": "2026-12-21",
+          "buy_reason": "RBCの推奨やAIビデオツールへの熱狂的な話題を受けて買い"
+        },
+        "AMZN": {
+          "qty": 9.3263,
+          "avg_cost": 268.06,
+          "buy_date": "2026-12-21",
+          "buy_reason": "大規模な原子力エネルギー契約とAIショッピングの話題性を評価"
+        }
+      }
+    },
+    "index": {
+      "cash": 90.0966846880001,
+      "positions": {
+        "SPY": {
+          "qty": 13.5368,
+          "avg_cost": 731.34,
+          "buy_date": "2026-12-21",
+          "buy_reason": "初日一括購入"
+        }
+      }
+    },
+    "random": {
+      "cash": 991.0355555200013,
+      "positions": {
+        "GOOGL": {
+          "qty": 10.1881,
+          "avg_cost": 294.46,
+          "buy_date": "2026-12-21",
+          "buy_reason": "ランダム購入"
+        },
+        "MU": {
+          "qty": 3.7334,
+          "avg_cost": 803.55,
+          "buy_date": "2026-12-21",
+          "buy_reason": "ランダム購入"
+        },
+        "UBER": {
+          "qty": 49.7678,
+          "avg_cost": 60.28,
+          "buy_date": "2026-12-21",
+          "buy_reason": "ランダム購入"
+        }
+      }
+    }
+  }
+}
