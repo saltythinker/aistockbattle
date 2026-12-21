@@ -2,14 +2,21 @@ name: AI Stock Battle
 
 on:
   schedule:
-    # 日本株：1日3セッション（寄り後 09:15 / 後場寄り 12:40 / 引け前 15:05 JST）
+    # 日本株：取引時間中 1時間おき・計6回（09:15 / 10:15 / 11:15 / 12:45 / 13:45 / 15:15 JST）
     - cron: "15 0 * * 1-5"
-    - cron: "40 3 * * 1-5"
-    - cron: "5 6 * * 1-5"
-    # 米国株：1日3セッション・冬時間基準（寄り後 23:45 / 場中 02:30 / 引け前 05:40 JST）
+    - cron: "15 1 * * 1-5"
+    - cron: "15 2 * * 1-5"
+    - cron: "45 3 * * 1-5"
+    - cron: "45 4 * * 1-5"
+    - cron: "15 6 * * 1-5"
+    # 米国株：取引時間中 1時間おき・計7回・冬時間基準（23:45 / 00:45 / 01:45 / 02:45 / 03:45 / 04:45 / 05:45 JST）
     - cron: "45 14 * * 1-5"
-    - cron: "30 17 * * 1-5"
-    - cron: "40 20 * * 1-5"
+    - cron: "45 15 * * 1-5"
+    - cron: "45 16 * * 1-5"
+    - cron: "45 17 * * 1-5"
+    - cron: "45 18 * * 1-5"
+    - cron: "45 19 * * 1-5"
+    - cron: "45 20 * * 1-5"
   workflow_dispatch:
     inputs:
       market:
@@ -52,11 +59,18 @@ jobs:
           else
             case "${{ github.event.schedule }}" in
               "15 0 * * 1-5")  MARKET="JP"; SESSION="open" ;;
-              "40 3 * * 1-5")  MARKET="JP"; SESSION="mid" ;;
-              "5 6 * * 1-5")   MARKET="JP"; SESSION="close" ;;
+              "15 1 * * 1-5")  MARKET="JP"; SESSION="mid" ;;
+              "15 2 * * 1-5")  MARKET="JP"; SESSION="mid" ;;
+              "45 3 * * 1-5")  MARKET="JP"; SESSION="mid" ;;
+              "45 4 * * 1-5")  MARKET="JP"; SESSION="mid" ;;
+              "15 6 * * 1-5")  MARKET="JP"; SESSION="close" ;;
               "45 14 * * 1-5") MARKET="US"; SESSION="open" ;;
-              "30 17 * * 1-5") MARKET="US"; SESSION="mid" ;;
-              "40 20 * * 1-5") MARKET="US"; SESSION="close" ;;
+              "45 15 * * 1-5") MARKET="US"; SESSION="mid" ;;
+              "45 16 * * 1-5") MARKET="US"; SESSION="mid" ;;
+              "45 17 * * 1-5") MARKET="US"; SESSION="mid" ;;
+              "45 18 * * 1-5") MARKET="US"; SESSION="mid" ;;
+              "45 19 * * 1-5") MARKET="US"; SESSION="mid" ;;
+              "45 20 * * 1-5") MARKET="US"; SESSION="close" ;;
             esac
             python -u -m src.main --market "$MARKET" --session "$SESSION"
           fi
@@ -66,5 +80,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ docs/
+          git diff --staged --quiet || git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push
           git diff --staged --quiet || git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
           git push
