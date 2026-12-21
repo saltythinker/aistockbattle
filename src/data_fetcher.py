@@ -1,9 +1,15 @@
 from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import socket
 import urllib.parse
+import urllib.request
 import feedparser
 import numpy as np
 import pandas as pd
 import yfinance as yf
+
+# すべてのソケット通信に10秒の上限を設定（無限待機を防止）
+socket.setdefaulttimeout(10)
 
 
 def _extract_ticker_df(raw: pd.DataFrame, ticker: str, single: bool) -> pd.DataFrame:
@@ -27,6 +33,7 @@ def _calc_rsi(series: pd.Series, period: int = 14) -> float:
 
 
 def fetch_market_snapshot(tickers: list[str], benchmark: str) -> dict:
+    print(f"[data] Fetching price data for {len(tickers)} tickers...", flush=True)
     all_symbols = list(dict.fromkeys(tickers + [benchmark, "^VIX"]))
     raw = yf.download(
         all_symbols,
@@ -34,7 +41,8 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str) -> dict:
         interval="1d",
         auto_adjust=True,
         group_by="ticker",
-        threads=True,
+        threads=False,
+        timeout=15,
         progress=False,
     )
     single = len(all_symbols) == 1
@@ -83,6 +91,7 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str) -> dict:
     vix_close = metrics.get("^VIX", {}).get("close", 20.0)
     bench_info = metrics.get(benchmark, {})
     stock_metrics = {t: metrics[t] for t in tickers if t in metrics}
+    print(f"[data] Price data ready: {len(stock_metrics)} tickers (latest={bench_info.get('date')})", flush=True)
     return {
         "benchmark": benchmark,
         "benchmark_data": bench_info,
@@ -91,32 +100,39 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str) -> dict:
     }
 
 
+def _fetch_single_news(ticker: str, market: str, hl: str, gl: str, ceid: str) -> tuple[str, list[str]]:
+    titles: list[str] = []
+    # Google News RSSをタイムアウト6秒付きで取得
+    try:
+        q = f"{ticker.replace('.T', '')} 株" if market == "JP" else f"{ticker} stock"
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:2d&hl={hl}&gl={gl}&ceid={ceid}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as res:
+            feed = feedparser.parse(res.read())
+        for entry in feed.entries[:5]:
+            title = getattr(entry, "title", "").strip()
+            if title and title not in titles:
+                titles.append(title)
+    except Exception:
+        pass
+    return ticker, titles[:5]
+
+
 def fetch_news_bundle(tickers: list[str], market: str) -> dict[str, list[str]]:
-    """yfinanceニュース + Google News RSSから直近ヘッドラインを取得"""
+    """Google News RSSから並列＆タイムアウト付きで直近ヘッドラインを取得"""
+    print(f"[data] Fetching news for {len(tickers)} tickers...", flush=True)
     news_map: dict[str, list[str]] = {}
     hl, gl, ceid = ("ja", "JP", "JP:ja") if market == "JP" else ("en-US", "US", "US:en")
 
-    for t in tickers:
-        titles: list[str] = []
-        try:
-            for item in (yf.Ticker(t).news or [])[:3]:
-                content = item.get("content", item)
-                title = content.get("title")
-                if title:
-                    titles.append(title.strip())
-        except Exception:
-            pass
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        futures = [executor.submit(_fetch_single_news, t, market, hl, gl, ceid) for t in tickers]
+        for fut in as_completed(futures, timeout=45):
+            try:
+                t, titles = fut.result(timeout=8)
+                if titles:
+                    news_map[t] = titles
+            except Exception:
+                pass
 
-        try:
-            q = f"{t.replace('.T', '')} 株" if market == "JP" else f"{t} stock"
-            url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:2d&hl={hl}&gl={gl}&ceid={ceid}"
-            feed = feedparser.parse(url)
-            for entry in feed.entries[:4]:
-                if entry.title not in titles:
-                    titles.append(entry.title.strip())
-        except Exception:
-            pass
-
-        if titles:
-            news_map[t] = titles[:5]
+    print(f"[data] News ready: {len(news_map)} tickers", flush=True)
     return news_map
