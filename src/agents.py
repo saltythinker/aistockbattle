@@ -96,14 +96,14 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
     global _ACTIVE_MODEL
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-    # 混雑(503/429)時は安定・高速なモデルへ自動切り替え
-    base_models = [primary, "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+    # 混雑時は安定提供モデル(3.5-flash-lite / 2.5-flash-lite)へ自動切り替え
+    base_models = [primary, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.6-flash"]
     models = list(dict.fromkeys(([_ACTIVE_MODEL] if _ACTIVE_MODEL else []) + base_models))
     prompt = json.dumps(user_payload, ensure_ascii=False)
 
     last_err = None
-    for model_id in models:
-        for attempt in range(2):
+    for round_idx in range(2):
+        for model_id in models:
             try:
                 resp = client.models.generate_content(
                     model=model_id,
@@ -120,8 +120,10 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
                 return schema_cls.model_validate_json(resp.text)
             except Exception as e:
                 last_err = e
-                print(f"  -> Retry {model_id} (attempt {attempt + 1}): {e}", flush=True)
-                time.sleep(3 if attempt == 0 else 1)
+                print(f"  -> Retry {model_id} (round {round_idx + 1}): {e}", flush=True)
+                time.sleep(3)
+        if round_idx == 0:
+            time.sleep(10)
     raise RuntimeError(f"Gemini API call failed: {last_err}")
 
 def reflect_on_loss(
