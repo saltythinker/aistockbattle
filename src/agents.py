@@ -89,30 +89,40 @@ def _portfolio_summary(portfolio: dict, prices: dict[str, float]) -> dict:
     }
 
 
+_ACTIVE_MODEL: str | None = None
+
+
 def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
+    global _ACTIVE_MODEL
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    model_id = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+    primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+    # 混雑(503/429)時は安定・高速なモデルへ自動切り替え
+    base_models = [primary, "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+    models = list(dict.fromkeys(([_ACTIVE_MODEL] if _ACTIVE_MODEL else []) + base_models))
     prompt = json.dumps(user_payload, ensure_ascii=False)
 
     last_err = None
-    for attempt in range(3):
-        try:
-            resp = client.models.generate_content(
-                model=model_id,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_prompt,
-                    temperature=0.2,
-                    response_mime_type="application/json",
-                    response_schema=schema_cls,
-                ),
-            )
-            return schema_cls.model_validate_json(resp.text)
-        except Exception as e:
-            last_err = e
-            time.sleep(4 * (attempt + 1))
+    for model_id in models:
+        for attempt in range(2):
+            try:
+                resp = client.models.generate_content(
+                    model=model_id,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt,
+                        temperature=0.2,
+                        response_mime_type="application/json",
+                        response_schema=schema_cls,
+                    ),
+                )
+                _ACTIVE_MODEL = model_id
+                print(f"  -> OK ({model_id})", flush=True)
+                return schema_cls.model_validate_json(resp.text)
+            except Exception as e:
+                last_err = e
+                print(f"  -> Retry {model_id} (attempt {attempt + 1}): {e}", flush=True)
+                time.sleep(3 if attempt == 0 else 1)
     raise RuntimeError(f"Gemini API call failed: {last_err}")
-
 
 def reflect_on_loss(
     agent_id: str,
