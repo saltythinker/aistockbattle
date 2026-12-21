@@ -2,10 +2,14 @@ name: AI Stock Battle
 
 on:
   schedule:
-    - cron: "0 23 * * 0-4"   # 日本株 判断: 08:00 JST (月〜金)
-    - cron: "20 0 * * 1-5"   # 日本株 約定: 09:20 JST (月〜金)
-    - cron: "0 13 * * 1-5"   # 米国株 判断: 22:00 JST (月〜金)
-    - cron: "50 14 * * 1-5"  # 米国株 約定: 23:50 JST (月〜金)
+    # 日本株：1日3セッション（寄り後 09:15 / 後場寄り 12:40 / 引け前 15:05 JST）
+    - cron: "15 0 * * 1-5"
+    - cron: "40 3 * * 1-5"
+    - cron: "5 6 * * 1-5"
+    # 米国株：1日3セッション・冬時間基準（寄り後 23:45 / 場中 02:30 / 引け前 05:40 JST）
+    - cron: "45 14 * * 1-5"
+    - cron: "30 17 * * 1-5"
+    - cron: "40 20 * * 1-5"
   workflow_dispatch:
     inputs:
       market:
@@ -13,11 +17,11 @@ on:
         type: choice
         options: ["JP", "US"]
         default: "JP"
-      phase:
-        description: "フェーズ"
+      session:
+        description: "セッション種別"
         type: choice
-        options: ["decide", "execute"]
-        default: "decide"
+        options: ["open", "mid", "close"]
+        default: "mid"
 
 permissions:
   contents: write
@@ -44,17 +48,18 @@ jobs:
           DASHBOARD_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            MARKET="${{ inputs.market }}"
-            PHASE="${{ inputs.phase }}"
+            python -u -m src.main --market "${{ inputs.market }}" --session "${{ inputs.session }}" --force
           else
             case "${{ github.event.schedule }}" in
-              "0 23 * * 0-4")  MARKET="JP"; PHASE="decide" ;;
-              "20 0 * * 1-5")  MARKET="JP"; PHASE="execute" ;;
-              "0 13 * * 1-5")  MARKET="US"; PHASE="decide" ;;
-              "50 14 * * 1-5") MARKET="US"; PHASE="execute" ;;
+              "15 0 * * 1-5")  MARKET="JP"; SESSION="open" ;;
+              "40 3 * * 1-5")  MARKET="JP"; SESSION="mid" ;;
+              "5 6 * * 1-5")   MARKET="JP"; SESSION="close" ;;
+              "45 14 * * 1-5") MARKET="US"; SESSION="open" ;;
+              "30 17 * * 1-5") MARKET="US"; SESSION="mid" ;;
+              "40 20 * * 1-5") MARKET="US"; SESSION="close" ;;
             esac
+            python -u -m src.main --market "$MARKET" --session "$SESSION"
           fi
-          python -u -m src.main --market "$MARKET" --phase "$PHASE"
 
       - name: Commit updated data and dashboard
         run: |
