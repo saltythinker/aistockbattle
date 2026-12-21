@@ -34,18 +34,25 @@ def main() -> None:
         news_map = fetch_news_bundle(universe["tickers"], args.market)
         decisions = {}
         for aid in AGENT_IDS:
-            print(f"[{args.market}] Deciding for {aid}...")
-            decisions[aid] = decide_for_agent(
-                aid,
-                args.market,
-                snapshot,
-                news_map,
-                state["portfolios"][aid],
-                rules,
-                past_lessons=lessons.get(aid, []),
-            )
+            print(f"[{args.market}] Deciding for {aid}...", flush=True)
+            try:
+                decisions[aid] = decide_for_agent(
+                    aid,
+                    args.market,
+                    snapshot,
+                    news_map,
+                    state["portfolios"][aid],
+                    rules,
+                    past_lessons=lessons.get(aid, []),
+                )
+            except Exception as e:
+                print(f"[{args.market}] WARN {aid} skipped due to API error: {e}", flush=True)
+                decisions[aid] = {
+                    "market_view": "API一時混雑のため本日は静観（ホールド）。",
+                    "orders": [],
+                }
             if aid not in ("index", "random"):
-                time.sleep(2)
+                time.sleep(5)
         save_pending_orders(args.market, decisions)
     else:
         result = execute_pending_orders(args.market, state, snapshot, rules)
@@ -53,12 +60,15 @@ def main() -> None:
             new_lessons = []
             for lt in result["loss_trades"]:
                 aid = lt["agent"]
-                print(f"[{args.market}] Reflecting on loss for {aid} ({lt['ticker']})...")
-                item = reflect_on_loss(aid, args.market, lt, lessons.get(aid, []))
-                lessons.setdefault(aid, []).append(item)
-                lessons[aid] = lessons[aid][-10:]
-                new_lessons.append(item)
-                time.sleep(2)
+                print(f"[{args.market}] Reflecting on loss for {aid} ({lt['ticker']})...", flush=True)
+                try:
+                    item = reflect_on_loss(aid, args.market, lt, lessons.get(aid, []))
+                    lessons.setdefault(aid, []).append(item)
+                    lessons[aid] = lessons[aid][-10:]
+                    new_lessons.append(item)
+                except Exception as e:
+                    print(f"[{args.market}] WARN reflection skipped for {aid}: {e}", flush=True)
+                time.sleep(5)
             if new_lessons:
                 save_lessons(args.market, lessons)
 
