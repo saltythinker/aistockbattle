@@ -25,6 +25,7 @@ permissions:
 jobs:
   run-battle:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +54,7 @@ jobs:
               "50 14 * * 1-5") MARKET="US"; PHASE="execute" ;;
             esac
           fi
-          python -m src.main --market "$MARKET" --phase "$PHASE"
+          python -u -m src.main --market "$MARKET" --phase "$PHASE"
 
       - name: Commit updated data and dashboard
         run: |
