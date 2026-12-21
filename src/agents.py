@@ -90,20 +90,30 @@ def _portfolio_summary(portfolio: dict, prices: dict[str, float]) -> dict:
 
 
 _ACTIVE_MODEL: str | None = None
+_SKIP_MODELS: set[str] = set()
 
 
 def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
     global _ACTIVE_MODEL
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-    # 混雑時は安定提供モデル(3.5-flash-lite / 2.5-flash-lite)へ自動切り替え
-    base_models = [primary, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.6-flash"]
-    models = list(dict.fromkeys(([_ACTIVE_MODEL] if _ACTIVE_MODEL else []) + base_models))
+    # 無料枠のある現役モデル群（上限到達・混雑時は別モデルへ自動切替）
+    base_models = [
+        "gemini-4-hydrogen",
+        "gemini-3.1-flash-lite",
+        primary,
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+    ]
+    ordered = list(dict.fromkeys(([_ACTIVE_MODEL] if _ACTIVE_MODEL else []) + base_models))
+    models = [m for m in ordered if m not in _SKIP_MODELS]
     prompt = json.dumps(user_payload, ensure_ascii=False)
 
     last_err = None
     for round_idx in range(2):
-        for model_id in models:
+        for model_id in list(models):
+            if model_id in _SKIP_MODELS:
+                continue
             try:
                 resp = client.models.generate_content(
                     model=model_id,
@@ -120,12 +130,16 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
                 return schema_cls.model_validate_json(resp.text)
             except Exception as e:
                 last_err = e
-                print(f"  -> Retry {model_id} (round {round_idx + 1}): {e}", flush=True)
-                time.sleep(3)
-        if round_idx == 0:
-            time.sleep(10)
+                msg = str(e)
+                print(f"  -> Skip/Retry {model_id}: {msg[:160]}", flush=True)
+                # 404や日次上限超過はその実行中は二度と叩かない
+                if "404" in msg or "per day" in msg or "RESOURCE_EXHAUSTED" in msg:
+                    _SKIP_MODELS.add(model_id)
+                else:
+                    time.sleep(3)
+        if round_idx == 0 and any(m not in _SKIP_MODELS for m in models):
+            time.sleep(8)
     raise RuntimeError(f"Gemini API call failed: {last_err}")
-
 def reflect_on_loss(
     agent_id: str,
     market: str,
