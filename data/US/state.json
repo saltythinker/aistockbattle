@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-22",
   "last_session_id": "2026-12-22_mid",
-  "last_checked_utc": "2026-12-22T18:22:00.304843+00:00",
+  "last_checked_utc": "2026-12-22T19:31:00.894640+00:00",
   "trading_days": 1,
   "last_prices": {
-    "NVDA": 134.79,
-    "AAPL": 341.37,
-    "MSFT": 457.47,
-    "AMZN": 271.11,
-    "GOOGL": 288.36,
-    "META": 733.63,
-    "AVGO": 386.04,
-    "AMD": 468.1,
-    "TSM": 343.04,
-    "MU": 766.84,
-    "TSLA": 389.94,
-    "PLTR": 205.07,
-    "APP": 495.18,
-    "COIN": 93.01,
-    "MSTR": 57.22,
-    "NFLX": 63.15,
-    "UBER": 60.66,
-    "SPOT": 621.14,
-    "ORCL": 116.67,
-    "CRM": 153.86,
-    "JPM": 305.97,
-    "GS": 806.75,
-    "V": 437.94,
-    "LLY": 1326.31,
-    "UNH": 344.88,
-    "WMT": 122.26,
-    "COST": 1042.74,
-    "XOM": 158.54,
-    "LMT": 614.08,
-    "BA": 161.12,
-    "SPY": 726.36
+    "NVDA": 135.38,
+    "AAPL": 341.6,
+    "MSFT": 457.51,
+    "AMZN": 271.73,
+    "GOOGL": 289.7,
+    "META": 732.14,
+    "AVGO": 387.86,
+    "AMD": 473.95,
+    "TSM": 346.0,
+    "MU": 772.04,
+    "TSLA": 392.07,
+    "PLTR": 205.29,
+    "APP": 494.3,
+    "COIN": 93.92,
+    "MSTR": 58.24,
+    "NFLX": 63.28,
+    "UBER": 61.12,
+    "SPOT": 617.8,
+    "ORCL": 117.45,
+    "CRM": 154.19,
+    "JPM": 307.3,
+    "GS": 811.04,
+    "V": 436.86,
+    "LLY": 1321.87,
+    "UNH": 344.86,
+    "WMT": 122.18,
+    "COST": 1042.27,
+    "XOM": 158.78,
+    "LMT": 615.93,
+    "BA": 161.22,
+    "SPY": 727.42
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -75,8 +75,8 @@
         }
       },
       "total_fees": 6.74,
-      "last_market_view": "半導体輸出規制と消費者信頼感低下で上値重い。保有株は維持し、年末商戦好調のVを分散組入れ。",
-      "last_model": "gemini-4-hydrogen+rss"
+      "last_market_view": "地政学リスクと金利懸念で上値が重い。保有銘柄はトレンド維持のため継続保有。",
+      "last_model": "gemini-3.1-flash-lite+rss"
     },
     "technical": {
       "cash": 5997.466562097,
@@ -103,8 +103,8 @@
         }
       },
       "total_fees": 5.97,
-      "last_market_view": "1時間足は反発基調で上昇トレンド銘柄が堅調。保有銘柄を維持しつつ、GC初動の好位置銘柄を選別買い。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "主要銘柄は強気トレンドを維持。保有銘柄はシナリオ通り推移しており、ホールド継続が合理的と判断。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
       "cash": 7998.0344634289995,
@@ -121,8 +121,8 @@
         }
       },
       "total_fees": 3.01,
-      "last_market_view": "半導体規制法案の通過で関連株は軟調。新規の強い好材料が乏しいため、METAを保有継続し現金待機する。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "対中半導体規制の影響でハイテク株が軟調。METAはホールドしつつ、市場の過剰反応が落ち着くのを待つ。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
       "cash": 4000.279344071,
@@ -159,8 +159,8 @@
         }
       },
       "total_fees": 9.0,
-      "last_market_view": "保有3銘柄はいずれも場中プラス圏でモメンタム維持。他の新規候補に突出した優位性はなく、現状維持で様子見。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "主要銘柄は高値圏を維持しトレンドは継続中。保有銘柄の含み損は軽微であり、シナリオ崩れはないためホールドを継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
       "cash": 6797.982573392,
@@ -187,15 +187,15 @@
         }
       },
       "total_fees": 4.86,
-      "last_market_view": "VIXは17台で落ち着いているが売られすぎ銘柄は限定的。保有中のCRMとMSTRの反発待ちで様子見。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "主要銘柄は底堅いが、売られすぎ銘柄の反発は限定的。現行ポジションを維持し、様子見を継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "米半導体規制や格下げ懸念で市場は方向感乏しく混合。出来高急増もなく明確な資金流入が見られないため現金待機。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "市場は方向感に欠け、半導体関連の規制懸念とAIへの期待が交錯する様子見ムード。明確なトレンドが出るまで静観。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
       "cash": 90.10731730999942,
@@ -246,7 +246,7 @@
         }
       },
       "total_fees": 31.38,
-      "last_market_view": "ランダムに銘柄を入れ替え。",
+      "last_market_view": "ランダム判定：この時間は様子見。",
       "last_model": "rule"
     }
   }
