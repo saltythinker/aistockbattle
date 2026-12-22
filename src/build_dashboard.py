@@ -27,7 +27,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-  <h1>投資スタイル別AI 株式対決（反省学習つき・日米1ヶ月検証）</h1>
+  <h1>投資スタイル別AI 株式対決（毎時リアルタイム・日米1ヶ月検証）</h1>
   <div class="meta">最終更新: __UPDATED__</div>
 
   <div class="card">
@@ -41,13 +41,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   </div>
 
   <div class="grid">
-    <div class="card"><h2>日本株 AI反省ノート（自動学習ルール）</h2><table id="lesJP"><thead><tr><th>日付</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table></div>
-    <div class="card"><h2>米国株 AI反省ノート（自動学習ルール）</h2><table id="lesUS"><thead><tr><th>日付</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h2>日本株 AI反省ノート（自動学習ルール）</h2><table id="lesJP"><thead><tr><th>日時</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h2>米国株 AI反省ノート（自動学習ルール）</h2><table id="lesUS"><thead><tr><th>日時</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table></div>
   </div>
 
   <div class="grid">
-    <div class="card"><h2>日本株 最新売買ログ</h2><table id="logJP"><thead><tr><th>日付</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由</th></tr></thead><tbody></tbody></table></div>
-    <div class="card"><h2>米国株 最新売買ログ</h2><table id="logUS"><thead><tr><th>日付</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h2>日本株 最新売買ログ</h2><table id="logJP"><thead><tr><th>日時</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h2>米国株 最新売買ログ</h2><table id="logUS"><thead><tr><th>日時</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由</th></tr></thead><tbody></tbody></table></div>
   </div>
 
 <script>
@@ -89,12 +89,13 @@ document.querySelector("#rankTable tbody").innerHTML = rows.map((r, i) =>
         data: DATA[m].series[aid],
         borderColor: COLORS[idx % COLORS.length],
         tension: 0.2,
+        pointRadius: 2,
         spanGaps: true
       }))
     },
     options: {
       plugins: { legend: { labels: { color: "#cbd5e1" } } },
-      scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } }
+      scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { ticks: { color: "#94a3b8" } } }
     }
   });
   document.querySelector(`#les${m} tbody`).innerHTML = DATA[m].lessons.map(l =>
@@ -130,7 +131,7 @@ def build_dashboard() -> None:
     payload = {}
     for m in ["JP", "US"]:
         hist = _read_csv(Path("data") / m / "history.csv")
-        trades = _read_csv(Path("data") / m / "trades.csv")[-25:]
+        trades = _read_csv(Path("data") / m / "trades.csv")[-30:]
         lessons = _read_lessons(Path("data") / m / "lessons.json")
         dates = sorted({r["date"] for r in hist})
         series = {aid: [] for aid in AGENT_IDS}

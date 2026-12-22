@@ -24,9 +24,12 @@ def _pos_avg_cost(pos, fallback: float) -> float:
 def load_state(market: str, rules: dict) -> dict:
     path = _data_dir(market) / "state.json"
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.setdefault("last_session_id", None)
+        return data
     return {
         "last_executed_date": None,
+        "last_session_id": None,
         "trading_days": 0,
         "portfolios": {
             aid: {"cash": rules["initial_cash"], "positions": {}}
@@ -54,12 +57,6 @@ def save_lessons(market: str, lessons: dict[str, list[dict]]) -> None:
     )
 
 
-def save_pending_orders(market: str, decisions: dict) -> None:
-    (_data_dir(market) / "pending_orders.json").write_text(
-        json.dumps(decisions, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-
 def _append_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
     if not rows:
         return
@@ -71,26 +68,23 @@ def _append_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def record_eod_valuation(market: str, state: dict, snapshot: dict, rules: dict) -> list[dict]:
-    """確定終値でNAV履歴を更新し、最新リターン順位リストを返す"""
-    bench_date = snapshot["benchmark_data"].get("date")
-    if not bench_date or state["trading_days"] == 0:
-        return []
-    prices = {t: d["close"] for t, d in snapshot["stocks"].items()}
-    prices[snapshot["benchmark"]] = snapshot["benchmark_data"].get("close", 0.0)
+def record_valuation(market: str, state: dict, snapshot: dict, rules: dict, stamp: str) -> list[dict]:
+    """現在値でNAV履歴を更新し、最新リターン順位リストを返す"""
+    prices = {t: d["price"] for t, d in snapshot["stocks"].items()}
+    prices[snapshot["benchmark"]] = snapshot["benchmark_data"].get("price", 0.0)
 
     hist_path = _data_dir(market) / "history.csv"
     existing_rows = []
     if hist_path.exists():
         with hist_path.open("r", encoding="utf-8") as f:
-            existing_rows = [r for r in csv.DictReader(f) if r["date"] != bench_date]
+            existing_rows = [r for r in csv.DictReader(f) if r["date"] != stamp]
 
     new_rows = []
     for aid, pf in state["portfolios"].items():
         nav = pf["cash"] + sum(_pos_qty(pos) * prices.get(t, 0.0) for t, pos in pf["positions"].items())
         ret_pct = (nav / rules["initial_cash"] - 1) * 100
         new_rows.append({
-            "date": bench_date,
+            "date": stamp,
             "agent": aid,
             "nav": round(nav, 2),
             "return_pct": round(ret_pct, 2),
@@ -107,25 +101,21 @@ def record_eod_valuation(market: str, state: dict, snapshot: dict, rules: dict) 
     return sorted(new_rows, key=lambda x: x["return_pct"], reverse=True)
 
 
-def execute_pending_orders(market: str, state: dict, snapshot: dict, rules: dict) -> dict:
-    """当日寄付(Open)で約定処理。損失トレードと通知用サマリーを返す"""
-    pending_path = _data_dir(market) / "pending_orders.json"
-    if not pending_path.exists():
-        print(f"[{market}] No pending orders found.")
-        return {"executed": False}
+def execute_live_decisions(
+    market: str,
+    state: dict,
+    snapshot: dict,
+    rules: dict,
+    decisions: dict,
+    session: str,
+) -> dict:
+    """場中の現在値(成行)で即時約定し、損益・反省キュー・順位を返す"""
+    now_local = datetime.now(ZoneInfo(rules["timezone"]))
+    today_local = str(now_local.date())
+    stamp = now_local.strftime("%Y-%m-%d %H:%M")
 
-    today_local = str(datetime.now(ZoneInfo(rules["timezone"])).date())
-    bench_date = snapshot["benchmark_data"].get("date")
-    if bench_date != today_local:
-        print(f"[{market}] Market closed or not updated (latest={bench_date}, today={today_local}). Skip.")
-        return {"executed": False}
-    if state["last_executed_date"] == today_local:
-        print(f"[{market}] Already executed for {today_local}. Skip.")
-        return {"executed": False}
-
-    decisions = json.loads(pending_path.read_text(encoding="utf-8"))
-    open_prices = {t: d["open"] for t, d in snapshot["stocks"].items()}
-    open_prices[snapshot["benchmark"]] = snapshot["benchmark_data"].get("open", 0.0)
+    cur_prices = {t: d["price"] for t, d in snapshot["stocks"].items()}
+    cur_prices[snapshot["benchmark"]] = snapshot["benchmark_data"].get("price", 0.0)
 
     fee_rate = rules["fee_rate"]
     trade_rows: list[dict] = []
@@ -140,7 +130,7 @@ def execute_pending_orders(market: str, state: dict, snapshot: dict, rules: dict
             t = o.get("ticker")
             pos = pf["positions"].get(t)
             qty = _pos_qty(pos) if pos else 0.0
-            price = open_prices.get(t, 0.0)
+            price = cur_prices.get(t, 0.0)
             if qty > 0 and price > 0:
                 avg_cost = _pos_avg_cost(pos, price)
                 buy_reason = pos.get("buy_reason", "") if isinstance(pos, dict) else ""
@@ -153,21 +143,21 @@ def execute_pending_orders(market: str, state: dict, snapshot: dict, rules: dict
                 pf["cash"] += proceeds
                 del pf["positions"][t]
                 trade_rows.append({
-                    "date": today_local, "agent": aid, "action": "SELL", "ticker": t,
+                    "date": stamp, "agent": aid, "action": "SELL", "ticker": t,
                     "qty": round(qty, 4), "price": price, "pnl_pct": pnl_pct,
                     "reason": o.get("reason", ""), "market_view": dec.get("market_view", ""),
                 })
                 if pnl_pct < 0 and aid not in ("index", "random"):
                     loss_trades.append({
-                        "agent": aid, "ticker": t, "buy_date": buy_date, "sell_date": today_local,
+                        "agent": aid, "ticker": t, "buy_date": buy_date, "sell_date": stamp,
                         "buy_price": avg_cost, "sell_price": price, "pnl_pct": pnl_pct,
                         "buy_reason": buy_reason, "sell_reason": o.get("reason", ""),
                     })
 
-        nav = pf["cash"] + sum(_pos_qty(p) * open_prices.get(t, 0.0) for t, p in pf["positions"].items())
+        nav = pf["cash"] + sum(_pos_qty(p) * cur_prices.get(t, 0.0) for t, p in pf["positions"].items())
         for o in [x for x in orders if x.get("action") == "BUY"]:
             t = o.get("ticker")
-            price = open_prices.get(t, 0.0)
+            price = cur_prices.get(t, 0.0)
             if not t or price <= 0:
                 continue
             if t not in pf["positions"] and len(pf["positions"]) >= rules["max_positions"]:
@@ -196,28 +186,30 @@ def execute_pending_orders(market: str, state: dict, snapshot: dict, rules: dict
             pf["positions"][t] = {
                 "qty": new_qty,
                 "avg_cost": new_avg,
-                "buy_date": old_pos.get("buy_date", today_local) if isinstance(old_pos, dict) else today_local,
+                "buy_date": old_pos.get("buy_date", stamp) if isinstance(old_pos, dict) else stamp,
                 "buy_reason": o.get("reason", ""),
             }
             trade_rows.append({
-                "date": today_local, "agent": aid, "action": "BUY", "ticker": t,
+                "date": stamp, "agent": aid, "action": "BUY", "ticker": t,
                 "qty": qty, "price": price, "pnl_pct": "",
                 "reason": o.get("reason", ""), "market_view": dec.get("market_view", ""),
             })
 
+    if state["last_executed_date"] != today_local:
+        state["trading_days"] += 1
     state["last_executed_date"] = today_local
-    state["trading_days"] += 1
+    state["last_session_id"] = f"{today_local}_{session}"
     save_state(market, state)
+
     _append_csv(
         _data_dir(market) / "trades.csv",
         ["date", "agent", "action", "ticker", "qty", "price", "pnl_pct", "reason", "market_view"],
         trade_rows,
     )
-    ranking = record_eod_valuation(market, state, snapshot, rules)
-    pending_path.unlink(missing_ok=True)
+    ranking = record_valuation(market, state, snapshot, rules, stamp)
     return {
         "executed": True,
-        "date": today_local,
+        "stamp": stamp,
         "trade_rows": trade_rows,
         "loss_trades": loss_trades,
         "ranking": ranking,

@@ -2,19 +2,20 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
-from src.agents import AGENT_LABELS
+from src.agents import AGENT_LABELS, SESSION_LABELS
 
 
 def send_slack_report(
     market: str,
-    trade_date: str,
+    trade_stamp: str,
+    session: str,
     ranking: list[dict],
     trade_rows: list[dict],
     new_lessons: list[dict],
 ) -> None:
     webhook_url = os.getenv("SLACK_WEBHOOK_URL", "").strip()
     if not webhook_url:
-        print(f"[{market}] SLACK_WEBHOOK_URL is not set. Skip Slack notification.")
+        print(f"[{market}] SLACK_WEBHOOK_URL is not set. Skip Slack notification.", flush=True)
         return
 
     rank_lines = [
@@ -34,12 +35,17 @@ def send_slack_report(
             f"• [{name}] *{t['action']}* `{t['ticker']}` @ {t['price']}{pnl_str} — {t['reason']}"
         )
     if not trade_lines:
-        trade_lines = ["• 本日の売買なし（全AIホールド）"]
+        trade_lines = ["• この時間は売買なし（全AIホールド）"]
 
+    sess_name = SESSION_LABELS.get(session, session)
     blocks: list[dict] = [
         {
             "type": "header",
-            "text": {"type": "plain_text", "text": f"📊 AI株式対決 日次レポート [{market}市場 / {trade_date}]"},
+            "text": {"type": "plain_text", "text": f"📊 AI株式対決 [{market}市場 / {trade_stamp}]"},
+        },
+        {
+            "type": "context",
+            "elements": [{"type": "mrkdwn", "text": f"セッション: *{sess_name}*"}],
         },
         {
             "type": "section",
@@ -48,7 +54,7 @@ def send_slack_report(
         {"type": "divider"},
         {
             "type": "section",
-            "text": {"type": "mrkdwn", "text": "*📝 本日の約定*\n" + "\n".join(trade_lines[:20])},
+            "text": {"type": "mrkdwn", "text": "*📝 本セッションの約定*\n" + "\n".join(trade_lines[:20])},
         },
     ]
 
@@ -79,4 +85,4 @@ def send_slack_report(
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=15) as res:
-        print(f"[{market}] Slack notified. status={res.status}")
+        print(f"[{market}] Slack notified. status={res.status}", flush=True)

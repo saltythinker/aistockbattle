@@ -29,11 +29,17 @@ AGENT_LABELS = {
 }
 
 STYLE_PROFILES = {
-    "technical": "【純粋テクニカル分析】移動平均の並び・RSI・MACD・ボリンジャーバンド(bb_z)・出来高変化のみから機械的に売買判断せよ。",
-    "news_event": "【ニュース・イベントドリブン】決算、上方修正、提携、新製品、政策ニュース等の材料インパクトだけを重視して売買判断せよ。",
-    "momentum": "【モメンタム順張り】直近5日・20日の上昇率が高く、出来高増加かつ高値圏(dist_highが0に近い)の強い銘柄に順張りせよ。勢いが失速した保有株は速やかに損切り・利確せよ。",
-    "contrarian": "【コントラリアン逆張り】RSIが低く(35以下目安)、25日線乖離やBBが売られすぎ水準にある銘柄の自律反発を狙え。反発して過熱した保有株は利確せよ。",
+    "technical": "【純粋テクニカル分析】移動平均の並び・RSI・MACD・ボリンジャーバンド(bb_z)・出来高変化・直近1時間の値動きのみから機械的に売買判断せよ。",
+    "news_event": "【ニュース・イベントドリブン】決算、上方修正、提携、新製品、政策ニュース等の材料インパクトと市場の初動反応を重視して売買判断せよ。",
+    "momentum": "【モメンタム順張り】直近1時間・当日場中・5日・20日の上昇率が高く、出来高増加かつ高値圏(dist_highが0に近い)の強い銘柄に順張りせよ。勢いが失速した保有株は速やかに撤退せよ。",
+    "contrarian": "【コントラリアン逆張り】RSIが低く(35以下目安)、25日線乖離・BB・場中急落などで売られすぎ水準にある銘柄の自律反発を狙え。反発して過熱した保有株は利確せよ。",
     "sentiment": "【センチメント・群衆心理】話題量(mention_count)とヘッドラインの熱狂・楽観・悲観トーンを読み取り、資金が向かい始めた話題株を先回り買いし、過熱ピークやネガティブ炎上は回避・売却せよ。",
+}
+
+SESSION_LABELS = {
+    "open": "寄り付き直後（初動チェック）",
+    "mid": "場中・毎時セッション（トレンド確認・利確/損切り）",
+    "close": "大引け前セッション（引け前の最終調整・持ち越し判断）",
 }
 
 
@@ -51,7 +57,7 @@ class TradeDecision(BaseModel):
     market_view: str = Field(description="日本語で60文字以内の相場観")
     orders: list[OrderItem] = Field(
         default_factory=list,
-        description="実行する注文リスト。維持(ホールド)のみなら空リスト",
+        description="実行する注文リスト。明確な優位性がなければ無理に売買せず空リスト(ホールド)にすること",
     )
 
 
@@ -97,7 +103,7 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
     global _ACTIVE_MODEL
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-    # 無料枠のある現役モデル群（上限到達・混雑時は別モデルへ自動切替）
+    # 1時間おき（最大65〜75回/日）でも無料枠内で安定稼働するよう複数モデルへ自動分散・切替
     base_models = [
         "gemini-4-hydrogen",
         "gemini-3.1-flash-lite",
@@ -132,7 +138,6 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
                 last_err = e
                 msg = str(e)
                 print(f"  -> Skip/Retry {model_id}: {msg[:160]}", flush=True)
-                # 404や日次上限超過はその実行中は二度と叩かない
                 if "404" in msg or "per day" in msg or "RESOURCE_EXHAUSTED" in msg:
                     _SKIP_MODELS.add(model_id)
                 else:
@@ -140,6 +145,8 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
         if round_idx == 0 and any(m not in _SKIP_MODELS for m in models):
             time.sleep(8)
     raise RuntimeError(f"Gemini API call failed: {last_err}")
+
+
 def reflect_on_loss(
     agent_id: str,
     market: str,
@@ -188,12 +195,13 @@ def decide_for_agent(
     portfolio: dict,
     rules: dict,
     past_lessons: list[dict] | None = None,
+    session: str = "mid",
 ) -> dict:
     stocks = snapshot["stocks"]
-    prices = {t: d["close"] for t, d in stocks.items()}
+    prices = {t: d["price"] for t, d in stocks.items()}
     bench = snapshot["benchmark"]
     if snapshot["benchmark_data"]:
-        prices[bench] = snapshot["benchmark_data"].get("close", 0.0)
+        prices[bench] = snapshot["benchmark_data"].get("price", 0.0)
 
     if agent_id == "index":
         if bench not in portfolio["positions"]:
@@ -204,9 +212,12 @@ def decide_for_agent(
         return {"market_view": "インデックスをそのまま保有継続。", "orders": []}
 
     if agent_id == "random":
+        # 1時間おき（1日6〜7回）のため、各回25%の確率で動く自然な頻度に設定
+        held = list(portfolio["positions"].keys())
+        if held and random.random() < 0.75:
+            return {"market_view": "ランダム判定：この時間は様子見。", "orders": []}
         tickers = list(stocks.keys())
         orders = []
-        held = list(portfolio["positions"].keys())
         if len(held) >= 3:
             sell_t = random.choice(held)
             orders.append({"action": "SELL", "ticker": sell_t, "target_weight": 0.0, "reason": "ランダム売却"})
@@ -215,7 +226,7 @@ def decide_for_agent(
         need = max(1, 3 - len(held))
         for buy_t in random.sample(candidates, k=min(need, len(candidates))):
             orders.append({"action": "BUY", "ticker": buy_t, "target_weight": 0.30, "reason": "ランダム購入"})
-        return {"market_view": "完全ランダムに銘柄を入れ替え。", "orders": orders}
+        return {"market_view": "ランダムに銘柄を入れ替え。", "orders": orders}
 
     recent_rules = [l["rule"] for l in (past_lessons or [])[-5:]]
     lesson_block = ""
@@ -223,11 +234,15 @@ def decide_for_agent(
         joined = " / ".join(f"({i+1}) {r}" for i, r in enumerate(recent_rules))
         lesson_block = f" 【過去の損失から得た自分の教訓（必ず意識すること）】{joined}"
 
+    session_desc = SESSION_LABELS.get(session, "場中・毎時セッション")
     common_rule = (
-        f"あなたは1ヶ月間の株式投資対決({market}市場)に参戦中のプロAIトレーダーです。"
-        f"最大保有銘柄数は{rules['max_positions']}銘柄、1銘柄上限比率は{rules['max_weight']}です。"
-        "取引手数料(0.1%)がかかるため、優位性のない無駄な売買は避け、根拠が明確な時だけ注文してください。"
-        "保有中銘柄の含み損益(unrealized_pnl_pct)も踏まえ、売る場合はSELL、買う場合はBUYとtarget_weightを指定してください。"
+        f"あなたは1ヶ月間のリアルタイム株式投資対決({market}市場)に参戦中のプロAIトレーダーです。"
+        f"現在は【{session_desc}】で、取引時間中は1時間おき（毎時）に相場を確認し、その場の現在値で即時成行売買できます。"
+        f"最大保有銘柄数は{rules['max_positions']}銘柄、1銘柄上限比率は{rules['max_weight']}、売買手数料は片道0.1%です。"
+        "【重要・現実的な売買方針】無理に毎時間売買する必要はありません。"
+        "1時間ごとに常に取引機会があるため、自分のスタイルに合致する明確なエントリー機会・利確・損切りタイミングが来た時だけ注文し、"
+        "優位性が見当たらない時はためらわず『何もしない（ordersを空にしてホールド／現金待機）』を選んでください。"
+        "保有中銘柄の含み損益(unrealized_pnl_pct)と場中の値動き(intraday_ret, ret_1h)も踏まえて判断してください。"
         f"スタイル:{STYLE_PROFILES[agent_id]}{lesson_block}"
     )
     pf_info = _portfolio_summary(portfolio, prices)
@@ -242,11 +257,12 @@ def decide_for_agent(
         }
         filtered = {
             real_to_alias[t]: {
-                k: d[k] for k in ["ret_1d", "ret_5d", "rsi14", "sma5_diff", "sma25_diff", "sma75_diff", "macd_hist", "bb_z", "vol_ratio"]
+                k: d[k]
+                for k in ["intraday_ret", "ret_1h", "ret_1d", "ret_5d", "rsi14", "sma5_diff", "sma25_diff", "sma75_diff", "macd_hist", "bb_z", "vol_ratio"]
             }
             for t, d in stocks.items()
         }
-        dec: TradeDecision = _call_gemini(common_rule, {"portfolio": anon_pf, "technical_data": filtered}, TradeDecision)
+        dec: TradeDecision = _call_gemini(common_rule, {"session": session, "portfolio": anon_pf, "technical_data": filtered}, TradeDecision)
         restored = []
         for o in dec.orders:
             real_t = alias_to_real.get(o.ticker.strip())
@@ -258,28 +274,28 @@ def decide_for_agent(
 
     if agent_id == "news_event":
         filtered = {
-            t: {"ret_1d": stocks[t]["ret_1d"], "headlines": news_map.get(t, [])}
+            t: {"intraday_ret": stocks[t]["intraday_ret"], "ret_1d": stocks[t]["ret_1d"], "headlines": news_map.get(t, [])}
             for t in stocks if news_map.get(t)
         }
-        dec = _call_gemini(common_rule, {"portfolio": pf_info, "news": filtered}, TradeDecision)
+        dec = _call_gemini(common_rule, {"session": session, "portfolio": pf_info, "news": filtered}, TradeDecision)
         return dec.model_dump()
 
     if agent_id == "momentum":
         ranked = sorted(stocks.items(), key=lambda x: x[1]["ret_5d"], reverse=True)
         filtered = {
-            t: {k: d[k] for k in ["ret_1d", "ret_5d", "ret_20d", "vol_ratio", "dist_high"]}
+            t: {k: d[k] for k in ["intraday_ret", "ret_1h", "ret_1d", "ret_5d", "ret_20d", "vol_ratio", "dist_high"]}
             for t, d in ranked
         }
-        dec = _call_gemini(common_rule, {"portfolio": pf_info, "momentum_ranking": filtered}, TradeDecision)
+        dec = _call_gemini(common_rule, {"session": session, "portfolio": pf_info, "momentum_ranking": filtered}, TradeDecision)
         return dec.model_dump()
 
     if agent_id == "contrarian":
         ranked = sorted(stocks.items(), key=lambda x: x[1]["rsi14"])
         filtered = {
-            t: {k: d[k] for k in ["ret_1d", "ret_5d", "ret_20d", "rsi14", "sma25_diff", "bb_z"]}
+            t: {k: d[k] for k in ["intraday_ret", "ret_1h", "ret_1d", "ret_5d", "ret_20d", "rsi14", "sma25_diff", "bb_z"]}
             for t, d in ranked
         }
-        dec = _call_gemini(common_rule, {"vix": snapshot["vix"], "portfolio": pf_info, "oversold_ranking": filtered}, TradeDecision)
+        dec = _call_gemini(common_rule, {"session": session, "vix": snapshot["vix"], "portfolio": pf_info, "oversold_ranking": filtered}, TradeDecision)
         return dec.model_dump()
 
     if agent_id == "sentiment":
@@ -288,8 +304,8 @@ def decide_for_agent(
             key=lambda x: x[1],
             reverse=True,
         )
-        filtered = {t: {"mention_count": c, "headlines": h} for t, c, h in buzz}
-        dec = _call_gemini(common_rule, {"vix": snapshot["vix"], "portfolio": pf_info, "buzz_sentiment": filtered}, TradeDecision)
+        filtered = {t: {"mention_count": c, "intraday_ret": stocks[t]["intraday_ret"], "headlines": h} for t, c, h in buzz}
+        dec = _call_gemini(common_rule, {"session": session, "vix": snapshot["vix"], "portfolio": pf_info, "buzz_sentiment": filtered}, TradeDecision)
         return dec.model_dump()
 
     raise ValueError(f"Unknown agent_id: {agent_id}")
