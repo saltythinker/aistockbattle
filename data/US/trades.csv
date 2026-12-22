@@ -18,3 +18,5 @@ date,agent,action,ticker,qty,price,pnl_pct,reason,market_view,model
 2026-12-22 13:26,technical,BUY,TSLA,5.1227,390.13,,GC発生かつ全SMA上抜け、MACD上昇加速とBB中央付近で上値余地大。,1時間足は反発基調で上昇トレンド銘柄が堅調。保有銘柄を維持しつつ、GC初動の好位置銘柄を選別買い。,gemini-4-hydrogen
 2026-12-22 13:26,random,SELL,META,4.0889,733.26,-0.26,ランダム売却,ランダムに銘柄を入れ替え。,rule
 2026-12-22 13:26,random,BUY,SPOT,4.791,621.45,,ランダム購入,ランダムに銘柄を入れ替え。,rule
+2026-12-22 16:20,random,SELL,GOOGL,10.3384,289.75,-0.35,ランダム売却,ランダムに銘柄を入れ替え。,rule
+2026-12-22 16:20,random,BUY,AAPL,8.7514,341.72,,ランダム購入,ランダムに銘柄を入れ替え。,rule
