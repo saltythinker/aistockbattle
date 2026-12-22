@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-22",
   "last_session_id": "2026-12-22_open",
-  "last_checked_utc": "2026-12-22T15:10:01.122542+00:00",
+  "last_checked_utc": "2026-12-22T15:18:21.181458+00:00",
   "trading_days": 1,
   "last_prices": {
-    "NVDA": 135.62,
-    "AAPL": 342.69,
-    "MSFT": 459.3,
-    "AMZN": 270.54,
-    "GOOGL": 287.7,
-    "META": 726.92,
-    "AVGO": 379.06,
-    "AMD": 464.16,
-    "TSM": 343.03,
-    "MU": 764.74,
-    "TSLA": 389.23,
-    "PLTR": 204.0,
-    "APP": 498.79,
-    "COIN": 95.55,
-    "MSTR": 59.76,
-    "NFLX": 63.17,
-    "UBER": 60.46,
-    "SPOT": 625.08,
-    "ORCL": 117.36,
-    "CRM": 155.11,
-    "JPM": 305.04,
-    "GS": 807.23,
-    "V": 438.24,
-    "LLY": 1320.27,
-    "UNH": 347.31,
-    "WMT": 122.6,
-    "COST": 1044.89,
-    "XOM": 158.94,
-    "LMT": 613.98,
-    "BA": 160.1,
-    "SPY": 726.0
+    "NVDA": 135.77,
+    "AAPL": 343.98,
+    "MSFT": 462.32,
+    "AMZN": 271.82,
+    "GOOGL": 288.98,
+    "META": 729.87,
+    "AVGO": 382.2,
+    "AMD": 467.95,
+    "TSM": 344.31,
+    "MU": 770.24,
+    "TSLA": 391.69,
+    "PLTR": 205.66,
+    "APP": 501.02,
+    "COIN": 95.54,
+    "MSTR": 59.93,
+    "NFLX": 63.44,
+    "UBER": 61.12,
+    "SPOT": 626.23,
+    "ORCL": 117.96,
+    "CRM": 155.32,
+    "JPM": 306.47,
+    "GS": 812.43,
+    "V": 439.21,
+    "LLY": 1322.38,
+    "UNH": 347.92,
+    "WMT": 122.18,
+    "COST": 1042.81,
+    "XOM": 159.15,
+    "LMT": 616.58,
+    "BA": 161.17,
+    "SPY": 728.49
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -83,54 +83,54 @@
       "last_model": "error_skip"
     },
     "index": {
-      "cash": 90.10374774400043,
+      "cash": 90.1304804499996,
       "positions": {
         "SPY": {
-          "qty": 13.6296,
-          "avg_cost": 726.36,
-          "buy_date": "2026-12-22 10:10",
+          "qty": 13.583,
+          "avg_cost": 728.85,
+          "buy_date": "2026-12-22 10:18",
           "buy_reason": "初日一括購入"
         }
       },
-      "total_fees": 14.81,
+      "total_fees": 14.79,
       "last_market_view": "市場平均インデックスに全額投資して20営業日ホールド。",
       "last_model": "rule"
     },
     "random": {
-      "cash": 991.0270590319997,
+      "cash": 990.9728648920004,
       "positions": {
-        "ORCL": {
-          "qty": 25.5493,
-          "avg_cost": 117.42,
-          "buy_date": "2026-12-22 10:10",
+        "GS": {
+          "qty": 3.6908,
+          "avg_cost": 812.84,
+          "buy_date": "2026-12-22 10:18",
           "buy_reason": "ランダム購入",
           "stop_loss_pct": 5.0,
-          "stop_loss_price": 111.55,
+          "stop_loss_price": 772.2,
           "take_profit_pct": 10.0,
-          "take_profit_price": 129.16
+          "take_profit_price": 894.12
         },
-        "BA": {
-          "qty": 18.7289,
-          "avg_cost": 160.18,
-          "buy_date": "2026-12-22 10:10",
+        "SPOT": {
+          "qty": 4.7882,
+          "avg_cost": 626.54,
+          "buy_date": "2026-12-22 10:18",
           "buy_reason": "ランダム購入",
           "stop_loss_pct": 5.0,
-          "stop_loss_price": 152.17,
+          "stop_loss_price": 595.21,
           "take_profit_pct": 10.0,
-          "take_profit_price": 176.2
+          "take_profit_price": 689.19
         },
-        "APP": {
-          "qty": 6.0115,
-          "avg_cost": 499.04,
-          "buy_date": "2026-12-22 10:10",
+        "NFLX": {
+          "qty": 47.2664,
+          "avg_cost": 63.47,
+          "buy_date": "2026-12-22 10:18",
           "buy_reason": "ランダム購入",
           "stop_loss_pct": 5.0,
-          "stop_loss_price": 474.09,
+          "stop_loss_price": 60.3,
           "take_profit_pct": 10.0,
-          "take_profit_price": 548.94
+          "take_profit_price": 69.82
         }
       },
-      "total_fees": 13.53,
+      "total_fees": 13.41,
       "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
