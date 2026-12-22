@@ -1,0 +1,87 @@
+{
+  "last_executed_date": "2026-12-22",
+  "last_session_id": "2026-12-22_mid",
+  "trading_days": 1,
+  "portfolios": {
+    "technical": {
+      "cash": 639836.196,
+      "positions": {
+        "7013.T": {
+          "qty": 72.0,
+          "avg_cost": 2774.5,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "全SMA上抜け、出来高増伴う上昇トレンド、RSI過熱なし"
+        },
+        "6920.T": {
+          "qty": 4.0,
+          "avg_cost": 40010.0,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "全SMA上で直近1h急伸、MACD強くbb_zも上昇余地"
+        }
+      }
+    },
+    "news_event": {
+      "cash": 1000000.0,
+      "positions": {}
+    },
+    "momentum": {
+      "cash": 1000000.0,
+      "positions": {}
+    },
+    "contrarian": {
+      "cash": 1000000.0,
+      "positions": {}
+    },
+    "sentiment": {
+      "cash": 704015.311,
+      "positions": {
+        "7012.T": {
+          "qty": 102.0,
+          "avg_cost": 1945.5,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "防衛産業基盤戦略の決定による政策的追い風と、強いモメンタムを評価。"
+        },
+        "8306.T": {
+          "qty": 32.0,
+          "avg_cost": 3039.0,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "金利上昇局面での銀行株の優位性と、安定したセンチメントを評価。"
+        }
+      }
+    },
+    "index": {
+      "cash": 9025.015000000014,
+      "positions": {
+        "1321.T": {
+          "qty": 1550.0,
+          "avg_cost": 638.7,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "初日一括購入"
+        }
+      }
+    },
+    "random": {
+      "cash": 103936.83200000017,
+      "positions": {
+        "8306.T": {
+          "qty": 98.0,
+          "avg_cost": 3039.0,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "ランダム購入"
+        },
+        "4385.T": {
+          "qty": 76.0,
+          "avg_cost": 3942.0,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "ランダム購入"
+        },
+        "4063.T": {
+          "qty": 53.0,
+          "avg_cost": 5618.0,
+          "buy_date": "2026-12-22 10:40",
+          "buy_reason": "ランダム購入"
+        }
+      }
+    }
+  }
+}
