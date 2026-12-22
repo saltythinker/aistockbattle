@@ -3,41 +3,41 @@
   "max_trading_days": 20,
   "completed": false,
   "last_executed_date": "2026-12-22",
-  "last_session_id": "2026-12-22_open",
-  "last_checked_utc": "2026-12-22T15:31:44.455996+00:00",
+  "last_session_id": "2026-12-22_mid",
+  "last_checked_utc": "2026-12-22T16:31:05.708498+00:00",
   "trading_days": 1,
   "last_prices": {
-    "NVDA": 136.2,
-    "AAPL": 344.18,
-    "MSFT": 461.96,
-    "AMZN": 272.07,
-    "GOOGL": 290.03,
-    "META": 733.32,
-    "AVGO": 382.98,
-    "AMD": 470.77,
-    "TSM": 344.29,
-    "MU": 770.19,
-    "TSLA": 390.65,
-    "PLTR": 206.2,
-    "APP": 502.17,
-    "COIN": 95.17,
-    "MSTR": 59.9,
-    "NFLX": 63.85,
-    "UBER": 60.99,
-    "SPOT": 626.83,
-    "ORCL": 118.7,
-    "CRM": 154.68,
-    "JPM": 306.75,
-    "GS": 812.43,
-    "V": 438.73,
-    "LLY": 1318.81,
-    "UNH": 347.09,
-    "WMT": 121.92,
-    "COST": 1040.27,
-    "XOM": 159.09,
-    "LMT": 615.9,
-    "BA": 161.09,
-    "SPY": 728.54
+    "NVDA": 135.36,
+    "AAPL": 341.25,
+    "MSFT": 457.05,
+    "AMZN": 271.18,
+    "GOOGL": 288.29,
+    "META": 731.97,
+    "AVGO": 382.79,
+    "AMD": 469.27,
+    "TSM": 342.36,
+    "MU": 767.73,
+    "TSLA": 389.24,
+    "PLTR": 204.25,
+    "APP": 497.3,
+    "COIN": 94.12,
+    "MSTR": 58.56,
+    "NFLX": 63.31,
+    "UBER": 60.87,
+    "SPOT": 623.02,
+    "ORCL": 117.24,
+    "CRM": 153.48,
+    "JPM": 306.58,
+    "GS": 809.52,
+    "V": 438.9,
+    "LLY": 1320.65,
+    "UNH": 344.19,
+    "WMT": 122.26,
+    "COST": 1042.29,
+    "XOM": 158.97,
+    "LMT": 612.24,
+    "BA": 160.52,
+    "SPY": 726.22
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -65,14 +65,25 @@
         }
       },
       "total_fees": 4.49,
-      "last_market_view": "市場はリスクオンの熱狂状態。AI関連のモメンタムは強いが、過熱感と規制リスクを考慮し、選別的な押し目買いを狙う。",
-      "last_model": "gemini-3.1-flash-lite+rss"
+      "last_market_view": "半導体輸出規制や消費者信頼感悪化で相場は軟調。既存2銘柄はシナリオ通り維持し、地合い確認のため現金待機。",
+      "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
-      "cash": 10000.0,
-      "positions": {},
-      "total_fees": 0.0,
-      "last_market_view": "寄り付きは強含みだが、トレンドの明確な銘柄は限定的。様子見。",
+      "cash": 7997.984032048,
+      "positions": {
+        "V": {
+          "qty": 4.5546,
+          "avg_cost": 439.12,
+          "buy_date": "2026-12-22 11:32",
+          "buy_reason": "ゴールデンクロス発生、MACDヒストグラム改善、RSI上昇基調でトレンド転換の初動と判断。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 421.56,
+          "take_profit_pct": 8.0,
+          "take_profit_price": 474.25
+        }
+      },
+      "total_fees": 3.0,
+      "last_market_view": "全体的に調整局面。ASSET_28はゴールデンクロスかつMACDヒストグラム改善傾向で優位性あり。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
@@ -90,11 +101,11 @@
         }
       },
       "total_fees": 3.01,
-      "last_market_view": "主要テック株が堅調。METAのAI戦略への期待とモメンタムを評価し、初動のトレンドに乗る。",
+      "last_market_view": "対中AIチップ輸出規制法案の進展により半導体セクターに強い逆風。リスク回避を優先し、METAはホールド継続。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
-      "cash": 5995.995482487,
+      "cash": 4000.279344071,
       "positions": {
         "PLTR": {
           "qty": 9.6946,
@@ -115,25 +126,46 @@
           "stop_loss_price": 262.68,
           "take_profit_pct": 8.0,
           "take_profit_price": 293.99
+        },
+        "META": {
+          "qty": 2.7224,
+          "avg_cost": 732.34,
+          "buy_date": "2026-12-22 11:32",
+          "buy_reason": "1日・5日・20日の上昇率が揃って高く、高値圏で堅調な順張り対象。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 703.05,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 805.57
         }
       },
-      "total_fees": 6.0,
-      "last_market_view": "主要銘柄は堅調だが、高値圏にあるPLTRとAMZNに絞り、モメンタム順張りで初動を狙う。",
-      "last_model": "gemini-3.1-flash-lite"
+      "total_fees": 9.0,
+      "last_market_view": "全体は直近1時間で小幅調整も、中長期の上昇トレンドは維持。強モメンタム銘柄を選別して順張り。",
+      "last_model": "gemini-4-hydrogen"
     },
     "contrarian": {
-      "cash": 10000.0,
-      "positions": {},
-      "total_fees": 0.0,
-      "last_market_view": "RSIが低く売られすぎているCRMに注目。初動は様子見とし、押し目形成を確認してからエントリーを検討する。",
+      "cash": 7998.003851848,
+      "positions": {
+        "CRM": {
+          "qty": 13.0242,
+          "avg_cost": 153.56,
+          "buy_date": "2026-12-22 11:32",
+          "buy_reason": "RSIが22.5と売られすぎ水準にあり、短期的な自律反発の可能性が高いと判断。",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 145.88,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 168.92
+        }
+      },
+      "total_fees": 3.04,
+      "last_market_view": "CRMはRSIが22.5と極めて売られすぎ。25日線乖離も大きく、自律反発を狙った逆張りエントリーを行う。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "市場はリスクオンの熱狂状態。AI関連の話題が集中しており、特にMUやMETAのモメンタムが強い。初動は慎重に様子見。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "市場全般は慎重ムードで明確な買いシグナルがなく、現金比率1.0で様子見を継続する。",
+      "last_model": "gemini-3.5-flash-lite"
     },
     "index": {
       "cash": 90.10731730999942,
@@ -146,11 +178,11 @@
         }
       },
       "total_fees": 14.79,
-      "last_market_view": "市場平均インデックスに全額投資して20営業日ホールド。",
+      "last_market_view": "インデックスをそのまま保有継続。",
       "last_model": "rule"
     },
     "random": {
-      "cash": 991.0041851810001,
+      "cash": 977.0179366489992,
       "positions": {
         "GOOGL": {
           "qty": 10.3384,
@@ -162,16 +194,6 @@
           "take_profit_pct": 10.0,
           "take_profit_price": 319.2
         },
-        "UNH": {
-          "qty": 8.6391,
-          "avg_cost": 347.26,
-          "buy_date": "2026-12-22 10:32",
-          "buy_reason": "ランダム購入",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 329.9,
-          "take_profit_pct": 10.0,
-          "take_profit_price": 381.99
-        },
         "META": {
           "qty": 4.0889,
           "avg_cost": 733.69,
@@ -181,9 +203,19 @@
           "stop_loss_price": 697.01,
           "take_profit_pct": 10.0,
           "take_profit_price": 807.06
+        },
+        "AMD": {
+          "qty": 6.3473,
+          "avg_cost": 469.5,
+          "buy_date": "2026-12-22 11:32",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 446.02,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 516.45
         }
       },
-      "total_fees": 13.53,
+      "total_fees": 22.41,
       "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
