@@ -27,7 +27,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-  <h1>投資スタイル別AI 株式対決（場中マルチセッション・日米1ヶ月検証）</h1>
+  <h1>投資スタイル別AI 株式対決（毎時リアルタイム・日米1ヶ月検証）</h1>
   <div class="meta">最終更新: __UPDATED__</div>
 
   <div class="card">
@@ -89,6 +89,7 @@ document.querySelector("#rankTable tbody").innerHTML = rows.map((r, i) =>
         data: DATA[m].series[aid],
         borderColor: COLORS[idx % COLORS.length],
         tension: 0.2,
+        pointRadius: 2,
         spanGaps: true
       }))
     },

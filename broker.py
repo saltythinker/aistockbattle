@@ -126,7 +126,6 @@ def execute_live_decisions(
         dec = decisions.get(aid, {})
         orders = dec.get("orders", [])
 
-        # 1) SELLを先に実行してキャッシュ確保・確定損益算出
         for o in [x for x in orders if x.get("action") == "SELL"]:
             t = o.get("ticker")
             pos = pf["positions"].get(t)
@@ -155,7 +154,6 @@ def execute_live_decisions(
                         "buy_reason": buy_reason, "sell_reason": o.get("reason", ""),
                     })
 
-        # 2) BUYを実行
         nav = pf["cash"] + sum(_pos_qty(p) * cur_prices.get(t, 0.0) for t, p in pf["positions"].items())
         for o in [x for x in orders if x.get("action") == "BUY"]:
             t = o.get("ticker")

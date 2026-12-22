@@ -51,7 +51,7 @@ def main() -> None:
         except Exception as e:
             print(f"[{args.market}] WARN {aid} skipped due to API error: {e}", flush=True)
             decisions[aid] = {
-                "market_view": "API一時混雑のためこのセッションは静観。",
+                "market_view": "API一時混雑のためこの時間は静観。",
                 "orders": [],
             }
         if aid not in ("index", "random"):
@@ -74,7 +74,7 @@ def main() -> None:
     if new_lessons:
         save_lessons(args.market, lessons)
 
-    # 売買があったセッション、大引け前セッション、または手動テスト時はSlack通知
+    # 売買があった時間、大引け前（1日の締め）、または手動テスト時はSlack通知
     if result["trade_rows"] or args.session == "close" or args.force:
         send_slack_report(
             market=args.market,
@@ -85,7 +85,7 @@ def main() -> None:
             new_lessons=new_lessons,
         )
     else:
-        print(f"[{args.market}/{args.session}] No trades executed. Skip mid-session Slack ping.", flush=True)
+        print(f"[{args.market}/{args.session}] No trades executed. Skip Slack ping.", flush=True)
 
     build_dashboard()
 

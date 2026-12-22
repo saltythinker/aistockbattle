@@ -67,7 +67,6 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str, market_tz: str) ->
     now_local = now_utc.astimezone(tz)
     today_local = now_local.date()
 
-    # ベンチマークの15分足最終更新時刻から「今まさに市場が開いているか」を判定
     bench_intra = _extract_ticker_df(raw_intra, benchmark, single)
     is_market_open = False
     latest_bar_str = ""
@@ -80,8 +79,8 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str, market_tz: str) ->
         age_minutes = (now_utc - last_ts_utc).total_seconds() / 60.0
         last_local = last_ts_utc.astimezone(tz)
         latest_bar_str = last_local.strftime("%Y-%m-%d %H:%M")
-        # 15分足の遅延や昼休み（日本株）を考慮し、当日かつ直近120分以内に更新があれば取引日・場中とみなす
-        if last_local.date() == today_local and age_minutes <= 120:
+        # 当日かつ直近90分以内に更新があれば取引日・場中とみなす
+        if last_local.date() == today_local and age_minutes <= 90:
             is_market_open = True
 
     metrics: dict[str, dict] = {}
@@ -95,10 +94,8 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str, market_tz: str) ->
         intra_df = _extract_ticker_df(raw_intra, sym, single)
         if not intra_df.empty:
             cur_price = float(intra_df["Close"].iloc[-1])
-            # 直近1時間（15分足×4本前）からの変化率
             ref_1h = float(intra_df["Close"].iloc[-5]) if len(intra_df) >= 5 else float(intra_df["Close"].iloc[0])
             ret_1h = ((cur_price / ref_1h) - 1) * 100 if ref_1h > 0 else 0.0
-            # 当日寄り付きからの日中変化率
             intra_local_dates = intra_df.index.tz_convert(tz).date if intra_df.index.tzinfo else intra_df.index.date
             today_bars = intra_df[intra_local_dates == intra_local_dates[-1]]
             day_open = float(today_bars["Open"].iloc[0]) if not today_bars.empty else float(df["Open"].iloc[-1])
@@ -109,7 +106,6 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str, market_tz: str) ->
             ret_1h = 0.0
             intraday_ret = ((cur_price / day_open) - 1) * 100 if day_open > 0 else 0.0
 
-        # 最新現在値を日足終値に反映してテクニカルを算出
         adj_close = close_s.copy()
         adj_close.iloc[-1] = cur_price
 

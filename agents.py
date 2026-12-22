@@ -29,7 +29,7 @@ AGENT_LABELS = {
 }
 
 STYLE_PROFILES = {
-    "technical": "【純粋テクニカル分析】移動平均の並び・RSI・MACD・ボリンジャーバンド(bb_z)・出来高変化・場中の値動きのみから機械的に売買判断せよ。",
+    "technical": "【純粋テクニカル分析】移動平均の並び・RSI・MACD・ボリンジャーバンド(bb_z)・出来高変化・直近1時間の値動きのみから機械的に売買判断せよ。",
     "news_event": "【ニュース・イベントドリブン】決算、上方修正、提携、新製品、政策ニュース等の材料インパクトと市場の初動反応を重視して売買判断せよ。",
     "momentum": "【モメンタム順張り】直近1時間・当日場中・5日・20日の上昇率が高く、出来高増加かつ高値圏(dist_highが0に近い)の強い銘柄に順張りせよ。勢いが失速した保有株は速やかに撤退せよ。",
     "contrarian": "【コントラリアン逆張り】RSIが低く(35以下目安)、25日線乖離・BB・場中急落などで売られすぎ水準にある銘柄の自律反発を狙え。反発して過熱した保有株は利確せよ。",
@@ -38,7 +38,7 @@ STYLE_PROFILES = {
 
 SESSION_LABELS = {
     "open": "寄り付き直後（初動チェック）",
-    "mid": "場中・日中セッション（トレンド確認・利確/損切り）",
+    "mid": "場中・毎時セッション（トレンド確認・利確/損切り）",
     "close": "大引け前セッション（引け前の最終調整・持ち越し判断）",
 }
 
@@ -103,6 +103,7 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls):
     global _ACTIVE_MODEL
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+    # 1時間おき（最大65〜75回/日）でも無料枠内で安定稼働するよう複数モデルへ自動分散・切替
     base_models = [
         "gemini-4-hydrogen",
         "gemini-3.1-flash-lite",
@@ -211,10 +212,10 @@ def decide_for_agent(
         return {"market_view": "インデックスをそのまま保有継続。", "orders": []}
 
     if agent_id == "random":
-        # 1日3回チャンスがあるため、ランダムAIも毎セッション50%の確率で動く自然な頻度にする
+        # 1時間おき（1日6〜7回）のため、各回25%の確率で動く自然な頻度に設定
         held = list(portfolio["positions"].keys())
-        if held and random.random() < 0.5:
-            return {"market_view": "ランダム判定：このセッションは様子見。", "orders": []}
+        if held and random.random() < 0.75:
+            return {"market_view": "ランダム判定：この時間は様子見。", "orders": []}
         tickers = list(stocks.keys())
         orders = []
         if len(held) >= 3:
@@ -233,13 +234,13 @@ def decide_for_agent(
         joined = " / ".join(f"({i+1}) {r}" for i, r in enumerate(recent_rules))
         lesson_block = f" 【過去の損失から得た自分の教訓（必ず意識すること）】{joined}"
 
-    session_desc = SESSION_LABELS.get(session, "場中セッション")
+    session_desc = SESSION_LABELS.get(session, "場中・毎時セッション")
     common_rule = (
         f"あなたは1ヶ月間のリアルタイム株式投資対決({market}市場)に参戦中のプロAIトレーダーです。"
-        f"現在は【{session_desc}】で、1日に3回（寄り後・場中・大引け前）相場を確認し、その場の現在値で即時成行売買できます。"
+        f"現在は【{session_desc}】で、取引時間中は1時間おき（毎時）に相場を確認し、その場の現在値で即時成行売買できます。"
         f"最大保有銘柄数は{rules['max_positions']}銘柄、1銘柄上限比率は{rules['max_weight']}、売買手数料は片道0.1%です。"
-        "【重要・現実的な売買方針】無理に毎セッション売買する必要はありません。"
-        "1日に何度も取引機会があるため、自分のスタイルに合致する明確なエントリー機会・利確・損切りタイミングが来た時だけ注文し、"
+        "【重要・現実的な売買方針】無理に毎時間売買する必要はありません。"
+        "1時間ごとに常に取引機会があるため、自分のスタイルに合致する明確なエントリー機会・利確・損切りタイミングが来た時だけ注文し、"
         "優位性が見当たらない時はためらわず『何もしない（ordersを空にしてホールド／現金待機）』を選んでください。"
         "保有中銘柄の含み損益(unrealized_pnl_pct)と場中の値動き(intraday_ret, ret_1h)も踏まえて判断してください。"
         f"スタイル:{STYLE_PROFILES[agent_id]}{lesson_block}"

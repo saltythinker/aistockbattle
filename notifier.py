@@ -35,7 +35,7 @@ def send_slack_report(
             f"• [{name}] *{t['action']}* `{t['ticker']}` @ {t['price']}{pnl_str} — {t['reason']}"
         )
     if not trade_lines:
-        trade_lines = ["• このセッションは売買なし（全AIホールド）"]
+        trade_lines = ["• この時間は売買なし（全AIホールド）"]
 
     sess_name = SESSION_LABELS.get(session, session)
     blocks: list[dict] = [
