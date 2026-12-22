@@ -4,6 +4,7 @@
     "currency": "JPY",
     "timezone": "Asia/Tokyo",
     "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
     "max_weight": 0.30,
     "max_positions": 5,
     "fractional": false
@@ -13,6 +14,7 @@
     "currency": "USD",
     "timezone": "America/New_York",
     "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
     "max_weight": 0.30,
     "max_positions": 5,
     "fractional": true
