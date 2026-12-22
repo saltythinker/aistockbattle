@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-22",
   "last_session_id": "2026-12-22_mid",
-  "last_checked_utc": "2026-12-22T16:31:05.708498+00:00",
+  "last_checked_utc": "2026-12-22T17:27:09.880146+00:00",
   "trading_days": 1,
   "last_prices": {
-    "NVDA": 135.36,
-    "AAPL": 341.25,
-    "MSFT": 457.05,
-    "AMZN": 271.18,
-    "GOOGL": 288.29,
-    "META": 731.97,
-    "AVGO": 382.79,
-    "AMD": 469.27,
-    "TSM": 342.36,
-    "MU": 767.73,
-    "TSLA": 389.24,
-    "PLTR": 204.25,
-    "APP": 497.3,
-    "COIN": 94.12,
-    "MSTR": 58.56,
-    "NFLX": 63.31,
-    "UBER": 60.87,
-    "SPOT": 623.02,
-    "ORCL": 117.24,
-    "CRM": 153.48,
-    "JPM": 306.58,
-    "GS": 809.52,
-    "V": 438.9,
-    "LLY": 1320.65,
-    "UNH": 344.19,
-    "WMT": 122.26,
-    "COST": 1042.29,
-    "XOM": 158.97,
-    "LMT": 612.24,
-    "BA": 160.52,
-    "SPY": 726.22
+    "NVDA": 134.27,
+    "AAPL": 341.08,
+    "MSFT": 456.23,
+    "AMZN": 270.47,
+    "GOOGL": 287.06,
+    "META": 731.2,
+    "AVGO": 383.41,
+    "AMD": 467.2,
+    "TSM": 341.79,
+    "MU": 766.31,
+    "TSLA": 388.52,
+    "PLTR": 203.88,
+    "APP": 495.07,
+    "COIN": 92.96,
+    "MSTR": 57.43,
+    "NFLX": 62.99,
+    "UBER": 60.53,
+    "SPOT": 622.29,
+    "ORCL": 116.45,
+    "CRM": 152.96,
+    "JPM": 305.73,
+    "GS": 804.7,
+    "V": 438.45,
+    "LLY": 1321.92,
+    "UNH": 344.58,
+    "WMT": 122.2,
+    "COST": 1042.53,
+    "XOM": 158.47,
+    "LMT": 612.76,
+    "BA": 160.3,
+    "SPY": 725.0
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -65,8 +65,8 @@
         }
       },
       "total_fees": 4.49,
-      "last_market_view": "半導体輸出規制や消費者信頼感悪化で相場は軟調。既存2銘柄はシナリオ通り維持し、地合い確認のため現金待機。",
-      "last_model": "gemini-4-hydrogen+rss"
+      "last_market_view": "地政学リスクと消費者心理悪化でリスクオフ。半導体規制が重石だが、METAとPLTRはトレンド維持のためホールド。",
+      "last_model": "gemini-3.1-flash-lite+rss"
     },
     "technical": {
       "cash": 7997.984032048,
@@ -83,7 +83,7 @@
         }
       },
       "total_fees": 3.0,
-      "last_market_view": "全体的に調整局面。ASSET_28はゴールデンクロスかつMACDヒストグラム改善傾向で優位性あり。",
+      "last_market_view": "全体的に調整局面。ASSET_28はトレンド転換の初動であり、ホールドを継続して様子を見る。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
@@ -101,7 +101,7 @@
         }
       },
       "total_fees": 3.01,
-      "last_market_view": "対中AIチップ輸出規制法案の進展により半導体セクターに強い逆風。リスク回避を優先し、METAはホールド継続。",
+      "last_market_view": "対中半導体規制法案の可決を受け、ハイテク株全般に売り圧力が強まっています。METAはホールドし、様子見を継続します。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
@@ -139,11 +139,11 @@
         }
       },
       "total_fees": 9.0,
-      "last_market_view": "全体は直近1時間で小幅調整も、中長期の上昇トレンドは維持。強モメンタム銘柄を選別して順張り。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "全体的に上値が重い展開。保有銘柄はトレンド継続中であり、損切りラインに達していないためホールドを継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
-      "cash": 7998.003851848,
+      "cash": 6797.982573392,
       "positions": {
         "CRM": {
           "qty": 13.0242,
@@ -154,18 +154,28 @@
           "stop_loss_price": 145.88,
           "take_profit_pct": 10.0,
           "take_profit_price": 168.92
+        },
+        "MSTR": {
+          "qty": 20.8636,
+          "avg_cost": 57.46,
+          "buy_date": "2026-12-22 12:28",
+          "buy_reason": "RSI30.3・25日線乖離-19.6%と売られすぎ水準。自律反発狙いで打診買い。",
+          "stop_loss_pct": 6.0,
+          "stop_loss_price": 54.01,
+          "take_profit_pct": 12.0,
+          "take_profit_price": 64.36
         }
       },
-      "total_fees": 3.04,
-      "last_market_view": "CRMはRSIが22.5と極めて売られすぎ。25日線乖離も大きく、自律反発を狙った逆張りエントリーを行う。",
-      "last_model": "gemini-3.1-flash-lite"
+      "total_fees": 4.86,
+      "last_market_view": "VIXは17台と落ち着くもハイテク中心に軟調。保有中のCRMは継続し、売られすぎのMSTRを少額逆張り。",
+      "last_model": "gemini-4-hydrogen"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "市場全般は慎重ムードで明確な買いシグナルがなく、現金比率1.0で様子見を継続する。",
-      "last_model": "gemini-3.5-flash-lite"
+      "last_market_view": "リスクオフ地合いで値上がり銘柄20%。輸出規制懸念で半導体軟調、出来高伴う資金流入なく現金待機。",
+      "last_model": "gemini-4-hydrogen"
     },
     "index": {
       "cash": 90.10731730999942,
@@ -216,7 +226,7 @@
         }
       },
       "total_fees": 22.41,
-      "last_market_view": "ランダムに銘柄を入れ替え。",
+      "last_market_view": "ランダム判定：この時間は様子見。",
       "last_model": "rule"
     }
   }

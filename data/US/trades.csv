@@ -13,3 +13,4 @@ date,agent,action,ticker,qty,price,pnl_pct,reason,market_view,model
 2026-12-22 11:32,contrarian,BUY,CRM,13.0242,153.56,,RSIが22.5と売られすぎ水準にあり、短期的な自律反発の可能性が高いと判断。,CRMはRSIが22.5と極めて売られすぎ。25日線乖離も大きく、自律反発を狙った逆張りエントリーを行う。,gemini-3.1-flash-lite
 2026-12-22 11:32,random,SELL,UNH,8.6391,344.02,-1.13,ランダム売却,ランダムに銘柄を入れ替え。,rule
 2026-12-22 11:32,random,BUY,AMD,6.3473,469.5,,ランダム購入,ランダムに銘柄を入れ替え。,rule
+2026-12-22 12:28,contrarian,BUY,MSTR,20.8636,57.46,,RSI30.3・25日線乖離-19.6%と売られすぎ水準。自律反発狙いで打診買い。,VIXは17台と落ち着くもハイテク中心に軟調。保有中のCRMは継続し、売られすぎのMSTRを少額逆張り。,gemini-4-hydrogen
