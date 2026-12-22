@@ -19,21 +19,25 @@ on:
     - cron: "45 20 * * 1-5"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "実行モード（通常実行 / 全データリセットのみ / リセットして即実行）"
+        type: choice
+        options: ["run", "reset_only", "reset_and_run"]
+        default: "run"
       market:
-        description: "対象市場"
+        description: "対象市場（reset_only時は無視）"
         type: choice
         options: ["JP", "US"]
-        default: "JP"
+        default: "US"
       session:
-        description: "セッション種別"
+        description: "セッション種別（reset_only時は無視）"
         type: choice
         options: ["open", "mid", "close"]
-        default: "mid"
+        default: "open"
 
 permissions:
   contents: write
 
-# 遅延による重複実行・git push衝突を防止（進行中ジョブは止めず順次待機）
 concurrency:
   group: ai-stock-battle-main
   cancel-in-progress: false
@@ -60,7 +64,13 @@ jobs:
           DASHBOARD_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python -u -m src.main --market "${{ inputs.market }}" --session "${{ inputs.session }}" --force
+            if [ "${{ inputs.mode }}" = "reset_only" ]; then
+              python -u -m src.main --reset-only
+            elif [ "${{ inputs.mode }}" = "reset_and_run" ]; then
+              python -u -m src.main --market "${{ inputs.market }}" --session "${{ inputs.session }}" --reset-and-run --force
+            else
+              python -u -m src.main --market "${{ inputs.market }}" --session "${{ inputs.session }}" --force
+            fi
           else
             case "${{ github.event.schedule }}" in
               "15 0 * * 1-5")  MARKET="JP"; SESSION="open" ;;
@@ -84,7 +94,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/
+          git add -A data/ docs/
           if ! git diff --staged --quiet; then
             git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
             for i in 1 2 3; do
