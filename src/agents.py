@@ -3,6 +3,7 @@ from datetime import datetime
 import json
 import os
 import random
+import re
 import time
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -11,6 +12,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 AGENT_IDS = [
+    "gemini_allrounder",
     "technical",
     "news_event",
     "momentum",
@@ -21,6 +23,7 @@ AGENT_IDS = [
 ]
 
 AGENT_LABELS = {
+    "gemini_allrounder": "Geminiオールラウンダー(検索付)",
     "technical": "テクニカルAI",
     "news_event": "ニュース・イベントAI",
     "momentum": "モメンタムAI",
@@ -31,6 +34,7 @@ AGENT_LABELS = {
 }
 
 STYLE_PROFILES = {
+    "gemini_allrounder": "【情報制限なし・Google検索付き総合裁量AI】テクニカル・ニュース・モメンタム・逆張り・市場全体の地合い(VIX/ブレッドス)に加え、Google検索で最新マクロ・決算・速報ニュースまでリアルタイムに裏取りし、最も勝率とリスクリワードが高い総合判断を行え。",
     "technical": "【純粋テクニカル分析】移動平均の並び(ma_cross)・日足/15分足RSIとその変化(rsi14_chg)・MACD転換(macd_signal/chg)・BB(bb_z)・出来高変化のみから機械的に判断せよ。",
     "news_event": "【ニュース・イベントドリブン】特に[NEW]マーク付きの直近2.5時間以内の新着材料（決算、上方修正、提携、製品、政策等）と初動反応を重視せよ。古いニュースの焼き直しには飛び乗るな。",
     "momentum": "【モメンタム順張り】直近1時間・当日場中・5日・20日の上昇率が高く、出来高増加かつ高値圏(dist_highが0に近い)の強い銘柄に順張りせよ。勢いが失速した保有株は速やかに撤退せよ。",
@@ -108,6 +112,18 @@ def _sanitize_text_for_anon(text: str, real_to_alias: dict[str, str]) -> str:
     return out
 
 
+def _extract_json_block(text: str) -> str:
+    s = (text or "").strip()
+    m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", s, re.DOTALL)
+    if m:
+        return m.group(1)
+    start = s.find("{")
+    end = s.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return s[start : end + 1]
+    return s
+
+
 def _portfolio_summary(
     portfolio: dict,
     prices: dict[str, float],
@@ -153,9 +169,7 @@ _ACTIVE_MODEL: str | None = None
 _SKIP_MODELS: set[str] = set()
 
 
-def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[BaseModel, str]:
-    global _ACTIVE_MODEL
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+def _candidate_models() -> list[str]:
     primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
     base_models = [
         "gemini-4-hydrogen",
@@ -165,7 +179,13 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[Ba
         "gemini-3.6-flash",
     ]
     ordered = list(dict.fromkeys(([_ACTIVE_MODEL] if _ACTIVE_MODEL else []) + base_models))
-    models = [m for m in ordered if m not in _SKIP_MODELS]
+    return [m for m in ordered if m not in _SKIP_MODELS]
+
+
+def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[BaseModel, str]:
+    global _ACTIVE_MODEL
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    models = _candidate_models()
     prompt = json.dumps(user_payload, ensure_ascii=False)
 
     last_err = None
@@ -200,6 +220,77 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[Ba
     raise RuntimeError(f"Gemini API call failed: {last_err}")
 
 
+def _call_gemini_with_search(system_prompt: str, user_payload: dict, schema_cls) -> tuple[BaseModel, str]:
+    """Google Search Grounding付きでリアルタイム検索しながら判断する（非対応モデルでは安全にフォールバック）"""
+    global _ACTIVE_MODEL
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    models = _candidate_models()
+    prompt = json.dumps(user_payload, ensure_ascii=False)
+    search_tool = types.Tool(google_search=types.GoogleSearch())
+
+    json_guide = (
+        "\n\n【出力形式】必ず次のJSONオブジェクトのみを出力せよ（前後の説明文は禁止）:\n"
+        '{"market_view":"60文字以内の相場観","orders":[{"action":"BUYまたはSELL","ticker":"銘柄コード",'
+        '"target_weight":0.20,"stop_loss_pct":4.0,"take_profit_pct":8.0,"reason":"45文字以内の理由"}]}'
+    )
+
+    last_err = None
+    for model_id in list(models):
+        if model_id in _SKIP_MODELS:
+            continue
+        # 1) まず Search + Structured Outputs 同時指定を試す
+        try:
+            resp = client.models.generate_content(
+                model=model_id,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=0.2,
+                    tools=[search_tool],
+                    response_mime_type="application/json",
+                    response_schema=schema_cls,
+                ),
+            )
+            parsed = schema_cls.model_validate_json(_extract_json_block(resp.text))
+            _ACTIVE_MODEL = model_id
+            print(f"  -> OK ({model_id}+search)", flush=True)
+            return parsed, f"{model_id}+search"
+        except Exception as e1:
+            msg1 = str(e1)
+            if "404" in msg1 or "per day" in msg1 or "RESOURCE_EXHAUSTED" in msg1:
+                print(f"  -> Skip {model_id} (quota/404): {msg1[:140]}", flush=True)
+                _SKIP_MODELS.add(model_id)
+                last_err = e1
+                continue
+            # 2) Search + response_schema 併用非対応モデル向け：Search単体でJSONテキストを生成→検証
+            try:
+                resp2 = client.models.generate_content(
+                    model=model_id,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt + json_guide,
+                        temperature=0.2,
+                        tools=[search_tool],
+                    ),
+                )
+                parsed2 = schema_cls.model_validate_json(_extract_json_block(resp2.text))
+                _ACTIVE_MODEL = model_id
+                print(f"  -> OK ({model_id}+search-json)", flush=True)
+                return parsed2, f"{model_id}+search"
+            except Exception as e2:
+                last_err = e2
+                msg2 = str(e2)
+                print(f"  -> Search retry/fallback {model_id}: {msg2[:140]}", flush=True)
+                if "404" in msg2 or "per day" in msg2 or "RESOURCE_EXHAUSTED" in msg2:
+                    _SKIP_MODELS.add(model_id)
+                else:
+                    time.sleep(2)
+
+    # 3) 全モデルでSearch Groundingが使えなかった場合でも全データ付き通常推論へフォールバックして止めない
+    print(f"  -> Search grounding unavailable ({str(last_err)[:100]}), falling back to full-data mode...", flush=True)
+    return _call_gemini(system_prompt, user_payload, schema_cls)
+
+
 def reflect_on_loss(
     agent_id: str,
     market: str,
@@ -212,7 +303,7 @@ def reflect_on_loss(
         f"あなたは{market}市場の株式投資対決に参戦中のAIトレーダーです。"
         f"あなたの投資スタイルは {style_desc} です。"
         "今回の損失トレードを振り返り、誤算の原因と次回から守る具体的ルールを1つだけ作成せよ。"
-        "【厳守】本来の投資スタイル（順張り/逆張り/テクニカル等）は絶対に変更するな。"
+        "【厳守】本来の投資スタイル（順張り/逆張り/テクニカル/総合裁量等）は絶対に変更するな。"
         "スタイルを維持したまま、エントリー条件の見極め・逆指値(stop_loss_pct)の設定幅・資金配分(target_weight)の精度だけを高めよ。"
     )
     ticker_display = "ANON_ASSET" if agent_id == "technical" else loss_trade["ticker"]
@@ -250,6 +341,7 @@ def decide_for_agent(
     rules: dict,
     past_lessons: list[dict] | None = None,
     session: str = "mid",
+    day_progress: str = "",
 ) -> dict:
     stocks = snapshot["stocks"]
     prices = {t: d["price"] for t, d in stocks.items()}
@@ -261,7 +353,7 @@ def decide_for_agent(
     if agent_id == "index":
         if bench not in portfolio["positions"]:
             return {
-                "market_view": "市場平均インデックスに全額投資して1ヶ月間ホールド。",
+                "market_view": "市場平均インデックスに全額投資して20営業日ホールド。",
                 "orders": [{"action": "BUY", "ticker": bench, "target_weight": 0.99, "reason": "初日一括購入"}],
                 "model": "rule",
             }
@@ -297,8 +389,9 @@ def decide_for_agent(
         lesson_block = f" 【過去の損失から得た自分の教訓（必ず意識すること）】{joined}"
 
     session_desc = SESSION_LABELS.get(session, "場中・毎時セッション")
+    progress_note = f"（全{rules.get('max_trading_days', 20)}営業日中 {day_progress}）" if day_progress else ""
     common_rule = (
-        f"あなたは1ヶ月間のリアルタイム株式投資対決({market}市場)に参戦中のプロAIトレーダーです。"
+        f"あなたは20営業日間のリアルタイム株式投資対決({market}市場){progress_note}に参戦中のプロAIトレーダーです。"
         f"現在は【{session_desc}】で、取引時間中は1時間おき（毎時）に相場を確認し、その場の現在値で即時成行売買できます。"
         f"最大保有銘柄数は{rules['max_positions']}銘柄、1銘柄上限比率は{rules['max_weight']}、"
         "売買コストは片道手数料0.1%＋成行スリッページ0.05%です。"
@@ -308,6 +401,48 @@ def decide_for_agent(
         "新規BUY時は、場中の急変に備えてリスク管理のため適切な自動損切り幅(stop_loss_pct: 3〜7%目安)と利確目標(take_profit_pct: 6〜15%目安)を設定することを推奨する。"
         f"スタイル:{STYLE_PROFILES[agent_id]}{lesson_block}"
     )
+
+    if agent_id == "gemini_allrounder":
+        pf_info = _portfolio_summary(portfolio, prices, market_tz)
+        all_stocks = {}
+        for t, d in stocks.items():
+            ninfo = news_map.get(t, {"new_2h_count": 0, "headlines": []})
+            all_stocks[t] = {
+                "price": d["price"],
+                "intraday_ret": d["intraday_ret"],
+                "ret_1h": d["ret_1h"],
+                "ret_1d": d["ret_1d"],
+                "ret_5d": d["ret_5d"],
+                "ret_20d": d["ret_20d"],
+                "rsi14": d["rsi14"],
+                "rsi14_chg": d["rsi14_chg"],
+                "ma_cross": d["ma_cross"],
+                "macd_signal": d["macd_signal"],
+                "bb_z": d["bb_z"],
+                "vol_ratio": d["vol_ratio"],
+                "dist_high": d["dist_high"],
+                "new_2h_news": ninfo["new_2h_count"],
+                "headlines": ninfo["headlines"][:2],
+            }
+        search_prompt = (
+            common_rule
+            + f" 対象ユニバース({market}市場の指定30銘柄のみ売買可)と現在の市場環境について、"
+            "必要ならGoogle検索で直近の重要マクロ指標・決算・速報ニュースをリアルタイムに確認した上で、"
+            "すべてのデータ（テクニカル＋ニュース＋モメンタム＋逆張り＋市場ブレッドス）を統合して最善の売買判断を下せ。"
+        )
+        payload = {
+            "session": session,
+            "benchmark": snapshot["benchmark_data"],
+            "market_breadth": snapshot.get("market_breadth", {"vix": snapshot["vix"]}),
+            "portfolio": pf_info,
+            "universe_all_data": all_stocks,
+        }
+        dec, used_model = _call_gemini_with_search(search_prompt, payload, TradeDecision)
+        out = dec.model_dump()
+        # ユニバース外の銘柄が万が一返された場合に備えフィルタリング
+        out["orders"] = [o for o in out["orders"] if o["ticker"] in stocks]
+        out["model"] = used_model
+        return out
 
     if agent_id == "technical":
         tickers_sorted = sorted(stocks.keys())
@@ -344,7 +479,6 @@ def decide_for_agent(
     pf_info = _portfolio_summary(portfolio, prices, market_tz)
 
     if agent_id == "news_event":
-        # 新着ニュースが多い順にソートして渡す
         news_items = [
             (t, news_map[t]) for t in stocks if t in news_map and news_map[t].get("headlines")
         ]
@@ -398,7 +532,6 @@ def decide_for_agent(
         return out
 
     if agent_id == "sentiment":
-        # 出来高急増 × 新着話題数で注目度ランキングを構築 + 市場全体のブレッドス
         buzz = []
         for t, d in stocks.items():
             ninfo = news_map.get(t, {"new_2h_count": 0, "recent_6h_count": 0, "total_count": 0, "headlines": []})

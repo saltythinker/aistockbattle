@@ -11,18 +11,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>投資スタイル別AI 株式対決ダッシュボード</title>
+<title>投資スタイル別AI 株式対決ダッシュボード（8体・20営業日対決）</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1200px; margin: 0 auto; padding: 18px; background: #0f172a; color: #e2e8f0; }
-  h1 { color: #f8fafc; font-size: 1.45rem; margin-bottom: 6px; }
-  h2 { color: #f8fafc; font-size: 1.1rem; margin-top: 0; }
-  .meta { color: #94a3b8; font-size: 0.88rem; margin-bottom: 20px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1220px; margin: 0 auto; padding: 18px; background: #0f172a; color: #e2e8f0; }
+  h1 { color: #f8fafc; font-size: 1.42rem; margin-bottom: 6px; }
+  h2 { color: #f8fafc; font-size: 1.08rem; margin-top: 0; }
+  .meta { color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .pill { background: #1e293b; border: 1px solid #334155; padding: 4px 10px; border-radius: 999px; color: #e2e8f0; font-size: 0.82rem; }
+  .pill-done { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
   .pf-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+  .pf-card.star { border-color: #f97316; }
   .pf-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
   .pf-name { font-weight: bold; color: #f8fafc; }
   .pf-view { font-size: 0.82rem; color: #cbd5e1; margin-bottom: 8px; line-height: 1.4; }
@@ -36,6 +39,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .muted { color: #94a3b8; font-size: 0.78rem; }
   .rule { color: #93c5fd; font-size: 0.82rem; display: block; margin-top: 3px; }
   .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.74rem; background: #334155; color: #e2e8f0; margin-right: 4px; }
+  .badge-search { background: #9a3412; color: #ffedd5; }
   .badge-sl { background: #7f1d1d; color: #fecaca; }
   .badge-tp { background: #14532d; color: #bbf7d0; }
   .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -44,8 +48,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-  <h1>投資スタイル別AI 株式対決 v3（毎時リアルタイム・逆指値/指値・リスク指標対応）</h1>
-  <div class="meta">最終更新: __UPDATED__</div>
+  <h1>投資スタイル別AI 株式対決 v4（8体・毎時リアルタイム・20営業日検証）</h1>
+  <div class="meta">
+    <span>最終更新: __UPDATED__</span>
+    <span class="pill" id="progJP"></span>
+    <span class="pill" id="progUS"></span>
+  </div>
 
   <div class="card">
     <h2>総合ランキング ＆ 実力・リスク評価指標</h2>
@@ -87,7 +95,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <script>
 const DATA = __DATA_JSON__;
 const LABELS = __LABELS_JSON__;
-const COLORS = ["#38bdf8","#fbbf24","#4ade80","#f472b6","#c084fc","#94a3b8","#fb7185"];
+// 8体分の高視認性カラー（先頭: Geminiオールラウンダー＝鮮やかオレンジ）
+const COLORS = ["#f97316","#38bdf8","#fbbf24","#4ade80","#f472b6","#c084fc","#94a3b8","#fb7185"];
 const IDS = Object.keys(LABELS);
 
 function esc(s) {
@@ -107,6 +116,16 @@ function fmtNum(v, suffix="") {
   if (v === null || v === undefined) return "-";
   return `${Number(v).toFixed(2)}${suffix}`;
 }
+
+["JP", "US"].forEach(m => {
+  const p = DATA[m].progress || { start_date: "2026-12-22", trading_days: 0, max_trading_days: 20, completed: false };
+  const el = document.getElementById("prog" + m);
+  const label = m === "JP" ? "日本株" : "米国株";
+  el.textContent = p.completed
+    ? `🏁 ${label}: ${p.trading_days}/${p.max_trading_days}営業日 完結 (${p.start_date}〜)`
+    : `${label}: ${p.trading_days}/${p.max_trading_days}営業日 (${p.start_date}〜)`;
+  if (p.completed) el.classList.add("pill-done");
+});
 
 const rows = IDS.map(aid => {
   const jp = latestVal("JP", aid), us = latestVal("US", aid);
@@ -144,6 +163,10 @@ function renderHoldings(market) {
   const grid = document.getElementById("holdingsGrid");
   grid.innerHTML = IDS.map(aid => {
     const h = DATA[market].holdings[aid] || { cash_ratio: 100, market_view: "", positions: [], return_pct: 0, last_model: "" };
+    const isStar = aid === "gemini_allrounder";
+    const modelBadge = h.last_model
+      ? `<span class="badge ${h.last_model.includes('+search') ? 'badge-search' : ''}">${esc(h.last_model)}</span>`
+      : "";
     const posHtml = h.positions.length ? h.positions.map(p => `
       <div class="pf-pos">
         <div><strong>${esc(p.ticker)}</strong> <span class="badge">${p.weight.toFixed(1)}%</span> ${fmt(p.pnl_pct)}
@@ -156,12 +179,12 @@ function renderHoldings(market) {
       </div>
     `).join("") : `<div class="pf-pos muted">現在ノーポジション（現金100%待機中）</div>`;
     return `
-      <div class="pf-card">
+      <div class="pf-card ${isStar ? 'star' : ''}">
         <div class="pf-head">
           <span class="pf-name">${esc(LABELS[aid])}</span>
           <span>${fmt(h.return_pct)} <span class="muted">現金 ${h.cash_ratio.toFixed(0)}%</span></span>
         </div>
-        <div class="pf-view">${esc(h.market_view || "まだコメントはありません")} ${h.last_model ? `<span class="badge">${esc(h.last_model)}</span>` : ""}</div>
+        <div class="pf-view">${esc(h.market_view || "まだコメントはありません")} ${modelBadge}</div>
         ${posHtml}
       </div>
     `;
@@ -178,6 +201,7 @@ renderHoldings("JP");
         label: LABELS[aid],
         data: DATA[m].series[aid],
         borderColor: COLORS[idx % COLORS.length],
+        borderWidth: aid === "gemini_allrounder" ? 3 : 2,
         tension: 0.2,
         pointRadius: 2,
         spanGaps: true
@@ -196,6 +220,7 @@ renderHoldings("JP");
     let badge = "";
     if (t.model === "auto_sl") badge = `<span class="badge badge-sl">SL損切</span>`;
     else if (t.model === "auto_tp") badge = `<span class="badge badge-tp">TP利確</span>`;
+    else if (t.model && t.model.includes("+search")) badge = `<span class="badge badge-search">${esc(t.model)}</span>`;
     else if (t.model) badge = `<span class="badge">${esc(t.model)}</span>`;
     return `<tr><td>${esc(t.date)}</td><td>${esc(LABELS[t.agent] || t.agent)}</td><td>${esc(t.action)}</td><td>${esc(t.ticker)}</td><td>${fmt(t.pnl_pct)}</td><td>${badge}${esc(t.reason)}</td></tr>`;
   }).join("") || `<tr><td colspan="6">まだ売買履歴はありません</td></tr>`;
@@ -341,6 +366,12 @@ def build_dashboard() -> None:
             "lessons": lessons,
             "metrics": _calc_metrics(hist, all_trades, state, m),
             "holdings": _extract_holdings(state, rules),
+            "progress": {
+                "start_date": state.get("start_date", rules.get("start_date", "2026-12-22")),
+                "trading_days": int(state.get("trading_days", 0)),
+                "max_trading_days": int(state.get("max_trading_days", rules.get("max_trading_days", 20))),
+                "completed": bool(state.get("completed", False)),
+            },
         }
 
     updated = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M JST")

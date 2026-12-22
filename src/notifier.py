@@ -12,6 +12,9 @@ def send_slack_report(
     ranking: list[dict],
     trade_rows: list[dict],
     new_lessons: list[dict],
+    trading_days: int = 0,
+    max_trading_days: int = 20,
+    completed: bool = False,
 ) -> None:
     webhook_url = os.getenv("SLACK_WEBHOOK_URL", "").strip()
     if not webhook_url:
@@ -43,10 +46,15 @@ def send_slack_report(
         trade_lines = ["• この時間は売買なし（全AIホールド）"]
 
     sess_name = SESSION_LABELS.get(session, session)
+    header_title = (
+        f"🏁 【最終結果】AI株式対決 [{market}市場 / {trading_days}/{max_trading_days}営業日 完結]"
+        if completed
+        else f"📊 AI株式対決 [{market}市場 / {trading_days}/{max_trading_days}営業日目 / {trade_stamp}]"
+    )
     blocks: list[dict] = [
         {
             "type": "header",
-            "text": {"type": "plain_text", "text": f"📊 AI株式対決 [{market}市場 / {trade_stamp}]"},
+            "text": {"type": "plain_text", "text": header_title},
         },
         {
             "type": "context",
@@ -54,7 +62,7 @@ def send_slack_report(
         },
         {
             "type": "section",
-            "text": {"type": "mrkdwn", "text": "*🏆 現在のリターン順位*\n" + "\n".join(rank_lines)},
+            "text": {"type": "mrkdwn", "text": "*🏆 リターン順位（8体対決）*\n" + "\n".join(rank_lines)},
         },
         {"type": "divider"},
         {

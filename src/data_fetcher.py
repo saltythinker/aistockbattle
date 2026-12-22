@@ -117,7 +117,6 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str, market_tz: str) ->
             intraday_ret = ((cur_price / day_open) - 1) * 100 if day_open > 0 else 0.0
             intra_rsi, _ = _calc_rsi_last_two(intra_df["Close"], 14)
 
-            # 直近2日分の15分足OHLCバーをSL/TP判定用に保持（LLMには渡さない）
             recent_bars = []
             for ts, row in intra_df.tail(60).iterrows():
                 recent_bars.append({
@@ -211,7 +210,6 @@ def fetch_market_snapshot(tickers: list[str], benchmark: str, market_tz: str) ->
     bench_info = metrics.get(benchmark, {})
     stock_metrics = {t: metrics[t] for t in tickers if t in metrics}
 
-    # センチメントAI用: 市場全体の過熱度（ブレッドス）
     if stock_metrics:
         adv = sum(1 for d in stock_metrics.values() if d["intraday_ret"] > 0)
         adv_pct = round(adv / len(stock_metrics) * 100, 1)

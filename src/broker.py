@@ -1,6 +1,7 @@
 from __future__ import annotations
 import csv
 import json
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,22 +26,11 @@ def _pos_avg_cost(pos, fallback: float) -> float:
     return float(pos.get("avg_cost", fallback)) if isinstance(pos, dict) else fallback
 
 
-def load_state(market: str, rules: dict) -> dict:
-    path = _data_dir(market) / "state.json"
-    if path.exists():
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data.setdefault("last_session_id", None)
-        data.setdefault("last_checked_utc", None)
-        data.setdefault("last_prices", {})
-        for aid in AGENT_IDS:
-            pf = data.setdefault("portfolios", {}).setdefault(
-                aid, {"cash": rules["initial_cash"], "positions": {}}
-            )
-            pf.setdefault("total_fees", 0.0)
-            pf.setdefault("last_market_view", "")
-            pf.setdefault("last_model", "")
-        return data
+def _fresh_state(rules: dict) -> dict:
     return {
+        "start_date": rules.get("start_date", "2026-12-22"),
+        "max_trading_days": int(rules.get("max_trading_days", 20)),
+        "completed": False,
         "last_executed_date": None,
         "last_session_id": None,
         "last_checked_utc": None,
@@ -59,6 +49,40 @@ def load_state(market: str, rules: dict) -> dict:
     }
 
 
+def reset_all_data(all_rules: dict) -> None:
+    """日米すべての過去データ（口座・履歴・売買ログ・反省ノート）を初期化"""
+    for market in ("JP", "US"):
+        mdir = Path("data") / market
+        if mdir.exists():
+            shutil.rmtree(mdir)
+        mdir.mkdir(parents=True, exist_ok=True)
+        rules = all_rules[market]
+        save_state(market, _fresh_state(rules))
+        save_lessons(market, {aid: [] for aid in AGENT_IDS})
+    print("[reset] All JP & US battle data reset to Day 0 / 20 trading days.", flush=True)
+
+
+def load_state(market: str, rules: dict) -> dict:
+    path = _data_dir(market) / "state.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.setdefault("start_date", rules.get("start_date", "2026-12-22"))
+        data.setdefault("max_trading_days", int(rules.get("max_trading_days", 20)))
+        data.setdefault("completed", False)
+        data.setdefault("last_session_id", None)
+        data.setdefault("last_checked_utc", None)
+        data.setdefault("last_prices", {})
+        for aid in AGENT_IDS:
+            pf = data.setdefault("portfolios", {}).setdefault(
+                aid, {"cash": rules["initial_cash"], "positions": {}}
+            )
+            pf.setdefault("total_fees", 0.0)
+            pf.setdefault("last_market_view", "")
+            pf.setdefault("last_model", "")
+        return data
+    return _fresh_state(rules)
+
+
 def save_state(market: str, state: dict) -> None:
     (_data_dir(market) / "state.json").write_text(
         json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -68,7 +92,10 @@ def save_state(market: str, state: dict) -> None:
 def load_lessons(market: str) -> dict[str, list[dict]]:
     path = _data_dir(market) / "lessons.json"
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for aid in AGENT_IDS:
+            data.setdefault(aid, [])
+        return data
     return {aid: [] for aid in AGENT_IDS}
 
 
@@ -86,9 +113,7 @@ def _append_trades_csv(path: Path, rows: list[dict]) -> None:
             reader = csv.DictReader(f)
             existing_fields = reader.fieldnames or []
             if existing_fields != TRADE_FIELDS:
-                old_rows = []
-                for r in reader:
-                    old_rows.append({k: r.get(k, "") for k in TRADE_FIELDS})
+                old_rows = [{k: r.get(k, "") for k in TRADE_FIELDS} for r in reader]
                 with path.open("w", newline="", encoding="utf-8") as wf:
                     w = csv.DictWriter(wf, fieldnames=TRADE_FIELDS)
                     w.writeheader()
@@ -120,7 +145,7 @@ def trigger_auto_sl_tp(
     snapshot: dict,
     rules: dict,
 ) -> tuple[list[dict], list[dict]]:
-    """AI判断の前に、前回チェック以降の15分足高値/安値で逆指値(SL)・指値(TP)がヒットしていれば自動約定"""
+    """前回チェック以降の15分足高値/安値で逆指値(SL)・指値(TP)がヒットしていれば自動約定"""
     market_tz = rules.get("timezone", "Asia/Tokyo" if market == "JP" else "America/New_York")
     now_local = datetime.now(ZoneInfo(market_tz))
     stamp = now_local.strftime("%Y-%m-%d %H:%M")
@@ -171,7 +196,6 @@ def trigger_auto_sl_tp(
                     continue
                 if cutoff_utc is None or bts > cutoff_utc:
                     relevant_bars.append(b)
-            # 15分足が無い場合は現在値のみで判定
             if not relevant_bars and cur_prices.get(t, 0.0) > 0:
                 p = cur_prices[t]
                 relevant_bars = [{"open": p, "high": p, "low": p, "close": p}]
@@ -182,13 +206,11 @@ def trigger_auto_sl_tp(
                 hit_sl = bool(sl_price and b["low"] <= sl_price)
                 hit_tp = bool(tp_price and b["high"] >= tp_price)
                 if hit_sl:
-                    # 同一バーで両方ヒットした場合は保守的に損切り優先。ギャップダウン時はバー始値で約定
                     base_p = min(float(sl_price), float(b["open"])) if b["open"] < sl_price else float(sl_price)
                     exec_price = round(base_p * (1 - slip_rate), 2)
                     hit_type = "SL"
                     break
                 if hit_tp:
-                    # 指値利確はギャップアップ時は有利約定、スリッページなし
                     exec_price = round(max(float(tp_price), float(b["open"])) if b["open"] > tp_price else float(tp_price), 2)
                     hit_type = "TP"
                     break
@@ -233,7 +255,6 @@ def trigger_auto_sl_tp(
 
 
 def record_valuation(market: str, state: dict, snapshot: dict, rules: dict, stamp: str) -> list[dict]:
-    """現在値でNAV履歴を更新し、最新リターン順位リストを返す"""
     prices = {t: d["price"] for t, d in snapshot["stocks"].items()}
     prices[snapshot["benchmark"]] = snapshot["benchmark_data"].get("price", 0.0)
 
@@ -275,7 +296,6 @@ def execute_live_decisions(
     pre_trades: list[dict] | None = None,
     pre_losses: list[dict] | None = None,
 ) -> dict:
-    """場中の現在値(成行＋スリッページ)で即時約定し、損益・反省キュー・順位を返す"""
     market_tz = rules.get("timezone", "Asia/Tokyo" if market == "JP" else "America/New_York")
     now_local = datetime.now(ZoneInfo(market_tz))
     today_local = str(now_local.date())
@@ -299,7 +319,6 @@ def execute_live_decisions(
         if used_model:
             pf["last_model"] = used_model
 
-        # 1) SELL
         for o in [x for x in orders if x.get("action") == "SELL"]:
             t = o.get("ticker")
             pos = pf["positions"].get(t)
@@ -334,7 +353,6 @@ def execute_live_decisions(
                         "buy_reason": buy_reason, "sell_reason": o.get("reason", ""),
                     })
 
-        # 2) BUY
         nav = pf["cash"] + sum(_pos_qty(p) * cur_prices.get(t, 0.0) for t, p in pf["positions"].items())
         for o in [x for x in orders if x.get("action") == "BUY"]:
             t = o.get("ticker")
@@ -404,6 +422,13 @@ def execute_live_decisions(
     state["last_session_id"] = f"{today_local}_{session}"
     state["last_checked_utc"] = snapshot.get("fetched_utc") or datetime.now(timezone.utc).isoformat()
     state["last_prices"] = cur_prices
+
+    max_days = int(rules.get("max_trading_days", 20))
+    just_completed = False
+    if state["trading_days"] >= max_days and session == "close":
+        state["completed"] = True
+        just_completed = True
+
     save_state(market, state)
 
     _append_trades_csv(_data_dir(market) / "trades.csv", trade_rows)
@@ -411,6 +436,9 @@ def execute_live_decisions(
     return {
         "executed": True,
         "stamp": stamp,
+        "trading_days": state["trading_days"],
+        "max_trading_days": max_days,
+        "completed": just_completed,
         "trade_rows": trade_rows,
         "loss_trades": loss_trades,
         "ranking": ranking,
