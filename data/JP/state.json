@@ -1,106 +1,68 @@
 {
-  "last_executed_date": "2026-12-22",
-  "last_session_id": "2026-12-22_close",
-  "trading_days": 1,
+  "start_date": "2026-12-22",
+  "max_trading_days": 20,
+  "completed": false,
+  "last_executed_date": null,
+  "last_session_id": null,
+  "last_checked_utc": null,
+  "trading_days": 0,
+  "last_prices": {},
   "portfolios": {
+    "gemini_allrounder": {
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
+    },
     "technical": {
-      "cash": 797238.6359999999,
-      "positions": {
-        "7013.T": {
-          "qty": 72.0,
-          "avg_cost": 2774.5,
-          "buy_date": "2026-12-22 10:40",
-          "buy_reason": "全SMA上抜け、出来高増伴う上昇トレンド、RSI過熱なし"
-        }
-      }
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     },
     "news_event": {
-      "cash": 993542.7475,
-      "positions": {}
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     },
     "momentum": {
-      "cash": 106718.61100000009,
-      "positions": {
-        "6501.T": {
-          "qty": 50.0,
-          "avg_cost": 5947.0,
-          "buy_date": "2026-12-22 11:14",
-          "buy_reason": "高値圏(dist_high=0)かつ中長期モメンタムが良好なため。"
-        },
-        "7203.T": {
-          "qty": 83.0,
-          "avg_cost": 3584.0,
-          "buy_date": "2026-12-22 11:14",
-          "buy_reason": "高値圏(dist_high=0)かつ出来高を伴う上昇トレンドのため。"
-        },
-        "7013.T": {
-          "qty": 107.0,
-          "avg_cost": 2781.0,
-          "buy_date": "2026-12-22 14:31",
-          "buy_reason": "直近1時間のモメンタムが強く、出来高も増加しておりトレンド発生と判断。"
-        }
-      }
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     },
     "contrarian": {
       "cash": 1000000.0,
-      "positions": {}
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     },
     "sentiment": {
-      "cash": 554394.6398,
-      "positions": {
-        "7012.T": {
-          "qty": 102.0,
-          "avg_cost": 1945.5,
-          "buy_date": "2026-12-22 10:40",
-          "buy_reason": "防衛産業基盤戦略の決定による政策的追い風と、強いモメンタムを評価。"
-        },
-        "8306.T": {
-          "qty": 32.0,
-          "avg_cost": 3039.0,
-          "buy_date": "2026-12-22 10:40",
-          "buy_reason": "金利上昇局面での銀行株の優位性と、安定したセンチメントを評価。"
-        },
-        "8766.T": {
-          "qty": 257.0,
-          "avg_cost": 581.6,
-          "buy_date": "2026-12-22 14:31",
-          "buy_reason": "バフェット後継者絶賛の強い好材料で資金流入初動を捉える"
-        }
-      }
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     },
     "index": {
-      "cash": 9025.015000000014,
-      "positions": {
-        "1321.T": {
-          "qty": 1550.0,
-          "avg_cost": 638.7,
-          "buy_date": "2026-12-22 10:40",
-          "buy_reason": "初日一括購入"
-        }
-      }
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     },
     "random": {
-      "cash": 101946.33100000024,
-      "positions": {
-        "8306.T": {
-          "qty": 98.0,
-          "avg_cost": 3039.0,
-          "buy_date": "2026-12-22 10:40",
-          "buy_reason": "ランダム購入"
-        },
-        "4385.T": {
-          "qty": 76.0,
-          "avg_cost": 3942.0,
-          "buy_date": "2026-12-22 10:40",
-          "buy_reason": "ランダム購入"
-        },
-        "6758.T": {
-          "qty": 70.0,
-          "avg_cost": 4235.0,
-          "buy_date": "2026-12-22 13:32",
-          "buy_reason": "ランダム購入"
-        }
-      }
+      "cash": 1000000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "",
+      "last_model": ""
     }
   }
 }

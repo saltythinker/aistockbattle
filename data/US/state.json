@@ -1,211 +1,138 @@
 {
+  "start_date": "2026-12-22",
+  "max_trading_days": 20,
+  "completed": false,
   "last_executed_date": "2026-12-22",
-  "trading_days": 2,
+  "last_session_id": "2026-12-22_open",
+  "last_checked_utc": "2026-12-22T14:42:51.122999+00:00",
+  "trading_days": 1,
+  "last_prices": {
+    "NVDA": 134.99,
+    "AAPL": 343.28,
+    "MSFT": 459.2,
+    "AMZN": 270.48,
+    "GOOGL": 287.31,
+    "META": 727.2,
+    "AVGO": 384.8,
+    "AMD": 469.97,
+    "TSM": 342.4,
+    "MU": 761.47,
+    "TSLA": 388.33,
+    "PLTR": 204.24,
+    "APP": 493.02,
+    "COIN": 95.31,
+    "MSTR": 58.6,
+    "NFLX": 63.57,
+    "UBER": 60.58,
+    "SPOT": 621.45,
+    "ORCL": 116.66,
+    "CRM": 155.69,
+    "JPM": 305.24,
+    "GS": 811.49,
+    "V": 438.33,
+    "LLY": 1324.92,
+    "UNH": 348.02,
+    "WMT": 122.89,
+    "COST": 1045.08,
+    "XOM": 158.82,
+    "LMT": 611.07,
+    "BA": 160.21,
+    "SPY": 727.53
+  },
   "portfolios": {
-    "technical": {
-      "cash": 490.4852552700015,
-      "positions": {
-        "PLTR": {
-          "qty": 9.689,
-          "avg_cost": 206.42,
-          "buy_date": "2026-12-21",
-          "buy_reason": "全移動平均上回りMACD強気、相対的高出来高で上昇継続を期待。"
-        },
-        "META": {
-          "qty": 2.7583,
-          "avg_cost": 725.08,
-          "buy_date": "2026-12-21",
-          "buy_reason": "全SMAプラス圏でMACD強いモメンタム、出来高伴う上昇トレンド。"
-        },
-        "TSLA": {
-          "qty": 4.9811,
-          "avg_cost": 401.52,
-          "buy_date": "2026-12-21",
-          "buy_reason": "全SMA上抜けでMACDプラス、RSI56台と過熱感なく上昇余地。"
-        },
-        "GOOGL": {
-          "qty": 6.7921,
-          "avg_cost": 294.46,
-          "buy_date": "2026-12-21",
-          "buy_reason": "出来高比最高水準で急伸、短期中期SMA上抜けMACDプラス転換。"
-        },
-        "AMZN": {
-          "qty": 5.5958,
-          "avg_cost": 268.06,
-          "buy_date": "2026-12-21",
-          "buy_reason": "移動平均パーフェクトオーダー形成、RSI適正水準でバンド上抜け。"
-        }
-      },
+    "gemini_allrounder": {
+      "cash": 10000.0,
+      "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "上昇トレンド銘柄が多く保有5銘柄もSMAやMACDの優位性を維持。シナリオ通り推移しており全銘柄ホールド。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "API一時混雑のためこの時間は静観。",
+      "last_model": "error_skip"
+    },
+    "technical": {
+      "cash": 10000.0,
+      "positions": {},
+      "total_fees": 0.0,
+      "last_market_view": "API一時混雑のためこの時間は静観。",
+      "last_model": "error_skip"
     },
     "news_event": {
-      "cash": 1992.030450420001,
-      "positions": {
-        "GOOGL": {
-          "qty": 10.1881,
-          "avg_cost": 294.46,
-          "buy_date": "2026-12-21",
-          "buy_reason": "新AIモデルGemini Helium発表による強いモメンタムを評価。"
-        },
-        "AMZN": {
-          "qty": 11.1915,
-          "avg_cost": 268.06,
-          "buy_date": "2026-12-21",
-          "buy_reason": "原子力エネルギーへの投資とAIショッピング提携の材料インパクト大。"
-        },
-        "META": {
-          "qty": 2.7583,
-          "avg_cost": 725.08,
-          "buy_date": "2026-12-21",
-          "buy_reason": "RBCによる推奨とAI動画ツールの評価上昇を材料視。"
-        }
-      },
+      "cash": 10000.0,
+      "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "米下院の対中半導体規制案可決で半導体株に逆風。既存保有株の材料は維持されており現金2割を残し静観。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "API一時混雑のためこの時間は静観。",
+      "last_model": "error_skip"
     },
     "momentum": {
-      "cash": 990.9686186500012,
-      "positions": {
-        "PLTR": {
-          "qty": 14.5335,
-          "avg_cost": 206.42,
-          "buy_date": "2026-12-21",
-          "buy_reason": "高値圏かつ直近のモメンタムが非常に強く、出来高も増加傾向。"
-        },
-        "META": {
-          "qty": 4.1375,
-          "avg_cost": 725.08,
-          "buy_date": "2026-12-21",
-          "buy_reason": "高値圏に近く、20日モメンタムが良好でトレンドが継続している。"
-        },
-        "AVGO": {
-          "qty": 7.6181,
-          "avg_cost": 393.8,
-          "buy_date": "2026-12-21",
-          "buy_reason": "高値圏にあり、安定した上昇トレンドと出来高の裏付けがある。"
-        }
-      },
+      "cash": 10000.0,
+      "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "保有3銘柄はいずれも高値圏でトレンドを維持。寄り付き直後は無理に動かず、残余現金を温存してホールド。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "API一時混雑のためこの時間は静観。",
+      "last_model": "error_skip"
     },
     "contrarian": {
-      "cash": 4994.997740743001,
-      "positions": {
-        "CRM": {
-          "qty": 15.6534,
-          "avg_cost": 159.71,
-          "buy_date": "2026-12-21",
-          "buy_reason": "RSIが24.3と売られすぎており自律反発を狙う"
-        },
-        "MSTR": {
-          "qty": 42.7131,
-          "avg_cost": 58.53,
-          "buy_date": "2026-12-21",
-          "buy_reason": "25日線乖離が-19%と大きく売られすぎ水準にあるため"
-        }
-      },
+      "cash": 10000.0,
+      "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "主要銘柄は底堅いが、CRMとMSTRは依然として売られすぎ水準。シナリオ通り反発を待つためホールドを継続する。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "API一時混雑のためこの時間は静観。",
+      "last_model": "error_skip"
     },
     "sentiment": {
-      "cash": 4994.988678690001,
-      "positions": {
-        "META": {
-          "qty": 3.4479,
-          "avg_cost": 725.08,
-          "buy_date": "2026-12-21",
-          "buy_reason": "RBCの推奨やAIビデオツールへの熱狂的な話題を受けて買い"
-        },
-        "AMZN": {
-          "qty": 9.3263,
-          "avg_cost": 268.06,
-          "buy_date": "2026-12-21",
-          "buy_reason": "大規模な原子力エネルギー契約とAIショッピングの話題性を評価"
-        }
-      },
+      "cash": 10000.0,
+      "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "市場は方向感に欠け、半導体関連の規制懸念とAIへの期待が交錯。現状はポジションを維持し、様子見。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "API一時混雑のためこの時間は静観。",
+      "last_model": "error_skip"
     },
     "index": {
-      "cash": 90.0966846880001,
+      "cash": 90.06807810999999,
       "positions": {
         "SPY": {
-          "qty": 13.5368,
-          "avg_cost": 731.34,
-          "buy_date": "2026-12-21",
+          "qty": 13.601,
+          "avg_cost": 727.89,
+          "buy_date": "2026-12-22 09:43",
           "buy_reason": "初日一括購入"
         }
       },
-      "total_fees": 0.0,
-      "last_market_view": "インデックスをそのまま保有継続。",
+      "total_fees": 14.8,
+      "last_market_view": "市場平均インデックスに全額投資して20営業日ホールド。",
       "last_model": "rule"
     },
     "random": {
-      "cash": 991.0355555200013,
+      "cash": 990.9751671919989,
       "positions": {
-        "GOOGL": {
-          "qty": 10.1881,
-          "avg_cost": 294.46,
-          "buy_date": "2026-12-21",
-          "buy_reason": "ランダム購入"
+        "AAPL": {
+          "qty": 8.7349,
+          "avg_cost": 343.45,
+          "buy_date": "2026-12-22 09:43",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 326.28,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 377.8
         },
-        "MU": {
-          "qty": 3.7334,
-          "avg_cost": 803.55,
-          "buy_date": "2026-12-21",
-          "buy_reason": "ランダム購入"
+        "APP": {
+          "qty": 6.0819,
+          "avg_cost": 493.27,
+          "buy_date": "2026-12-22 09:43",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 468.61,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 542.6
         },
-        "UBER": {
-          "qty": 49.7678,
-          "avg_cost": 60.28,
-          "buy_date": "2026-12-21",
-          "buy_reason": "ランダム購入"
+        "WMT": {
+          "qty": 24.4002,
+          "avg_cost": 122.95,
+          "buy_date": "2026-12-22 09:43",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 116.8,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 135.25
         }
       },
-      "total_fees": 0.0,
-      "last_market_view": "ランダム判定：この時間は様子見。",
+      "total_fees": 13.46,
+      "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
-  },
-  "last_session_id": "2026-12-22_open",
-  "last_checked_utc": "2026-12-22T14:04:04.712289+00:00",
-  "last_prices": {
-    "NVDA": 141.48,
-    "AAPL": 341.91,
-    "MSFT": 458.82,
-    "AMZN": 269.49,
-    "GOOGL": 290.11,
-    "META": 722.3,
-    "AVGO": 399.99,
-    "AMD": 504.94,
-    "TSM": 358.23,
-    "MU": 800.83,
-    "TSLA": 391.4,
-    "PLTR": 207.01,
-    "APP": 496.25,
-    "COIN": 96.79,
-    "MSTR": 57.97,
-    "NFLX": 63.06,
-    "UBER": 60.42,
-    "SPOT": 611.17,
-    "ORCL": 120.99,
-    "CRM": 155.33,
-    "JPM": 305.92,
-    "GS": 821.06,
-    "V": 432.51,
-    "LLY": 1314.28,
-    "UNH": 348.5,
-    "WMT": 121.6,
-    "COST": 1030.44,
-    "XOM": 155.91,
-    "LMT": 609.94,
-    "BA": 161.16,
-    "SPY": 731.54
   }
 }
