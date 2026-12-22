@@ -4,44 +4,44 @@
   "completed": false,
   "last_executed_date": "2026-12-22",
   "last_session_id": "2026-12-22_mid",
-  "last_checked_utc": "2026-12-22T17:27:09.880146+00:00",
+  "last_checked_utc": "2026-12-22T18:22:00.304843+00:00",
   "trading_days": 1,
   "last_prices": {
-    "NVDA": 134.27,
-    "AAPL": 341.08,
-    "MSFT": 456.23,
-    "AMZN": 270.47,
-    "GOOGL": 287.06,
-    "META": 731.2,
-    "AVGO": 383.41,
-    "AMD": 467.2,
-    "TSM": 341.79,
-    "MU": 766.31,
-    "TSLA": 388.52,
-    "PLTR": 203.88,
-    "APP": 495.07,
-    "COIN": 92.96,
-    "MSTR": 57.43,
-    "NFLX": 62.99,
-    "UBER": 60.53,
-    "SPOT": 622.29,
-    "ORCL": 116.45,
-    "CRM": 152.96,
-    "JPM": 305.73,
-    "GS": 804.7,
-    "V": 438.45,
-    "LLY": 1321.92,
-    "UNH": 344.58,
-    "WMT": 122.2,
-    "COST": 1042.53,
-    "XOM": 158.47,
-    "LMT": 612.76,
-    "BA": 160.3,
-    "SPY": 725.0
+    "NVDA": 134.79,
+    "AAPL": 341.37,
+    "MSFT": 457.47,
+    "AMZN": 271.11,
+    "GOOGL": 288.36,
+    "META": 733.63,
+    "AVGO": 386.04,
+    "AMD": 468.1,
+    "TSM": 343.04,
+    "MU": 766.84,
+    "TSLA": 389.94,
+    "PLTR": 205.07,
+    "APP": 495.18,
+    "COIN": 93.01,
+    "MSTR": 57.22,
+    "NFLX": 63.15,
+    "UBER": 60.66,
+    "SPOT": 621.14,
+    "ORCL": 116.67,
+    "CRM": 153.86,
+    "JPM": 305.97,
+    "GS": 806.75,
+    "V": 437.94,
+    "LLY": 1326.31,
+    "UNH": 344.88,
+    "WMT": 122.26,
+    "COST": 1042.74,
+    "XOM": 158.54,
+    "LMT": 614.08,
+    "BA": 161.12,
+    "SPY": 726.36
   },
   "portfolios": {
     "gemini_allrounder": {
-      "cash": 6997.036475438999,
+      "cash": 5496.899188791,
       "positions": {
         "META": {
           "qty": 2.7259,
@@ -62,14 +62,24 @@
           "stop_loss_price": 193.92,
           "take_profit_pct": 12.0,
           "take_profit_price": 231.06
+        },
+        "V": {
+          "qty": 3.4203,
+          "avg_cost": 438.16,
+          "buy_date": "2026-12-22 13:26",
+          "buy_reason": "年末商戦の決済成長報道と高値圏での堅調なモメンタムを評価し分散投資。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 420.63,
+          "take_profit_pct": 9.0,
+          "take_profit_price": 477.59
         }
       },
-      "total_fees": 4.49,
-      "last_market_view": "地政学リスクと消費者心理悪化でリスクオフ。半導体規制が重石だが、METAとPLTRはトレンド維持のためホールド。",
-      "last_model": "gemini-3.1-flash-lite+rss"
+      "total_fees": 6.74,
+      "last_market_view": "半導体輸出規制と消費者信頼感低下で上値重い。保有株は維持し、年末商戦好調のVを分散組入れ。",
+      "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
-      "cash": 7997.984032048,
+      "cash": 5997.466562097,
       "positions": {
         "V": {
           "qty": 4.5546,
@@ -80,11 +90,21 @@
           "stop_loss_price": 421.56,
           "take_profit_pct": 8.0,
           "take_profit_price": 474.25
+        },
+        "TSLA": {
+          "qty": 5.1227,
+          "avg_cost": 390.13,
+          "buy_date": "2026-12-22 13:26",
+          "buy_reason": "GC発生かつ全SMA上抜け、MACD上昇加速とBB中央付近で上値余地大。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 374.52,
+          "take_profit_pct": 8.0,
+          "take_profit_price": 421.34
         }
       },
-      "total_fees": 3.0,
-      "last_market_view": "全体的に調整局面。ASSET_28はトレンド転換の初動であり、ホールドを継続して様子を見る。",
-      "last_model": "gemini-3.1-flash-lite"
+      "total_fees": 5.97,
+      "last_market_view": "1時間足は反発基調で上昇トレンド銘柄が堅調。保有銘柄を維持しつつ、GC初動の好位置銘柄を選別買い。",
+      "last_model": "gemini-4-hydrogen"
     },
     "news_event": {
       "cash": 7998.0344634289995,
@@ -101,8 +121,8 @@
         }
       },
       "total_fees": 3.01,
-      "last_market_view": "対中半導体規制法案の可決を受け、ハイテク株全般に売り圧力が強まっています。METAはホールドし、様子見を継続します。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "半導体規制法案の通過で関連株は軟調。新規の強い好材料が乏しいため、METAを保有継続し現金待機する。",
+      "last_model": "gemini-4-hydrogen"
     },
     "momentum": {
       "cash": 4000.279344071,
@@ -139,8 +159,8 @@
         }
       },
       "total_fees": 9.0,
-      "last_market_view": "全体的に上値が重い展開。保有銘柄はトレンド継続中であり、損切りラインに達していないためホールドを継続する。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "保有3銘柄はいずれも場中プラス圏でモメンタム維持。他の新規候補に突出した優位性はなく、現状維持で様子見。",
+      "last_model": "gemini-4-hydrogen"
     },
     "contrarian": {
       "cash": 6797.982573392,
@@ -167,14 +187,14 @@
         }
       },
       "total_fees": 4.86,
-      "last_market_view": "VIXは17台と落ち着くもハイテク中心に軟調。保有中のCRMは継続し、売られすぎのMSTRを少額逆張り。",
+      "last_market_view": "VIXは17台で落ち着いているが売られすぎ銘柄は限定的。保有中のCRMとMSTRの反発待ちで様子見。",
       "last_model": "gemini-4-hydrogen"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "リスクオフ地合いで値上がり銘柄20%。輸出規制懸念で半導体軟調、出来高伴う資金流入なく現金待機。",
+      "last_market_view": "米半導体規制や格下げ懸念で市場は方向感乏しく混合。出来高急増もなく明確な資金流入が見られないため現金待機。",
       "last_model": "gemini-4-hydrogen"
     },
     "index": {
@@ -192,7 +212,7 @@
       "last_model": "rule"
     },
     "random": {
-      "cash": 977.0179366489992,
+      "cash": 991.9022068849981,
       "positions": {
         "GOOGL": {
           "qty": 10.3384,
@@ -204,16 +224,6 @@
           "take_profit_pct": 10.0,
           "take_profit_price": 319.2
         },
-        "META": {
-          "qty": 4.0889,
-          "avg_cost": 733.69,
-          "buy_date": "2026-12-22 10:32",
-          "buy_reason": "ランダム購入",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 697.01,
-          "take_profit_pct": 10.0,
-          "take_profit_price": 807.06
-        },
         "AMD": {
           "qty": 6.3473,
           "avg_cost": 469.5,
@@ -223,10 +233,20 @@
           "stop_loss_price": 446.02,
           "take_profit_pct": 10.0,
           "take_profit_price": 516.45
+        },
+        "SPOT": {
+          "qty": 4.791,
+          "avg_cost": 621.45,
+          "buy_date": "2026-12-22 13:26",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 590.38,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 683.6
         }
       },
-      "total_fees": 22.41,
-      "last_market_view": "ランダム判定：この時間は様子見。",
+      "total_fees": 31.38,
+      "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
   }
