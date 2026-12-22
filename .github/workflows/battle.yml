@@ -33,6 +33,11 @@ on:
 permissions:
   contents: write
 
+# 遅延による重複実行・git push衝突を防止（進行中ジョブは止めず順次待機）
+concurrency:
+  group: ai-stock-battle-main
+  cancel-in-progress: false
+
 jobs:
   run-battle:
     runs-on: ubuntu-latest
@@ -80,7 +85,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/ docs/
-          git diff --staged --quiet || git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-          git push
-          git diff --staged --quiet || git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update battle data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              echo "Push conflict detected, retrying ($i/3)..."
+              sleep 5
+            done
+          fi
