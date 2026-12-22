@@ -30,9 +30,14 @@ def send_slack_report(
             val = float(t["pnl_pct"])
             emoji = "🟢" if val >= 0 else "🔴"
             pnl_str = f" ({emoji} {val:+.2f}%)"
+        tag = ""
+        if t.get("model") == "auto_sl":
+            tag = "🛑 "
+        elif t.get("model") == "auto_tp":
+            tag = "🎯 "
         name = AGENT_LABELS.get(t["agent"], t["agent"])
         trade_lines.append(
-            f"• [{name}] *{t['action']}* `{t['ticker']}` @ {t['price']}{pnl_str} — {t['reason']}"
+            f"• {tag}[{name}] *{t['action']}* `{t['ticker']}` @ {t['price']}{pnl_str} — {t['reason']}"
         )
     if not trade_lines:
         trade_lines = ["• この時間は売買なし（全AIホールド）"]
@@ -75,7 +80,7 @@ def send_slack_report(
     if dash_url:
         blocks.append({
             "type": "context",
-            "elements": [{"type": "mrkdwn", "text": f"<{dash_url}|▶ ダッシュボードで詳細グラフを見る>"}],
+            "elements": [{"type": "mrkdwn", "text": f"<{dash_url}|▶ ダッシュボードで保有株・リスク指標・グラフを見る>"}],
         })
 
     req = urllib.request.Request(
