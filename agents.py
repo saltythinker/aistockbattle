@@ -1,12 +1,16 @@
 from __future__ import annotations
-from datetime import datetime
+from calendar import timegm
+from datetime import datetime, timezone
 import json
 import os
 import random
 import re
 import time
 from typing import Literal
+import urllib.parse
+import urllib.request
 from zoneinfo import ZoneInfo
+import feedparser
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
@@ -34,7 +38,7 @@ AGENT_LABELS = {
 }
 
 STYLE_PROFILES = {
-    "gemini_allrounder": "【情報制限なし・Google検索付き総合裁量AI】テクニカル・ニュース・モメンタム・逆張り・市場全体の地合い(VIX/ブレッドス)に加え、Google検索で最新マクロ・決算・速報ニュースまでリアルタイムに裏取りし、最も勝率とリスクリワードが高い総合判断を行え。",
+    "gemini_allrounder": "【情報制限なし・最新Webニュース付き総合裁量AI】テクニカル・個別ニュース・マクロ速報・モメンタム・逆張り・市場全体の地合い(VIX/ブレッドス)のすべてを統合し、最も勝率とリスクリワードが高い総合判断を行え。",
     "technical": "【純粋テクニカル分析】移動平均の並び(ma_cross)・日足/15分足RSIとその変化(rsi14_chg)・MACD転換(macd_signal/chg)・BB(bb_z)・出来高変化のみから機械的に判断せよ。",
     "news_event": "【ニュース・イベントドリブン】特に[NEW]マーク付きの直近2.5時間以内の新着材料（決算、上方修正、提携、製品、政策等）と初動反応を重視せよ。古いニュースの焼き直しには飛び乗るな。",
     "momentum": "【モメンタム順張り】直近1時間・当日場中・5日・20日の上昇率が高く、出来高増加かつ高値圏(dist_highが0に近い)の強い銘柄に順張りせよ。勢いが失速した保有株は速やかに撤退せよ。",
@@ -124,6 +128,39 @@ def _extract_json_block(text: str) -> str:
     return s
 
 
+def _fetch_macro_news(market: str) -> list[str]:
+    """無料Google News RSSからマクロ・市場全体の最新ニュースを取得（API検索課金ゼロ）"""
+    if market == "JP":
+        queries = ["日経平均 株式", "日銀 為替 ドル円"]
+        hl, gl, ceid = "ja", "JP", "JP:ja"
+    else:
+        queries = ["US stock market S&P 500", "Fed interest rate CPI stock"]
+        hl, gl, ceid = "en-US", "US", "US:en"
+
+    now_ts = datetime.now(timezone.utc).timestamp()
+    items: list[tuple[float, str]] = []
+    seen: set[str] = set()
+    for q in queries:
+        try:
+            url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}+when:1d&hl={hl}&gl={gl}&ceid={ceid}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=6) as res:
+                feed = feedparser.parse(res.read())
+            for entry in feed.entries[:6]:
+                title = getattr(entry, "title", "").strip()
+                if not title or title in seen:
+                    continue
+                seen.add(title)
+                pub_struct = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
+                age_h = max(0.0, round((now_ts - timegm(pub_struct)) / 3600.0, 1)) if pub_struct else 12.0
+                tag = "NEW " if age_h <= 2.5 else ""
+                items.append((age_h, f"[{tag}{age_h}h前] {title}"))
+        except Exception:
+            pass
+    items.sort(key=lambda x: x[0])
+    return [text for _, text in items[:8]]
+
+
 def _portfolio_summary(
     portfolio: dict,
     prices: dict[str, float],
@@ -187,7 +224,7 @@ def _discover_models(client: genai.Client) -> list[str]:
             if methods and not any("generateContent" in str(x) for x in methods):
                 continue
             found.append(name)
-        print(f"  -> Discovered API models: {found[:10]}", flush=True)
+        print(f"  -> Discovered API models: {found[:12]}", flush=True)
     except Exception as e:
         print(f"  -> Model list lookup skipped: {str(e)[:120]}", flush=True)
     _DISCOVERED_MODELS = found
@@ -197,17 +234,16 @@ def _discover_models(client: genai.Client) -> list[str]:
 def _candidate_models(client: genai.Client) -> list[str]:
     primary = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
     base_models = [
-        "gemini-3.5-flash-lite",
+        "gemini-4-hydrogen",
+        "gemini-3.1-flash-lite",
         primary,
         "gemini-3.6-flash",
-        "gemini-3.1-flash-lite",
-        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
     ]
     discovered = _discover_models(client)
-    extra_fast = [m for m in discovered if any(k in m for k in ("lite", "flash", "helium"))]
+    extra_fast = [m for m in discovered if any(k in m for k in ("lite", "flash", "hydrogen", "helium"))]
     ordered = list(dict.fromkeys(([_ACTIVE_MODEL] if _ACTIVE_MODEL else []) + base_models + extra_fast))
-    avail = [m for m in ordered if m not in _SKIP_MODELS]
-    return avail if avail else ordered
+    return [m for m in ordered if m not in _SKIP_MODELS]
 
 
 def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[BaseModel, str]:
@@ -221,9 +257,10 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[Ba
 
     last_err = None
     for round_idx in range(2):
-        for model_id in list(models):
-            if model_id in _SKIP_MODELS:
-                continue
+        avail = [m for m in models if m not in _SKIP_MODELS]
+        if not avail:
+            break
+        for model_id in avail:
             try:
                 resp = client.models.generate_content(
                     model=model_id,
@@ -253,17 +290,21 @@ def _call_gemini(system_prompt: str, user_payload: dict, schema_cls) -> tuple[Ba
     raise RuntimeError(f"Gemini API call failed: {last_err}")
 
 
-def _call_gemini_with_search(system_prompt: str, user_payload: dict, schema_cls) -> tuple[BaseModel, str]:
-    """Google Search Grounding付きでリアルタイム検索しながら判断（失敗しても通常モデル除外リストを汚染しない）"""
+def _call_gemini_with_optional_search(system_prompt: str, user_payload: dict, schema_cls) -> tuple[BaseModel, str]:
+    """無料枠ではRSS検索＋通常API呼び出しを使用。有料枠でENABLE_GEMINI_SEARCH=1指定時のみ公式Search Groundingを有効化"""
+    use_official_search = os.getenv("ENABLE_GEMINI_SEARCH", "0").strip() == "1"
+    if not use_official_search:
+        res, model_id = _call_gemini(system_prompt, user_payload, schema_cls)
+        return res, f"{model_id}+rss"
+
     global _ACTIVE_MODEL
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is empty")
     client = genai.Client(api_key=api_key)
-    models = _candidate_models(client)[:4]
+    models = _candidate_models(client)[:3]
     prompt = json.dumps(user_payload, ensure_ascii=False)
     search_tool = types.Tool(google_search=types.GoogleSearch())
-
     json_guide = (
         "\n\n【出力形式】必ず次のJSONオブジェクトのみを出力せよ（前後の説明文は禁止）:\n"
         '{"market_view":"60文字以内の相場観","orders":[{"action":"BUYまたはSELL","ticker":"銘柄コード",'
@@ -288,15 +329,12 @@ def _call_gemini_with_search(system_prompt: str, user_payload: dict, schema_cls)
             return parsed, f"{model_id}+search"
         except Exception as e:
             last_err = e
-            msg = str(e)
-            print(f"  -> Search fallback {model_id}: {msg[:160]}", flush=True)
-            if "404" in msg or "NOT_FOUND" in msg:
-                _SKIP_MODELS.add(model_id)
-            else:
-                time.sleep(2)
+            print(f"  -> Search fallback {model_id}: {str(e)[:160]}", flush=True)
+            time.sleep(2)
 
-    print(f"  -> Search grounding unavailable ({str(last_err)[:120]}), falling back to full-data mode...", flush=True)
-    return _call_gemini(system_prompt, user_payload, schema_cls)
+    print(f"  -> Search grounding unavailable ({str(last_err)[:100]}), using RSS+full-data mode...", flush=True)
+    res, model_id = _call_gemini(system_prompt, user_payload, schema_cls)
+    return res, f"{model_id}+rss"
 
 
 def reflect_on_loss(
@@ -412,6 +450,7 @@ def decide_for_agent(
 
     if agent_id == "gemini_allrounder":
         pf_info = _portfolio_summary(portfolio, prices, market_tz)
+        macro_headlines = _fetch_macro_news(market)
         all_stocks = {}
         for t, d in stocks.items():
             ninfo = news_map.get(t, {"new_2h_count": 0, "headlines": []})
@@ -435,17 +474,18 @@ def decide_for_agent(
         search_prompt = (
             common_rule
             + f" 対象ユニバース({market}市場の指定30銘柄のみ売買可)と現在の市場環境について、"
-            "必要ならGoogle検索で直近の重要マクロ指標・決算・速報ニュースをリアルタイムに確認した上で、"
-            "すべてのデータ（テクニカル＋ニュース＋モメンタム＋逆張り＋市場ブレッドス）を統合して最善の売買判断を下せ。"
+            "最新マクロ速報(macro_news)・個別ニュース・テクニカル・モメンタム・逆張り・市場ブレッドスの"
+            "すべての情報を統合して最善の売買判断を下せ。"
         )
         payload = {
             "session": session,
             "benchmark": snapshot["benchmark_data"],
             "market_breadth": snapshot.get("market_breadth", {"vix": snapshot["vix"]}),
+            "macro_news": macro_headlines,
             "portfolio": pf_info,
             "universe_all_data": all_stocks,
         }
-        dec, used_model = _call_gemini_with_search(search_prompt, payload, TradeDecision)
+        dec, used_model = _call_gemini_with_optional_search(search_prompt, payload, TradeDecision)
         out = dec.model_dump()
         out["orders"] = [o for o in out["orders"] if o["ticker"] in stocks]
         out["model"] = used_model
