@@ -25,8 +25,21 @@
       "positions": {}
     },
     "momentum": {
-      "cash": 1000000.0,
-      "positions": {}
+      "cash": 404583.1780000001,
+      "positions": {
+        "6501.T": {
+          "qty": 50.0,
+          "avg_cost": 5947.0,
+          "buy_date": "2026-12-22 11:14",
+          "buy_reason": "高値圏(dist_high=0)かつ中長期モメンタムが良好なため。"
+        },
+        "7203.T": {
+          "qty": 83.0,
+          "avg_cost": 3584.0,
+          "buy_date": "2026-12-22 11:14",
+          "buy_reason": "高値圏(dist_high=0)かつ出来高を伴う上昇トレンドのため。"
+        }
+      }
     },
     "contrarian": {
       "cash": 1000000.0,
