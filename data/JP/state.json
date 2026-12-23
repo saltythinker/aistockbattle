@@ -2,67 +2,137 @@
   "start_date": "2026-12-22",
   "max_trading_days": 20,
   "completed": false,
-  "last_executed_date": null,
-  "last_session_id": null,
-  "last_checked_utc": null,
-  "trading_days": 0,
-  "last_prices": {},
+  "last_executed_date": "2026-12-23",
+  "last_session_id": "2026-12-23_open",
+  "last_checked_utc": "2026-12-23T01:10:22.175264+00:00",
+  "trading_days": 1,
+  "last_prices": {
+    "8035.T": 8247.0,
+    "6857.T": 28280.0,
+    "6920.T": 38760.0,
+    "6146.T": 46000.0,
+    "9984.T": 4376.0,
+    "5803.T": 2373.0,
+    "7011.T": 3470.0,
+    "7012.T": 1939.5,
+    "7013.T": 2764.5,
+    "6501.T": 5815.0,
+    "6758.T": 4243.0,
+    "6861.T": 15455.0,
+    "7203.T": 3599.0,
+    "8058.T": 5151.0,
+    "8001.T": 2346.5,
+    "9101.T": 6982.0,
+    "4063.T": 5547.0,
+    "8306.T": 3033.0,
+    "8316.T": 2953.5,
+    "8766.T": 581.0,
+    "7974.T": 9118.0,
+    "8136.T": 969.8,
+    "9983.T": 76920.0,
+    "6098.T": 16210.0,
+    "4755.T": 608.8,
+    "4385.T": 3831.0,
+    "4519.T": 7321.0,
+    "4568.T": 3011.0,
+    "9432.T": 179.5,
+    "9433.T": 2882.0,
+    "1321.T": 632.8
+  },
   "portfolios": {
     "gemini_allrounder": {
       "cash": 1000000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "last_market_view": "米ハイテク株安を受け売り先行。地合いは弱含みで、無理なエントリーは避け様子見を継続する。",
+      "last_model": "gemini-3.1-flash-lite+rss"
     },
     "technical": {
       "cash": 1000000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "last_market_view": "寄り付きは全体的に方向感に欠け、MACD転換銘柄も限定的。様子見を継続し、トレンドの明確化を待つ。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
       "cash": 1000000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "last_market_view": "米ハイテク株安の影響で半導体関連が軟調。川崎重工の合弁設立材料はポジティブだが、全体相場を見極め待機。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
       "cash": 1000000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "last_market_view": "寄り付き直後は方向感模索。モメンタム上位銘柄も高値圏からの調整が見られ、無理なエントリーは避けて様子見。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
       "cash": 1000000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "last_market_view": "全体的に過熱感があり、逆張り妙味のある銘柄は限定的。8136.Tが売られすぎ水準のため監視。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 1000000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "last_market_view": "米ハイテク株安の影響で日経平均は軟調。半導体関連の売りが重石となっており、様子見が賢明。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
-      "cash": 1000000.0,
-      "positions": {},
-      "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "cash": 9443.873439999996,
+      "positions": {
+        "1321.T": {
+          "qty": 1563.0,
+          "avg_cost": 633.12,
+          "buy_date": "2026-12-23 10:10",
+          "buy_reason": "初日一括購入"
+        }
+      },
+      "total_fees": 1489.73,
+      "last_market_view": "市場平均インデックスに全額投資して20営業日ホールド。",
+      "last_model": "rule"
     },
     "random": {
-      "cash": 1000000.0,
-      "positions": {},
-      "total_fees": 0.0,
-      "last_market_view": "",
-      "last_model": ""
+      "cash": 101470.34798000002,
+      "positions": {
+        "5803.T": {
+          "qty": 126.0,
+          "avg_cost": 2374.19,
+          "buy_date": "2026-12-23 10:10",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 2255.48,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 2611.61
+        },
+        "7011.T": {
+          "qty": 86.0,
+          "avg_cost": 3471.73,
+          "buy_date": "2026-12-23 10:10",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 3298.14,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 3818.9
+        },
+        "9432.T": {
+          "qty": 1670.0,
+          "avg_cost": 179.59,
+          "buy_date": "2026-12-23 10:10",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 170.61,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 197.55
+        }
+      },
+      "total_fees": 1346.66,
+      "last_market_view": "ランダムに銘柄を入れ替え。",
+      "last_model": "rule"
     }
   }
 }
