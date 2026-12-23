@@ -9,3 +9,6 @@ date,agent,action,ticker,qty,price,pnl_pct,reason,market_view,model
 2026-12-23 14:32,gemini_allrounder,BUY,7974.T,21,9207.6,,悪地合いの中でプラス推移し高値圏維持、需給良好なディフェンシブ成長株,米半導体規制懸念で日経平均は軟調だが出来高薄。半導体から防衛・ゲームなど底堅い個別株への選別物色。,gemini-4-hydrogen+rss
 2026-12-23 14:32,random,SELL,5803.T,126.0,2373.81,-0.22,ランダム売却,ランダムに銘柄を入れ替え。,rule
 2026-12-23 14:32,random,BUY,9984.T,67,4452.22,,ランダム購入,ランダムに銘柄を入れ替え。,rule
+2026-12-23 16:17,technical,BUY,9101.T,35,6965.48,,GCかつMACD拡大、RSI56台でBB+1.15σと過熱感なく順張り,全体は小幅調整も一部でGC・MACD好転が出現。順張り厳選で打診買い。,gemini-4-hydrogen
+2026-12-23 16:17,technical,BUY,7203.T,55,3587.79,,GCとMACD好転に加え出来高増1.13倍、押し目形成で上昇初動狙い,全体は小幅調整も一部でGC・MACD好転が出現。順張り厳選で打診買い。,gemini-4-hydrogen
+2026-12-23 16:17,technical,BUY,4568.T,66,3012.51,,MA強気配列とMACD好転、RSI58台・BB+1.16σの押し目買い,全体は小幅調整も一部でGC・MACD好転が出現。順張り厳選で打診買い。,gemini-4-hydrogen
