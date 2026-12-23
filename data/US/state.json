@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-23",
   "last_session_id": "2026-12-23_mid",
-  "last_checked_utc": "2026-12-23T19:30:19.014727+00:00",
+  "last_checked_utc": "2026-12-23T20:21:12.136972+00:00",
   "trading_days": 2,
   "last_prices": {
-    "NVDA": 138.7,
-    "AAPL": 342.91,
-    "MSFT": 458.95,
-    "AMZN": 272.22,
-    "GOOGL": 289.22,
-    "META": 730.52,
-    "AVGO": 395.85,
-    "AMD": 478.22,
-    "TSM": 347.16,
-    "MU": 769.08,
-    "TSLA": 394.35,
-    "PLTR": 207.5,
-    "APP": 495.06,
-    "COIN": 97.99,
-    "MSTR": 61.13,
-    "NFLX": 64.47,
-    "UBER": 61.26,
-    "SPOT": 613.14,
-    "ORCL": 118.26,
-    "CRM": 154.01,
-    "JPM": 309.37,
-    "GS": 813.04,
-    "V": 440.65,
-    "LLY": 1332.09,
-    "UNH": 346.3,
-    "WMT": 123.21,
-    "COST": 1047.34,
-    "XOM": 159.42,
-    "LMT": 621.93,
-    "BA": 161.24,
-    "SPY": 732.6
+    "NVDA": 139.71,
+    "AAPL": 342.27,
+    "MSFT": 459.11,
+    "AMZN": 272.41,
+    "GOOGL": 289.08,
+    "META": 730.58,
+    "AVGO": 398.39,
+    "AMD": 480.93,
+    "TSM": 348.26,
+    "MU": 770.42,
+    "TSLA": 392.66,
+    "PLTR": 207.81,
+    "APP": 495.93,
+    "COIN": 98.03,
+    "MSTR": 61.24,
+    "NFLX": 64.49,
+    "UBER": 61.12,
+    "SPOT": 613.12,
+    "ORCL": 118.12,
+    "CRM": 154.09,
+    "JPM": 309.18,
+    "GS": 813.84,
+    "V": 440.77,
+    "LLY": 1330.52,
+    "UNH": 345.42,
+    "WMT": 123.24,
+    "COST": 1046.27,
+    "XOM": 159.07,
+    "LMT": 620.93,
+    "BA": 161.14,
+    "SPY": 733.02
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -75,8 +75,8 @@
         }
       },
       "total_fees": 6.74,
-      "last_market_view": "インフレ指標待ちで様子見ムード。主要銘柄は堅調だが、過熱感もありホールド継続が賢明。",
-      "last_model": "gemini-3.1-flash-lite+rss"
+      "last_market_view": "PCEインフレ上振れで上値重いが半導体主導で底堅い。薄商いの場中であり既存3銘柄を維持し様子見。",
+      "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
       "cash": 5997.466562097,
@@ -103,7 +103,7 @@
         }
       },
       "total_fees": 5.97,
-      "last_market_view": "主要銘柄は堅調だが、過熱感のある銘柄も散見される。保有銘柄はトレンド継続中につきホールド。",
+      "last_market_view": "主要銘柄は堅調だが、一部でMACDの勢い低下が見られる。保有銘柄はトレンド継続中につきホールド。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
@@ -131,7 +131,7 @@
         }
       },
       "total_fees": 6.76,
-      "last_market_view": "主要ハイテク株は底堅く、AI関連のモメンタムは継続。新規材料は限定的のため、既存ポジションを維持しつつ様子見。",
+      "last_market_view": "主要ハイテク株は底堅く、AI関連のモメンタムが継続。ポートフォリオは現状維持でトレンドを追う。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
@@ -189,7 +189,7 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要銘柄は高値圏を維持しトレンドは継続中。保有銘柄のモメンタムも崩れていないため、現状維持で利益の伸長を待つ。",
+      "last_market_view": "主要銘柄は高値圏を維持しトレンド継続中。保有銘柄の優位性は崩れておらず、ホールドで利益最大化を狙う。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
@@ -217,14 +217,14 @@
         }
       },
       "total_fees": 4.86,
-      "last_market_view": "主要銘柄は底堅く推移。保有株は反発基調のため、シナリオ通り利確目標までホールドを継続します。",
+      "last_market_view": "主要銘柄は底堅く推移。保有株は反発基調にあるため、シナリオ通りホールドを継続し利益を伸ばす。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "市場は全体的に強気だが、主要ハイテク株は高値圏で一服。過熱感を警戒し、新規エントリーは見送る。",
+      "last_market_view": "市場は強弱混在で方向感に欠ける。主要ハイテク株は高値圏で推移しているが、追随買いには慎重を期すべき局面。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
