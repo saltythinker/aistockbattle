@@ -3,41 +3,41 @@
   "max_trading_days": 20,
   "completed": false,
   "last_executed_date": "2026-12-23",
-  "last_session_id": "2026-12-23_mid",
-  "last_checked_utc": "2026-12-23T20:21:12.136972+00:00",
+  "last_session_id": "2026-12-23_close",
+  "last_checked_utc": "2026-12-23T21:20:45.314049+00:00",
   "trading_days": 2,
   "last_prices": {
-    "NVDA": 139.71,
-    "AAPL": 342.27,
-    "MSFT": 459.11,
-    "AMZN": 272.41,
-    "GOOGL": 289.08,
-    "META": 730.58,
-    "AVGO": 398.39,
-    "AMD": 480.93,
-    "TSM": 348.26,
-    "MU": 770.42,
-    "TSLA": 392.66,
-    "PLTR": 207.81,
-    "APP": 495.93,
-    "COIN": 98.03,
-    "MSTR": 61.24,
-    "NFLX": 64.49,
-    "UBER": 61.12,
-    "SPOT": 613.12,
-    "ORCL": 118.12,
-    "CRM": 154.09,
-    "JPM": 309.18,
-    "GS": 813.84,
-    "V": 440.77,
-    "LLY": 1330.52,
-    "UNH": 345.42,
-    "WMT": 123.24,
-    "COST": 1046.27,
-    "XOM": 159.07,
-    "LMT": 620.93,
-    "BA": 161.14,
-    "SPY": 733.02
+    "NVDA": 140.72,
+    "AAPL": 342.34,
+    "MSFT": 460.1,
+    "AMZN": 273.2,
+    "GOOGL": 289.36,
+    "META": 730.2,
+    "AVGO": 399.36,
+    "AMD": 487.37,
+    "TSM": 349.83,
+    "MU": 770.41,
+    "TSLA": 393.96,
+    "PLTR": 207.82,
+    "APP": 496.48,
+    "COIN": 98.22,
+    "MSTR": 61.38,
+    "NFLX": 64.75,
+    "UBER": 61.2,
+    "SPOT": 613.14,
+    "ORCL": 117.83,
+    "CRM": 153.78,
+    "JPM": 308.88,
+    "GS": 815.39,
+    "V": 440.47,
+    "LLY": 1329.13,
+    "UNH": 346.14,
+    "WMT": 123.3,
+    "COST": 1046.82,
+    "XOM": 159.23,
+    "LMT": 620.64,
+    "BA": 161.19,
+    "SPY": 734.46
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -75,7 +75,7 @@
         }
       },
       "total_fees": 6.74,
-      "last_market_view": "PCEインフレ上振れで上値重いが半導体主導で底堅い。薄商いの場中であり既存3銘柄を維持し様子見。",
+      "last_market_view": "PCE高めもAI主導で堅調。年末薄商いと短期急騰後の過熱感を警戒し、既存3銘柄をホールドして現金55%を維持。",
       "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
@@ -131,7 +131,7 @@
         }
       },
       "total_fees": 6.76,
-      "last_market_view": "主要ハイテク株は底堅く、AI関連のモメンタムが継続。ポートフォリオは現状維持でトレンドを追う。",
+      "last_market_view": "主要ハイテク株が堅調。AVGOの格上げを評価しつつ、METAはホールドでトレンド継続を狙う。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
@@ -189,7 +189,7 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要銘柄は高値圏を維持しトレンド継続中。保有銘柄の優位性は崩れておらず、ホールドで利益最大化を狙う。",
+      "last_market_view": "主要銘柄は高値圏を維持しており、トレンドは継続中。ポートフォリオの優位性は高いため、現状維持で持ち越す。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
@@ -217,14 +217,14 @@
         }
       },
       "total_fees": 4.86,
-      "last_market_view": "主要銘柄は底堅く推移。保有株は反発基調にあるため、シナリオ通りホールドを継続し利益を伸ばす。",
+      "last_market_view": "主要銘柄は堅調だが、CRMとMSTRは依然として売られすぎ水準。反発を待ちホールドを継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "市場は強弱混在で方向感に欠ける。主要ハイテク株は高値圏で推移しているが、追随買いには慎重を期すべき局面。",
+      "last_market_view": "半導体セクターのモメンタムが強く、特にAVGOの格上げが好感されている。市場全体は強気だが、引け前のため新規ポジションは控え、明日の寄り付きの動向を見極める。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
@@ -242,18 +242,8 @@
       "last_model": "rule"
     },
     "random": {
-      "cash": 990.9391190769979,
+      "cash": 1072.796801227998,
       "positions": {
-        "AMD": {
-          "qty": 6.3473,
-          "avg_cost": 469.5,
-          "buy_date": "2026-12-22 11:32",
-          "buy_reason": "ランダム購入",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 446.02,
-          "take_profit_pct": 10.0,
-          "take_profit_price": 516.45
-        },
         "SPOT": {
           "qty": 4.791,
           "avg_cost": 621.45,
@@ -273,10 +263,20 @@
           "stop_loss_price": 324.63,
           "take_profit_pct": 10.0,
           "take_profit_price": 375.89
+        },
+        "AMZN": {
+          "qty": 10.99,
+          "avg_cost": 273.34,
+          "buy_date": "2026-12-23 16:21",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 259.67,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 300.67
         }
       },
-      "total_fees": 40.3,
-      "last_market_view": "ランダム判定：この時間は様子見。",
+      "total_fees": 49.46,
+      "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
   }
