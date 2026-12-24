@@ -3,45 +3,45 @@
   "max_trading_days": 20,
   "completed": false,
   "last_executed_date": "2026-12-24",
-  "last_session_id": "2026-12-24_open",
-  "last_checked_utc": "2026-12-24T15:29:26.183858+00:00",
+  "last_session_id": "2026-12-24_mid",
+  "last_checked_utc": "2026-12-24T16:29:22.089793+00:00",
   "trading_days": 3,
   "last_prices": {
-    "NVDA": 142.65,
-    "AAPL": 344.61,
-    "MSFT": 464.1,
-    "AMZN": 274.07,
-    "GOOGL": 291.86,
-    "META": 738.76,
-    "AVGO": 399.31,
-    "AMD": 489.17,
-    "TSM": 351.19,
-    "MU": 773.89,
-    "TSLA": 395.11,
-    "PLTR": 208.01,
-    "APP": 504.55,
-    "COIN": 101.55,
-    "MSTR": 65.09,
-    "NFLX": 65.3,
-    "UBER": 61.37,
-    "SPOT": 615.85,
-    "ORCL": 119.66,
-    "CRM": 155.43,
-    "JPM": 311.22,
-    "GS": 819.05,
-    "V": 447.01,
-    "LLY": 1345.43,
-    "UNH": 351.23,
-    "WMT": 124.23,
-    "COST": 1051.07,
-    "XOM": 160.12,
-    "LMT": 622.98,
-    "BA": 161.21,
-    "SPY": 739.73
+    "NVDA": 143.23,
+    "AAPL": 344.9,
+    "MSFT": 464.01,
+    "AMZN": 274.2,
+    "GOOGL": 293.12,
+    "META": 738.21,
+    "AVGO": 399.11,
+    "AMD": 487.99,
+    "TSM": 350.91,
+    "MU": 770.23,
+    "TSLA": 394.95,
+    "PLTR": 208.14,
+    "APP": 508.1,
+    "COIN": 102.3,
+    "MSTR": 65.88,
+    "NFLX": 65.64,
+    "UBER": 61.6,
+    "SPOT": 618.7,
+    "ORCL": 120.03,
+    "CRM": 156.32,
+    "JPM": 312.0,
+    "GS": 821.2,
+    "V": 446.02,
+    "LLY": 1344.79,
+    "UNH": 353.04,
+    "WMT": 124.11,
+    "COST": 1049.81,
+    "XOM": 159.62,
+    "LMT": 623.23,
+    "BA": 162.0,
+    "SPY": 740.27
   },
   "portfolios": {
     "gemini_allrounder": {
-      "cash": 5496.899188791,
+      "cash": 7020.144159051,
       "positions": {
         "META": {
           "qty": 2.7259,
@@ -62,20 +62,10 @@
           "stop_loss_price": 193.92,
           "take_profit_pct": 12.0,
           "take_profit_price": 231.06
-        },
-        "V": {
-          "qty": 3.4203,
-          "avg_cost": 438.16,
-          "buy_date": "2026-12-22 13:26",
-          "buy_reason": "年末商戦の決済成長報道と高値圏での堅調なモメンタムを評価し分散投資。",
-          "stop_loss_pct": 4.0,
-          "stop_loss_price": 420.63,
-          "take_profit_pct": 9.0,
-          "take_profit_price": 477.59
         }
       },
-      "total_fees": 6.74,
-      "last_market_view": "サンタラリーの勢いが継続中。リスクオンムードが強く、保有銘柄はトレンドに沿ってホールドを継続する。",
+      "total_fees": 9.02,
+      "last_market_view": "サンタラリーの勢いが継続し、市場はリスクオンの陶酔感にある。Vは高値圏で過熱感があるため利確し、利益を確定させる。",
       "last_model": "gemini-3.1-flash-lite+rss"
     },
     "technical": {
@@ -113,11 +103,11 @@
         }
       },
       "total_fees": 8.98,
-      "last_market_view": "保有2銘柄は順調で継続。全体は反発基調にあり、全SMA上＋MACD強気クロスのASSET_14を新規組入れ。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "主要銘柄は強気トレンドを維持。保有銘柄は順調に推移しており、シナリオ崩れがないためホールドを継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
-      "cash": 3492.4931071130004,
+      "cash": 3480.6568265450005,
       "positions": {
         "META": {
           "qty": 2.7259,
@@ -139,20 +129,20 @@
           "take_profit_pct": 10.0,
           "take_profit_price": 435.71
         },
-        "MU": {
-          "qty": 2.5907,
-          "avg_cost": 774.28,
-          "buy_date": "2026-12-24 10:31",
-          "buy_reason": "7年長期契約報道やWolfspeed関連ディールなど強気材料集中と初動上昇を評価。",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 735.57,
-          "take_profit_pct": 12.0,
-          "take_profit_price": 867.19
+        "CRM": {
+          "qty": 12.8022,
+          "avg_cost": 156.4,
+          "buy_date": "2026-12-24 11:30",
+          "buy_reason": "AI事業の好調による通期売上高見通しの上方修正を評価。強い初動モメンタムを捉える。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 150.14,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 172.04
         }
       },
-      "total_fees": 9.78,
-      "last_market_view": "半導体やハイテク株に底堅い買いが入り堅調な寄り付き。保有株は継続し、新着材料の出たMUに新規投資。",
-      "last_model": "gemini-4-hydrogen"
+      "total_fees": 15.81,
+      "last_market_view": "AI関連銘柄の強気材料が継続する一方、一部で利益確定売りも散見。CRMの好決算を評価しポートフォリオを最適化。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
       "cash": 508.734453237,
@@ -209,7 +199,7 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要銘柄は堅調だが、一部で高値警戒感も。保有株はトレンド継続中であり、無理な売買は控えホールドを継続する。",
+      "last_market_view": "主要銘柄は堅調だが、APPのモメンタムが突出。既存ポジションはトレンド継続中につきホールド。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
@@ -227,14 +217,35 @@
         }
       },
       "total_fees": 6.2,
-      "last_market_view": "全体的に過熱感があり、逆張り妙味のある銘柄は少ない。CRMは反発継続を期待してホールド。",
+      "last_market_view": "全体的に底堅いが、過熱感のある銘柄も散見される。CRMは反発基調のためホールドを継続。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
-      "cash": 10000.0,
-      "positions": {},
-      "total_fees": 0.0,
-      "last_market_view": "市場はリスクオンの熱狂状態。MSTRの急騰が目立つが過熱感も強く、初動の追随は慎重に判断する。",
+      "cash": 6997.028463435,
+      "positions": {
+        "CRM": {
+          "qty": 12.7877,
+          "avg_cost": 156.4,
+          "buy_date": "2026-12-24 11:30",
+          "buy_reason": "AI事業の好調による通期売上見通し引き上げを評価。モメンタムが強く、上昇トレンドの初動と判断。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 150.14,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 172.04
+        },
+        "APP": {
+          "qty": 1.9671,
+          "avg_cost": 508.35,
+          "buy_date": "2026-12-24 11:30",
+          "buy_reason": "アナリストによる適正株価引き上げと強い出来高を伴う上昇トレンドを追随。",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 482.93,
+          "take_profit_pct": 12.0,
+          "take_profit_price": 569.35
+        }
+      },
+      "total_fees": 4.51,
+      "last_market_view": "市場はリスクオンの熱狂状態。AI関連のモメンタムが強く、特にCRMの好決算とAPPの評価引き上げが資金を誘引。過熱感はあるが、トレンドフォローで押し目買いを狙う。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
@@ -252,7 +263,7 @@
       "last_model": "rule"
     },
     "random": {
-      "cash": 1072.796801227998,
+      "cash": 1059.4101429639982,
       "positions": {
         "SPOT": {
           "qty": 4.791,
@@ -274,19 +285,19 @@
           "take_profit_pct": 10.0,
           "take_profit_price": 375.89
         },
-        "AMZN": {
-          "qty": 10.99,
-          "avg_cost": 273.34,
-          "buy_date": "2026-12-23 16:21",
+        "BA": {
+          "qty": 18.6283,
+          "avg_cost": 162.08,
+          "buy_date": "2026-12-24 11:30",
           "buy_reason": "ランダム購入",
           "stop_loss_pct": 5.0,
-          "stop_loss_price": 259.67,
+          "stop_loss_price": 153.98,
           "take_profit_pct": 10.0,
-          "take_profit_price": 300.67
+          "take_profit_price": 178.29
         }
       },
-      "total_fees": 49.46,
-      "last_market_view": "ランダム判定：この時間は様子見。",
+      "total_fees": 58.52,
+      "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
   }
