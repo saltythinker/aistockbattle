@@ -2,42 +2,42 @@
   "start_date": "2026-12-22",
   "max_trading_days": 20,
   "completed": false,
-  "last_executed_date": "2026-12-23",
-  "last_session_id": "2026-12-23_close",
-  "last_checked_utc": "2026-12-23T21:20:45.314049+00:00",
-  "trading_days": 2,
+  "last_executed_date": "2026-12-24",
+  "last_session_id": "2026-12-24_open",
+  "last_checked_utc": "2026-12-24T15:29:26.183858+00:00",
+  "trading_days": 3,
   "last_prices": {
-    "NVDA": 140.72,
-    "AAPL": 342.34,
-    "MSFT": 460.1,
-    "AMZN": 273.2,
-    "GOOGL": 289.36,
-    "META": 730.2,
-    "AVGO": 399.36,
-    "AMD": 487.37,
-    "TSM": 349.83,
-    "MU": 770.41,
-    "TSLA": 393.96,
-    "PLTR": 207.82,
-    "APP": 496.48,
-    "COIN": 98.22,
-    "MSTR": 61.38,
-    "NFLX": 64.75,
-    "UBER": 61.2,
-    "SPOT": 613.14,
-    "ORCL": 117.83,
-    "CRM": 153.78,
-    "JPM": 308.88,
-    "GS": 815.39,
-    "V": 440.47,
-    "LLY": 1329.13,
-    "UNH": 346.14,
-    "WMT": 123.3,
-    "COST": 1046.82,
-    "XOM": 159.23,
-    "LMT": 620.64,
-    "BA": 161.19,
-    "SPY": 734.46
+    "NVDA": 142.65,
+    "AAPL": 344.61,
+    "MSFT": 464.1,
+    "AMZN": 274.07,
+    "GOOGL": 291.86,
+    "META": 738.76,
+    "AVGO": 399.31,
+    "AMD": 489.17,
+    "TSM": 351.19,
+    "MU": 773.89,
+    "TSLA": 395.11,
+    "PLTR": 208.01,
+    "APP": 504.55,
+    "COIN": 101.55,
+    "MSTR": 65.09,
+    "NFLX": 65.3,
+    "UBER": 61.37,
+    "SPOT": 615.85,
+    "ORCL": 119.66,
+    "CRM": 155.43,
+    "JPM": 311.22,
+    "GS": 819.05,
+    "V": 447.01,
+    "LLY": 1345.43,
+    "UNH": 351.23,
+    "WMT": 124.23,
+    "COST": 1051.07,
+    "XOM": 160.12,
+    "LMT": 622.98,
+    "BA": 161.21,
+    "SPY": 739.73
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -75,11 +75,11 @@
         }
       },
       "total_fees": 6.74,
-      "last_market_view": "PCE高めもAI主導で堅調。年末薄商いと短期急騰後の過熱感を警戒し、既存3銘柄をホールドして現金55%を維持。",
-      "last_model": "gemini-4-hydrogen+rss"
+      "last_market_view": "サンタラリーの勢いが継続中。リスクオンムードが強く、保有銘柄はトレンドに沿ってホールドを継続する。",
+      "last_model": "gemini-3.1-flash-lite+rss"
     },
     "technical": {
-      "cash": 5997.466562097,
+      "cash": 3983.9735926089998,
       "positions": {
         "V": {
           "qty": 4.5546,
@@ -100,14 +100,24 @@
           "stop_loss_price": 374.52,
           "take_profit_pct": 8.0,
           "take_profit_price": 421.34
+        },
+        "LMT": {
+          "qty": 3.2272,
+          "avg_cost": 623.29,
+          "buy_date": "2026-12-24 10:31",
+          "buy_reason": "全SMA上抜けの強気配列でMACD強気クロス発生、RSI適温で上昇加速と判断。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 598.36,
+          "take_profit_pct": 9.0,
+          "take_profit_price": 679.39
         }
       },
-      "total_fees": 5.97,
-      "last_market_view": "主要銘柄は堅調だが、一部でMACDの勢い低下が見られる。保有銘柄はトレンド継続中につきホールド。",
-      "last_model": "gemini-3.1-flash-lite"
+      "total_fees": 8.98,
+      "last_market_view": "保有2銘柄は順調で継続。全体は反発基調にあり、全SMA上＋MACD強気クロスのASSET_14を新規組入れ。",
+      "last_model": "gemini-4-hydrogen"
     },
     "news_event": {
-      "cash": 5500.426230309,
+      "cash": 3492.4931071130004,
       "positions": {
         "META": {
           "qty": 2.7259,
@@ -128,11 +138,21 @@
           "stop_loss_price": 378.28,
           "take_profit_pct": 10.0,
           "take_profit_price": 435.71
+        },
+        "MU": {
+          "qty": 2.5907,
+          "avg_cost": 774.28,
+          "buy_date": "2026-12-24 10:31",
+          "buy_reason": "7年長期契約報道やWolfspeed関連ディールなど強気材料集中と初動上昇を評価。",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 735.57,
+          "take_profit_pct": 12.0,
+          "take_profit_price": 867.19
         }
       },
-      "total_fees": 6.76,
-      "last_market_view": "主要ハイテク株が堅調。AVGOの格上げを評価しつつ、METAはホールドでトレンド継続を狙う。",
-      "last_model": "gemini-3.1-flash-lite"
+      "total_fees": 9.78,
+      "last_market_view": "半導体やハイテク株に底堅い買いが入り堅調な寄り付き。保有株は継続し、新着材料の出たMUに新規投資。",
+      "last_model": "gemini-4-hydrogen"
     },
     "momentum": {
       "cash": 508.734453237,
@@ -189,11 +209,11 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要銘柄は高値圏を維持しており、トレンドは継続中。ポートフォリオの優位性は高いため、現状維持で持ち越す。",
+      "last_market_view": "主要銘柄は堅調だが、一部で高値警戒感も。保有株はトレンド継続中であり、無理な売買は控えホールドを継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
-      "cash": 6797.982573392,
+      "cash": 8139.421088096,
       "positions": {
         "CRM": {
           "qty": 13.0242,
@@ -204,27 +224,17 @@
           "stop_loss_price": 145.88,
           "take_profit_pct": 10.0,
           "take_profit_price": 168.92
-        },
-        "MSTR": {
-          "qty": 20.8636,
-          "avg_cost": 57.46,
-          "buy_date": "2026-12-22 12:28",
-          "buy_reason": "RSI30.3・25日線乖離-19.6%と売られすぎ水準。自律反発狙いで打診買い。",
-          "stop_loss_pct": 6.0,
-          "stop_loss_price": 54.01,
-          "take_profit_pct": 12.0,
-          "take_profit_price": 64.36
         }
       },
-      "total_fees": 4.86,
-      "last_market_view": "主要銘柄は堅調だが、CRMとMSTRは依然として売られすぎ水準。反発を待ちホールドを継続する。",
+      "total_fees": 6.2,
+      "last_market_view": "全体的に過熱感があり、逆張り妙味のある銘柄は少ない。CRMは反発継続を期待してホールド。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 10000.0,
       "positions": {},
       "total_fees": 0.0,
-      "last_market_view": "半導体セクターのモメンタムが強く、特にAVGOの格上げが好感されている。市場全体は強気だが、引け前のため新規ポジションは控え、明日の寄り付きの動向を見極める。",
+      "last_market_view": "市場はリスクオンの熱狂状態。MSTRの急騰が目立つが過熱感も強く、初動の追随は慎重に判断する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
@@ -276,7 +286,7 @@
         }
       },
       "total_fees": 49.46,
-      "last_market_view": "ランダムに銘柄を入れ替え。",
+      "last_market_view": "ランダム判定：この時間は様子見。",
       "last_model": "rule"
     }
   }
