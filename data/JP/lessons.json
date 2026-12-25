@@ -2,7 +2,17 @@
   "gemini_allrounder": [],
   "technical": [],
   "news_event": [],
-  "momentum": [],
+  "momentum": [
+    {
+      "date": "2026-12-25 13:37",
+      "agent": "momentum",
+      "ticker": "4385.T",
+      "pnl_pct": -1.65,
+      "cause": "高値圏でのエントリー後、出来高の急減に伴うモメンタムの失速を早期に察知できなかったこと。",
+      "rule": "エントリー後、1時間足の出来高が直近平均を下回った場合は即座に撤退し、逆指値幅を最大1.2%に固定する。",
+      "model": "gemini-3.1-flash-lite"
+    }
+  ],
   "contrarian": [],
   "sentiment": [
     {
