@@ -14,83 +14,349 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <title>投資スタイル別AI 株式対決ダッシュボード（8体・20営業日対決）</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1220px; margin: 0 auto; padding: 18px; background: #0f172a; color: #e2e8f0; }
-  h1 { color: #f8fafc; font-size: 1.42rem; margin-bottom: 6px; }
-  h2 { color: #f8fafc; font-size: 1.08rem; margin-top: 0; }
-  .meta { color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .pill { background: #1e293b; border: 1px solid #334155; padding: 4px 10px; border-radius: 999px; color: #e2e8f0; font-size: 0.82rem; }
-  .pill-done { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
-  .pf-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
-  .pf-card.star { border-color: #f97316; }
-  .pf-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .pf-name { font-weight: bold; color: #f8fafc; }
-  .pf-view { font-size: 0.82rem; color: #cbd5e1; margin-bottom: 8px; line-height: 1.4; }
-  .pf-pos { font-size: 0.82rem; padding: 6px 0; border-top: 1px dashed #334155; }
-  .pf-sub { color: #94a3b8; font-size: 0.78rem; margin-top: 2px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  th, td { padding: 7px 8px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; }
-  th { color: #94a3b8; font-weight: 600; white-space: nowrap; }
-  .pos { color: #4ade80; font-weight: bold; }
-  .neg { color: #f87171; font-weight: bold; }
-  .muted { color: #94a3b8; font-size: 0.78rem; }
-  .rule { color: #93c5fd; font-size: 0.82rem; display: block; margin-top: 3px; }
-  .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.74rem; background: #334155; color: #e2e8f0; margin-right: 4px; }
-  .badge-search { background: #9a3412; color: #ffedd5; }
-  .badge-sl { background: #7f1d1d; color: #fecaca; }
-  .badge-tp { background: #14532d; color: #bbf7d0; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-  .tab-btn { background: #334155; color: #cbd5e1; border: none; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-  .tab-btn.active { background: #38bdf8; color: #0f172a; }
+  :root {
+    color-scheme: dark;
+    /* Spacing Scale (Strict 4px / 8px) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    /* Typography Scale (Min 12px, 4px line-height grid) */
+    --text-xs: 12px;
+    --lh-xs: 16px;
+    --text-sm: 14px;
+    --lh-sm: 20px;
+    --text-md: 16px;
+    --lh-md: 24px;
+    --text-lg: 20px;
+    --lh-lg: 28px;
+    --text-xl: 24px;
+    --lh-xl: 32px;
+    /* Dark-Mode Tonal Elevation */
+    --surface-0: #0b1120;
+    --surface-1: #111827;
+    --surface-2: #172033;
+    --surface-3: #1e293b;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.32);
+    /* Text & Semantic Colors */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #38bdf8;
+    --accent-star: #f97316;
+    --color-pos: #4ade80;
+    --color-neg: #f87171;
+    --focus-ring: #38bdf8;
+    /* Corner Radii (Nested) */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--space-4);
+    background-color: var(--surface-0);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  header.page-header { margin-bottom: var(--space-6); }
+  h1 {
+    color: var(--text-primary);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--space-3) 0;
+  }
+  h2 {
+    color: var(--text-primary);
+    font-size: var(--text-md);
+    line-height: var(--lh-md);
+    font-weight: 700;
+    margin: 0 0 var(--space-4) 0;
+  }
+  .meta {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .pill {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill-done {
+    background-color: #14532d;
+    border-color: #22c55e;
+    color: #bbf7d0;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .pf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .card {
+    background-color: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    min-width: 0;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+  }
+  .pf-card {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .pf-card.star {
+    border-color: var(--accent-star);
+  }
+  .pf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .pf-name {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--text-primary);
+  }
+  .pf-view {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--text-secondary);
+  }
+  .pf-pos {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    padding-top: var(--space-2);
+    border-top: 1px dashed var(--border-strong);
+  }
+  .pf-sub {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    margin-top: var(--space-1);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: var(--space-3) var(--space-2);
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background-color: var(--surface-2);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.45);
+  }
+  .pos { color: var(--color-pos); font-weight: 700; }
+  .neg { color: var(--color-neg); font-weight: 700; }
+  .muted { color: var(--text-muted); font-size: var(--text-xs); line-height: var(--lh-xs); }
+  .rule { color: #93c5fd; font-size: var(--text-xs); line-height: var(--lh-xs); display: block; margin-top: var(--space-1); }
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: 600;
+    background-color: var(--surface-3);
+    color: var(--text-primary);
+    margin-right: var(--space-1);
+  }
+  .badge-search { background-color: #9a3412; color: #ffedd5; }
+  .badge-sl { background-color: #7f1d1d; color: #fecaca; }
+  .badge-tp { background-color: #14532d; color: #bbf7d0; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .tab-btn {
+    min-height: 44px;
+    background-color: var(--surface-2);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tab-btn:hover {
+    background-color: var(--surface-3);
+    color: var(--text-primary);
+  }
+  .tab-btn.active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #0b1120;
+  }
+  /* M3 Window Size Classes */
+  @media (min-width: 600px) {
+    body { padding: var(--space-6); }
+    .card { padding: var(--space-6); }
+    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 840px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  }
+  @media (min-width: 1200px) {
+    .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1600px) {
+    .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
-  <h1>投資スタイル別AI 株式対決 v4（8体・毎時リアルタイム・20営業日検証）</h1>
-  <div class="meta">
-    <span>最終更新: __UPDATED__</span>
-    <span class="pill" id="progJP"></span>
-    <span class="pill" id="progUS"></span>
-  </div>
-
-  <div class="card">
-    <h2>総合ランキング ＆ 実力・リスク評価指標</h2>
-    <table id="rankTable">
-      <thead>
-        <tr>
-          <th>順位</th><th>AIスタイル</th><th>総合平均</th><th>日本株</th><th>米国株</th>
-          <th>最大DD(日/米)</th><th>勝率</th><th>PF</th><th>シャープ(日/米)</th><th>売買回数</th><th>累計コスト(日/米)</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-
-  <div class="grid">
-    <div class="card"><h2>日本株 リターン推移 (%)</h2><canvas id="chartJP"></canvas></div>
-    <div class="card"><h2>米国株 リターン推移 (%)</h2><canvas id="chartUS"></canvas></div>
-  </div>
-
-  <div class="card">
-    <h2>現在の保有ポートフォリオ ＆ AI最新相場観</h2>
-    <div class="tabs">
-      <button class="tab-btn active" id="btnJP" onclick="renderHoldings('JP')">日本株 (JP)</button>
-      <button class="tab-btn" id="btnUS" onclick="renderHoldings('US')">米国株 (US)</button>
+  <header class="page-header">
+    <h1>投資スタイル別AI 株式対決 v4（8体・毎時リアルタイム・20営業日検証）</h1>
+    <div class="meta">
+      <span class="tabular-nums">最終更新: __UPDATED__</span>
+      <span class="pill" id="progJP"></span>
+      <span class="pill" id="progUS"></span>
     </div>
-    <div class="pf-grid" id="holdingsGrid"></div>
-  </div>
+  </header>
 
-  <div class="grid">
-    <div class="card"><h2>日本株 AI反省ノート（自動学習ルール）</h2><table id="lesJP"><thead><tr><th>日時</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table></div>
-    <div class="card"><h2>米国株 AI反省ノート（自動学習ルール）</h2><table id="lesUS"><thead><tr><th>日時</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table></div>
-  </div>
+  <main>
+    <section class="card" aria-labelledby="rankHeading">
+      <h2 id="rankHeading">総合ランキング ＆ 実力・リスク評価指標</h2>
+      <div class="table-wrap">
+        <table id="rankTable">
+          <thead>
+            <tr>
+              <th>順位</th><th>AIスタイル</th><th>総合平均</th><th>日本株</th><th>米国株</th>
+              <th>最大DD(日/米)</th><th>勝率</th><th>PF</th><th>シャープ(日/米)</th><th>売買回数</th><th>累計コスト(日/米)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
 
-  <div class="grid">
-    <div class="card"><h2>日本株 最新売買ログ</h2><table id="logJP"><thead><tr><th>日時</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由 / モデル</th></tr></thead><tbody></tbody></table></div>
-    <div class="card"><h2>米国株 最新売買ログ</h2><table id="logUS"><thead><tr><th>日時</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由 / モデル</th></tr></thead><tbody></tbody></table></div>
-  </div>
+    <div class="grid">
+      <section class="card" aria-labelledby="chartJPHeading">
+        <h2 id="chartJPHeading">日本株 リターン推移 (%)</h2>
+        <div class="chart-wrap"><canvas id="chartJP"></canvas></div>
+      </section>
+      <section class="card" aria-labelledby="chartUSHeading">
+        <h2 id="chartUSHeading">米国株 リターン推移 (%)</h2>
+        <div class="chart-wrap"><canvas id="chartUS"></canvas></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="holdingsHeading">
+      <h2 id="holdingsHeading">現在の保有ポートフォリオ ＆ AI最新相場観</h2>
+      <div class="tabs" role="tablist" aria-label="市場切替">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" id="btnJP" onclick="renderHoldings('JP')">日本株 (JP)</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" id="btnUS" onclick="renderHoldings('US')">米国株 (US)</button>
+      </div>
+      <div class="pf-grid" id="holdingsGrid"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="lesJPHeading">
+        <h2 id="lesJPHeading">日本株 AI反省ノート（自動学習ルール）</h2>
+        <div class="table-wrap">
+          <table id="lesJP"><thead><tr><th>日時</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="lesUSHeading">
+        <h2 id="lesUSHeading">米国株 AI反省ノート（自動学習ルール）</h2>
+        <div class="table-wrap">
+          <table id="lesUS"><thead><tr><th>日時</th><th>AI</th><th>敗因と改善ルール</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="logJPHeading">
+        <h2 id="logJPHeading">日本株 最新売買ログ</h2>
+        <div class="table-wrap">
+          <table id="logJP"><thead><tr><th>日時</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由 / モデル</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="logUSHeading">
+        <h2 id="logUSHeading">米国株 最新売買ログ</h2>
+        <div class="table-wrap">
+          <table id="logUS"><thead><tr><th>日時</th><th>AI</th><th>売買</th><th>銘柄</th><th>損益</th><th>理由 / モデル</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
 
 <script>
 const DATA = __DATA_JSON__;
@@ -110,7 +376,7 @@ function fmt(v) {
   if (v === "" || v === null || v === undefined) return "-";
   const num = Number(v);
   const cls = num >= 0 ? "pos" : "neg";
-  return `<span class="${cls}">${num >= 0 ? "+" : ""}${num.toFixed(2)}%</span>`;
+  return `<span class="${cls} tabular-nums">${num >= 0 ? "+" : ""}${num.toFixed(2)}%</span>`;
 }
 function fmtNum(v, suffix="") {
   if (v === null || v === undefined) return "-";
@@ -157,8 +423,12 @@ document.querySelector("#rankTable tbody").innerHTML = rows.map((r, i) => `
 `).join("");
 
 function renderHoldings(market) {
-  document.getElementById("btnJP").classList.toggle("active", market === "JP");
-  document.getElementById("btnUS").classList.toggle("active", market === "US");
+  const btnJP = document.getElementById("btnJP");
+  const btnUS = document.getElementById("btnUS");
+  btnJP.classList.toggle("active", market === "JP");
+  btnUS.classList.toggle("active", market === "US");
+  btnJP.setAttribute("aria-selected", market === "JP" ? "true" : "false");
+  btnUS.setAttribute("aria-selected", market === "US" ? "true" : "false");
   const cur = market === "JP" ? "¥" : "$";
   const grid = document.getElementById("holdingsGrid");
   grid.innerHTML = IDS.map(aid => {
@@ -170,7 +440,7 @@ function renderHoldings(market) {
     const posHtml = h.positions.length ? h.positions.map(p => `
       <div class="pf-pos">
         <div><strong>${esc(p.ticker)}</strong> <span class="badge">${p.weight.toFixed(1)}%</span> ${fmt(p.pnl_pct)}
-          <span class="muted">(${cur}${p.avg_cost} → ${cur}${p.cur_price})</span>
+          <span class="muted tabular-nums">(${cur}${p.avg_cost} → ${cur}${p.cur_price})</span>
         </div>
         <div class="pf-sub">${esc(p.buy_reason || "理由記録なし")}
           ${p.sl_pct ? ` | <span class="neg">SL:-${p.sl_pct}%</span>` : ""}
@@ -179,14 +449,14 @@ function renderHoldings(market) {
       </div>
     `).join("") : `<div class="pf-pos muted">現在ノーポジション（現金100%待機中）</div>`;
     return `
-      <div class="pf-card ${isStar ? 'star' : ''}">
+      <article class="pf-card ${isStar ? 'star' : ''}">
         <div class="pf-head">
           <span class="pf-name">${esc(LABELS[aid])}</span>
-          <span>${fmt(h.return_pct)} <span class="muted">現金 ${h.cash_ratio.toFixed(0)}%</span></span>
+          <span class="tabular-nums">${fmt(h.return_pct)} <span class="muted">現金 ${h.cash_ratio.toFixed(0)}%</span></span>
         </div>
         <div class="pf-view">${esc(h.market_view || "まだコメントはありません")} ${modelBadge}</div>
         ${posHtml}
-      </div>
+      </article>
     `;
   }).join("");
 }
@@ -208,13 +478,38 @@ renderHoldings("JP");
       }))
     },
     options: {
-      plugins: { legend: { labels: { color: "#cbd5e1" } } },
-      scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { ticks: { color: "#94a3b8" } } }
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            color: "#cbd5e1",
+            font: { size: 12 }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: "#94a3b8",
+            maxTicksLimit: 8,
+            font: { size: 12 }
+          },
+          grid: { color: "rgba(148, 163, 184, 0.12)" }
+        },
+        y: {
+          ticks: {
+            color: "#94a3b8",
+            font: { size: 12 }
+          },
+          grid: { color: "rgba(148, 163, 184, 0.12)" }
+        }
+      }
     }
   });
   document.querySelector(`#les${m} tbody`).innerHTML = DATA[m].lessons.map(l =>
     `<tr><td>${esc(l.date)}</td><td>${esc(LABELS[l.agent] || l.agent)}<br>${fmt(l.pnl_pct)}</td><td>${esc(l.cause)}<span class="rule">→ ${esc(l.rule)}</span></td></tr>`
-  ).join("") || `<tr><td colspan="3">まだ損失反省はありません</td></tr>`;
+  ).join("") || `<tr><td colspan="3" class="muted">まだ損失反省はありません</td></tr>`;
 
   document.querySelector(`#log${m} tbody`).innerHTML = DATA[m].trades.map(t => {
     let badge = "";
@@ -223,7 +518,7 @@ renderHoldings("JP");
     else if (t.model && t.model.includes("+search")) badge = `<span class="badge badge-search">${esc(t.model)}</span>`;
     else if (t.model) badge = `<span class="badge">${esc(t.model)}</span>`;
     return `<tr><td>${esc(t.date)}</td><td>${esc(LABELS[t.agent] || t.agent)}</td><td>${esc(t.action)}</td><td>${esc(t.ticker)}</td><td>${fmt(t.pnl_pct)}</td><td>${badge}${esc(t.reason)}</td></tr>`;
-  }).join("") || `<tr><td colspan="6">まだ売買履歴はありません</td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="muted">まだ売買履歴はありません</td></tr>`;
 });
 </script>
 </body>
