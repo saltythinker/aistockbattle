@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-28",
   "last_session_id": "2026-12-28_mid",
-  "last_checked_utc": "2026-12-28T17:29:04.563344+00:00",
+  "last_checked_utc": "2026-12-28T18:24:14.780381+00:00",
   "trading_days": 4,
   "last_prices": {
-    "NVDA": 140.14,
-    "AAPL": 344.64,
-    "MSFT": 465.32,
-    "AMZN": 273.55,
-    "GOOGL": 289.57,
-    "META": 728.35,
-    "AVGO": 398.05,
-    "AMD": 470.59,
-    "TSM": 343.87,
-    "MU": 739.19,
-    "TSLA": 382.16,
-    "PLTR": 205.93,
-    "APP": 498.11,
+    "NVDA": 140.34,
+    "AAPL": 343.99,
+    "MSFT": 465.23,
+    "AMZN": 274.13,
+    "GOOGL": 290.04,
+    "META": 731.55,
+    "AVGO": 400.02,
+    "AMD": 471.6,
+    "TSM": 344.36,
+    "MU": 741.09,
+    "TSLA": 383.84,
+    "PLTR": 206.43,
+    "APP": 498.2,
     "COIN": 97.67,
-    "MSTR": 63.05,
-    "NFLX": 64.79,
-    "UBER": 60.72,
-    "SPOT": 618.78,
-    "ORCL": 116.49,
-    "CRM": 155.25,
-    "JPM": 311.32,
-    "GS": 816.22,
-    "V": 448.07,
-    "LLY": 1349.92,
-    "UNH": 354.89,
-    "WMT": 124.36,
-    "COST": 1054.66,
-    "XOM": 161.03,
-    "LMT": 625.11,
-    "BA": 160.71,
-    "SPY": 737.37
+    "MSTR": 63.2,
+    "NFLX": 64.9,
+    "UBER": 60.74,
+    "SPOT": 619.45,
+    "ORCL": 116.92,
+    "CRM": 154.83,
+    "JPM": 311.35,
+    "GS": 816.52,
+    "V": 447.54,
+    "LLY": 1352.05,
+    "UNH": 354.62,
+    "WMT": 124.64,
+    "COST": 1054.88,
+    "XOM": 161.04,
+    "LMT": 626.08,
+    "BA": 160.56,
+    "SPY": 737.5
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -85,7 +85,7 @@
         }
       },
       "total_fees": 13.54,
-      "last_market_view": "地政学リスクによる市場の不透明感が高まり、ボラティリティが拡大。慎重姿勢を維持し、既存ポジションの損切りラインを厳守する。",
+      "last_market_view": "地政学リスクと半導体規制懸念で上値が重い。守りを固めつつ、強気トレンドの銘柄を維持。",
       "last_model": "gemini-3.1-flash-lite+rss"
     },
     "technical": {
@@ -123,7 +123,7 @@
         }
       },
       "total_fees": 14.9,
-      "last_market_view": "主要銘柄は強気トレンドを維持。ASSET_24は損切りラインに抵触したため撤退し、資金効率を優先する。",
+      "last_market_view": "主要銘柄は強気トレンドを維持。保有銘柄は順調に推移しており、過熱感も許容範囲内のためホールドを継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "news_event": {
@@ -161,7 +161,7 @@
         }
       },
       "total_fees": 15.81,
-      "last_market_view": "主要銘柄は底堅いものの、ニュース材料が乏しく様子見が賢明。保有銘柄はシナリオ崩れがないためホールドを継続する。",
+      "last_market_view": "主要ハイテク株は底堅いが、個別材料によるボラティリティが上昇。既存ポジションは維持し、様子見を継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
@@ -219,7 +219,7 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要銘柄は堅調だが、一部で調整の兆し。保有株はトレンド継続中であり、無理な売買は控えホールドを維持する。",
+      "last_market_view": "主要銘柄は堅調。保有株はトレンド継続中であり、無理な売買は控えホールドを継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
@@ -237,7 +237,7 @@
         }
       },
       "total_fees": 6.2,
-      "last_market_view": "主要銘柄は高値圏で推移。CRMは反発基調だが目標には未達のためホールド継続。",
+      "last_market_view": "市場は全体的に調整局面。CRMは依然として売られすぎ水準だが、反発を待つ。新規の優位性ある銘柄は見当たらずホールド。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
@@ -265,7 +265,7 @@
         }
       },
       "total_fees": 4.51,
-      "last_market_view": "市場は方向感に欠け、VIXも低位で膠着状態。保有銘柄はトレンド継続中であり、無理な売買はせずホールドを継続する。",
+      "last_market_view": "市場は方向感に欠ける混合状態。保有銘柄はトレンド継続中であり、損切りラインを維持してホールドを継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
@@ -317,7 +317,7 @@
         }
       },
       "total_fees": 67.47,
-      "last_market_view": "ランダムに銘柄を入れ替え。",
+      "last_market_view": "ランダム判定：この時間は様子見。",
       "last_model": "rule"
     }
   }
