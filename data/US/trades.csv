@@ -37,3 +37,4 @@ date,agent,action,ticker,qty,price,pnl_pct,reason,market_view,model
 2026-12-24 11:30,random,BUY,BA,18.6283,162.08,,ランダム購入,ランダムに銘柄を入れ替え。,rule
 2026-12-24 12:26,gemini_allrounder,BUY,CRM,9.5957,156.87,,AI好調による通期売上見通し上方修正とRSI27台の売られ過ぎ反発・MACD好転を評価。,米中休戦延長とクリスマス相場で全面高。薄商いに留意しつつ、業績上方修正のCRMと高値更新のVを新規組入。,gemini-4-hydrogen+rss
 2026-12-24 12:26,gemini_allrounder,BUY,V,3.368,446.94,,史上最高値更新の強いモメンタムとMACD上昇。テック偏重を避ける金融・決済枠として組入。,米中休戦延長とクリスマス相場で全面高。薄商いに留意しつつ、業績上方修正のCRMと高値更新のVを新規組入。,gemini-4-hydrogen+rss
+2026-12-28 11:37,technical,BUY,XOM,12.4074,161.18,,GC発生、MACD上昇加速、RSI適温で上昇基調かつBB中央付近で上値余地あり。,全体は調整色も一部に強気シグナル。保有株は維持し、GC発生かつMACD改善のASSET_30を新規買い。,gemini-4-hydrogen
