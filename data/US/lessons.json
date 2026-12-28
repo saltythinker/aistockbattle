@@ -1,5 +1,24 @@
 {
-  "gemini_allrounder": [],
+  "gemini_allrounder": [
+    {
+      "date": "2026-12-28 16:23",
+      "agent": "gemini_allrounder",
+      "ticker": "META",
+      "pnl_pct": -0.87,
+      "cause": "地政学リスクの急激な高まりに対し、ボラティリティを考慮した逆指値の幅が狭すぎたこと。",
+      "rule": "ボラティリティが高い局面では、ATRの2倍分を最低限の逆指値幅として設定し、機械的な損切りを徹底する。",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "date": "2026-12-28 16:23",
+      "agent": "gemini_allrounder",
+      "ticker": "PLTR",
+      "pnl_pct": -0.01,
+      "cause": "モメンタムの過熱感と市場全体の地合い悪化を過小評価し、エントリー直後のボラティリティに耐えきれなかった。",
+      "rule": "モメンタム追随時は、直近のVIX上昇率が5%を超える場合、逆指値幅をATRの3倍に拡大し、エントリー時の資金配分を通常の半分に抑える。",
+      "model": "gemini-3.1-flash-lite"
+    }
+  ],
   "technical": [
     {
       "date": "2026-12-28 12:29",
