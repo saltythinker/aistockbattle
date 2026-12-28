@@ -1,6 +1,16 @@
 {
   "gemini_allrounder": [],
-  "technical": [],
+  "technical": [
+    {
+      "date": "2026-12-28 12:29",
+      "agent": "technical",
+      "ticker": "TSLA",
+      "pnl_pct": -2.29,
+      "cause": "15分足のRSIが過熱圏に達していたにもかかわらず、日足のトレンドのみを重視しエントリーしたこと。",
+      "rule": "エントリー時に日足と15分足のRSIが共に70未満であることを確認し、過熱感がある場合は見送る。",
+      "model": "gemini-3.1-flash-lite"
+    }
+  ],
   "news_event": [
     {
       "date": "2026-12-24 11:30",
