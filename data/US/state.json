@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-29",
   "last_session_id": "2026-12-29_mid",
-  "last_checked_utc": "2026-12-29T17:28:35.260417+00:00",
+  "last_checked_utc": "2026-12-29T18:23:52.794881+00:00",
   "trading_days": 5,
   "last_prices": {
-    "NVDA": 140.23,
-    "AAPL": 342.05,
-    "MSFT": 460.63,
-    "AMZN": 272.94,
-    "GOOGL": 286.73,
-    "META": 724.0,
-    "AVGO": 401.16,
-    "AMD": 478.95,
-    "TSM": 344.3,
-    "MU": 720.55,
-    "TSLA": 385.34,
-    "PLTR": 208.24,
-    "APP": 495.47,
-    "COIN": 96.51,
-    "MSTR": 62.65,
+    "NVDA": 139.9,
+    "AAPL": 343.3,
+    "MSFT": 459.84,
+    "AMZN": 272.88,
+    "GOOGL": 285.8,
+    "META": 723.41,
+    "AVGO": 400.17,
+    "AMD": 478.01,
+    "TSM": 343.9,
+    "MU": 717.6,
+    "TSLA": 384.98,
+    "PLTR": 208.21,
+    "APP": 495.73,
+    "COIN": 95.26,
+    "MSTR": 62.09,
     "NFLX": 63.51,
-    "UBER": 59.47,
-    "SPOT": 618.42,
-    "ORCL": 115.96,
-    "CRM": 155.15,
-    "JPM": 311.26,
-    "GS": 815.97,
-    "V": 446.12,
-    "LLY": 1346.62,
-    "UNH": 354.16,
-    "WMT": 124.28,
-    "COST": 1053.86,
-    "XOM": 162.94,
-    "LMT": 626.42,
-    "BA": 161.18,
-    "SPY": 735.84
+    "UBER": 59.45,
+    "SPOT": 620.56,
+    "ORCL": 115.79,
+    "CRM": 155.49,
+    "JPM": 311.11,
+    "GS": 815.32,
+    "V": 446.39,
+    "LLY": 1348.33,
+    "UNH": 353.84,
+    "WMT": 124.49,
+    "COST": 1056.1,
+    "XOM": 163.13,
+    "LMT": 626.85,
+    "BA": 160.76,
+    "SPY": 735.66
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -75,8 +75,8 @@
         }
       },
       "total_fees": 24.71,
-      "last_market_view": "市場はリスクオフの警戒感が強く、テック株の調整が継続。防衛・エネルギーなどディフェンシブ銘柄への資金シフトを優先。",
-      "last_model": "gemini-3.1-flash-lite+rss"
+      "last_market_view": "FOMC議事録控えや金利上昇で上値が重くテック軟調、年末薄商いの中、防衛・エネルギー中心に様子見",
+      "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
       "cash": 1935.4473819660002,
@@ -123,8 +123,8 @@
         }
       },
       "total_fees": 17.92,
-      "last_market_view": "市場全体は小幅な調整模様だが、保有銘柄は強気配列とMACD上昇を維持しており好調。明確な優位性が見当たらないため現状維持。",
-      "last_model": "gemini-3.6-flash"
+      "last_market_view": "保有4銘柄は強気配列とMACD上昇を維持。新規買いの明確な優位性はなく、現行ポジションをホールドして様子見。",
+      "last_model": "gemini-4-hydrogen"
     },
     "news_event": {
       "cash": 3480.6568265450005,
@@ -161,8 +161,8 @@
         }
       },
       "total_fees": 15.81,
-      "last_market_view": "ハイテク株を中心に利益確定売りが先行。明確な新着好材料を欠くため、既存の有望銘柄をホールドし静観する。",
-      "last_model": "gemini-3.6-flash"
+      "last_market_view": "主要テック株は調整局面だが、AVGOはAI需要の強さで底堅い。CRMとMETAはホールドし、様子見を継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
       "cash": 508.734453237,
@@ -219,8 +219,8 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要ハイテク銘柄に小幅な押し目が見られるが、保有株の中長期モメンタムは維持されているためホールド。",
-      "last_model": "gemini-3.6-flash"
+      "last_market_view": "主要銘柄は高値圏を維持しトレンドは継続中。ポートフォリオのモメンタムも良好なため、現状維持でホールドを継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
       "cash": 8139.421088096,
@@ -237,8 +237,8 @@
         }
       },
       "total_fees": 6.2,
-      "last_market_view": "全体的に調整局面だがCRMはRSI26.4と極めて売られすぎ水準。反発期待で既存ポジションを静観。",
-      "last_model": "gemini-3.6-flash"
+      "last_market_view": "全体的に軟調だが、売られすぎ銘柄の反発余地を注視。CRMはホールド継続。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 6997.028463435,
@@ -265,8 +265,8 @@
         }
       },
       "total_fees": 4.51,
-      "last_market_view": "市場はリスクオフ心理が優勢で下落傾向のため、無理な売買は避け既存ポジションを維持して静観する。",
-      "last_model": "gemini-3.6-flash"
+      "last_market_view": "市場全体が方向感を欠き、主要銘柄も軟調。リスクオフの雰囲気が強いため、新規ポジションは控え、現金を維持して様子見を継続する。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
       "cash": 90.10731730999942,
