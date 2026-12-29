@@ -2,42 +2,42 @@
   "start_date": "2026-12-22",
   "max_trading_days": 20,
   "completed": false,
-  "last_executed_date": "2026-12-28",
-  "last_session_id": "2026-12-28_close",
-  "last_checked_utc": "2026-12-28T21:22:34.765613+00:00",
-  "trading_days": 4,
+  "last_executed_date": "2026-12-29",
+  "last_session_id": "2026-12-29_open",
+  "last_checked_utc": "2026-12-29T15:30:52.040413+00:00",
+  "trading_days": 5,
   "last_prices": {
-    "NVDA": 141.87,
-    "AAPL": 343.77,
-    "MSFT": 463.67,
-    "AMZN": 273.98,
-    "GOOGL": 290.11,
-    "META": 729.09,
-    "AVGO": 404.28,
-    "AMD": 484.4,
-    "TSM": 348.04,
-    "MU": 746.16,
-    "TSLA": 385.73,
-    "PLTR": 206.8,
-    "APP": 499.21,
-    "COIN": 98.04,
-    "MSTR": 63.63,
-    "NFLX": 64.6,
-    "UBER": 60.87,
-    "SPOT": 619.72,
-    "ORCL": 117.69,
-    "CRM": 156.03,
-    "JPM": 311.48,
-    "GS": 817.26,
-    "V": 446.99,
-    "LLY": 1346.04,
-    "UNH": 355.28,
-    "WMT": 124.32,
-    "COST": 1053.08,
-    "XOM": 161.4,
-    "LMT": 623.73,
-    "BA": 161.73,
-    "SPY": 738.65
+    "NVDA": 142.2,
+    "AAPL": 343.64,
+    "MSFT": 462.53,
+    "AMZN": 273.05,
+    "GOOGL": 287.61,
+    "META": 727.28,
+    "AVGO": 404.89,
+    "AMD": 482.43,
+    "TSM": 346.33,
+    "MU": 729.13,
+    "TSLA": 386.46,
+    "PLTR": 209.32,
+    "APP": 495.16,
+    "COIN": 97.21,
+    "MSTR": 62.89,
+    "NFLX": 64.11,
+    "UBER": 60.19,
+    "SPOT": 622.19,
+    "ORCL": 116.65,
+    "CRM": 156.15,
+    "JPM": 311.08,
+    "GS": 817.05,
+    "V": 446.05,
+    "LLY": 1341.89,
+    "UNH": 354.12,
+    "WMT": 124.23,
+    "COST": 1051.2,
+    "XOM": 163.1,
+    "LMT": 626.25,
+    "BA": 161.85,
+    "SPY": 737.34
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -65,8 +65,8 @@
         }
       },
       "total_fees": 18.0,
-      "last_market_view": "キューバ空爆による地政学リスクで市場心理が悪化。短期的には守りを固め、現金比率を高めてリスクオフに備える。",
-      "last_model": "gemini-3.1-flash-lite+rss"
+      "last_market_view": "寄り付き直後は地政学リスクとハイテク押し目買いが交錯し高安まちまち。CRMとVを保持し様子見。",
+      "last_model": "gemini-3.6-flash+rss"
     },
     "technical": {
       "cash": 1935.4473819660002,
@@ -113,8 +113,8 @@
         }
       },
       "total_fees": 17.92,
-      "last_market_view": "主要銘柄はトレンド継続中。保有銘柄はテクニカル指標が良好なため、ホールドを継続して利益を伸ばす。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "寄り付き直後は既存保有銘柄の強気トレンドが良好に継続中。明確な好機を待つため新規売買は見送り静観。",
+      "last_model": "gemini-3.6-flash"
     },
     "news_event": {
       "cash": 3480.6568265450005,
@@ -151,8 +151,8 @@
         }
       },
       "total_fees": 15.81,
-      "last_market_view": "主要銘柄は堅調だが、引けにかけてはポジションを維持し、ボラティリティを避ける方針。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "寄り付き直後は全般に揉み合い。既存のAI・ハイテク関連銘柄を保持しつつ新着材料の動向を静観。",
+      "last_model": "gemini-3.6-flash"
     },
     "momentum": {
       "cash": 508.734453237,
@@ -209,8 +209,8 @@
         }
       },
       "total_fees": 14.24,
-      "last_market_view": "主要銘柄は高値圏を維持しており、トレンドは継続中。保有株は順調なため、リスク管理を徹底しつつホールドを継続する。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "寄付き直後はPLTRやAVGOが堅調。主要保有銘柄のモメンタムと高値圏推移が維持されておりホールドを継続。",
+      "last_model": "gemini-3.6-flash"
     },
     "contrarian": {
       "cash": 8139.421088096,
@@ -227,8 +227,8 @@
         }
       },
       "total_fees": 6.2,
-      "last_market_view": "主要銘柄は高値圏で推移。CRMは反発基調だが、過熱感がないためホールドを継続し利益を伸ばす。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "寄り付き直後の相場は落ち着いており、RSI35以下の売られすぎ新規候補がないためCRMをホールドし静観。",
+      "last_model": "gemini-3.6-flash"
     },
     "sentiment": {
       "cash": 6997.028463435,
@@ -255,8 +255,8 @@
         }
       },
       "total_fees": 4.51,
-      "last_market_view": "市場は強弱混在で方向感に欠ける。半導体セクターのモメンタムは強いが、全体的な過熱感はなく、ポジションを維持して様子見する。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "寄り付きは強弱混在で高出来高銘柄なし。明確な資金流入の初動が乏しく、既存保有を維持し現金待機。",
+      "last_model": "gemini-4-hydrogen"
     },
     "index": {
       "cash": 90.10731730999942,
