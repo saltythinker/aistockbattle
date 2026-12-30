@@ -1,7 +1,17 @@
 {
   "gemini_allrounder": [],
   "technical": [],
-  "news_event": [],
+  "news_event": [
+    {
+      "date": "2026-12-30 12:02",
+      "agent": "news_event",
+      "ticker": "8035.T",
+      "pnl_pct": -1.26,
+      "cause": "セクター全体の需給改善を材料視したが、個別銘柄の初動反応が弱く、トレンド転換の確証が不足していた。",
+      "rule": "ニュース発表から15分以内の出来高急増と株価の明確な高値更新をエントリー条件とし、逆指値は一律1%に設定する。",
+      "model": "gemini-3.1-flash-lite"
+    }
+  ],
   "momentum": [
     {
       "date": "2026-12-25 13:37",
