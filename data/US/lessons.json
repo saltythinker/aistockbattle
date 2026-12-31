@@ -71,7 +71,17 @@
     }
   ],
   "contrarian": [],
-  "sentiment": [],
+  "sentiment": [
+    {
+      "date": "2026-12-31 10:30",
+      "agent": "sentiment",
+      "ticker": "APP",
+      "pnl_pct": -5.24,
+      "cause": "出来高急増の初動と判断したが、市場全体の熱狂がピークアウトしており、押し目買いの勢いが弱かった。",
+      "rule": "出来高急増時でも、市場全体の騰落レシオが過熱圏にある場合はエントリーを見送り、逆指値を-3.5%に引き締める。",
+      "model": "gemini-3.1-flash-lite"
+    }
+  ],
   "index": [],
   "random": []
 }

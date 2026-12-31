@@ -2,42 +2,42 @@
   "start_date": "2026-12-22",
   "max_trading_days": 20,
   "completed": false,
-  "last_executed_date": "2026-12-30",
-  "last_session_id": "2026-12-30_mid",
-  "last_checked_utc": "2026-12-30T20:27:53.006992+00:00",
-  "trading_days": 6,
+  "last_executed_date": "2026-12-31",
+  "last_session_id": "2026-12-31_open",
+  "last_checked_utc": "2026-12-31T15:30:10.268843+00:00",
+  "trading_days": 7,
   "last_prices": {
-    "NVDA": 136.29,
-    "AAPL": 339.23,
-    "MSFT": 460.15,
-    "AMZN": 271.46,
-    "GOOGL": 281.74,
-    "META": 702.31,
-    "AVGO": 393.49,
-    "AMD": 473.31,
-    "TSM": 341.54,
-    "MU": 698.45,
-    "TSLA": 385.93,
-    "PLTR": 211.51,
-    "APP": 494.92,
-    "COIN": 93.0,
-    "MSTR": 62.35,
-    "NFLX": 62.33,
-    "UBER": 58.29,
-    "SPOT": 619.61,
-    "ORCL": 113.15,
-    "CRM": 153.06,
-    "JPM": 308.45,
-    "GS": 802.36,
-    "V": 443.28,
-    "LLY": 1340.76,
-    "UNH": 349.92,
-    "WMT": 123.49,
-    "COST": 1052.59,
-    "XOM": 161.74,
-    "LMT": 632.64,
-    "BA": 160.82,
-    "SPY": 729.18
+    "NVDA": 135.65,
+    "AAPL": 338.66,
+    "MSFT": 458.07,
+    "AMZN": 269.73,
+    "GOOGL": 280.43,
+    "META": 699.29,
+    "AVGO": 387.92,
+    "AMD": 464.33,
+    "TSM": 339.78,
+    "MU": 689.72,
+    "TSLA": 386.24,
+    "PLTR": 212.01,
+    "APP": 486.45,
+    "COIN": 96.49,
+    "MSTR": 66.36,
+    "NFLX": 61.58,
+    "UBER": 57.81,
+    "SPOT": 620.66,
+    "ORCL": 111.26,
+    "CRM": 151.34,
+    "JPM": 306.38,
+    "GS": 800.15,
+    "V": 438.13,
+    "LLY": 1334.78,
+    "UNH": 349.29,
+    "WMT": 123.12,
+    "COST": 1050.18,
+    "XOM": 162.82,
+    "LMT": 629.65,
+    "BA": 159.5,
+    "SPY": 725.26
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -75,8 +75,8 @@
         }
       },
       "total_fees": 24.71,
-      "last_market_view": "市場はリスクオフの恐怖感が強く、主要指数は軟調。防衛・エネルギーのディフェンシブ性を維持しつつ、CRMは損切りラインを厳守してホールド。",
-      "last_model": "gemini-3.1-flash-lite+rss"
+      "last_market_view": "年末の薄商いとリスクオフ地合いが継続。無理な新規参戦は控え、エネルギー・防衛ヘッジと厚めの現金を維持し様子見。",
+      "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
       "cash": 1935.4473819660002,
@@ -123,8 +123,8 @@
         }
       },
       "total_fees": 17.92,
-      "last_market_view": "全体的にMACDヒストグラムの縮小が見られ、上値が重い展開。保有銘柄はトレンド継続中であり、ホールドを継続する。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "市場全体は調整含みでMACD低下銘柄が多い。保有4銘柄は強気配列を維持しており、新規は控え全銘柄ホールド。",
+      "last_model": "gemini-4-hydrogen"
     },
     "news_event": {
       "cash": 5397.744161204,
@@ -151,7 +151,7 @@
         }
       },
       "total_fees": 17.73,
-      "last_market_view": "市場全体が調整基調で、個別銘柄も材料不足。保有銘柄はシナリオ継続のためホールドし、新規エントリーは見送る。",
+      "last_market_view": "主要ハイテク株は軟調だが、MSTR等の個別材料株に資金が流入。慎重にホールドを継続し、優位性ある局面を待つ。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
@@ -199,7 +199,7 @@
         }
       },
       "total_fees": 16.15,
-      "last_market_view": "全体的に調整局面だが、PLTRは依然として強さを維持。他銘柄はモメンタム低下のため、リスク管理を優先しホールド継続。",
+      "last_market_view": "全体的にモメンタムが減速傾向。保有銘柄はトレンド維持を確認しつつ、損切りラインを厳守してホールド継続。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
@@ -227,11 +227,11 @@
         }
       },
       "total_fees": 8.5,
-      "last_market_view": "全体的に軟調だが、売られすぎ銘柄には反発の兆しも見える。保有株はシナリオ通りホールド。",
+      "last_market_view": "主要銘柄は調整局面だが、保有株は売られすぎ水準のため反発を待つ。新規買いは控え、キャッシュポジションを維持する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
-      "cash": 6997.028463435,
+      "cash": 7945.5784629360005,
       "positions": {
         "CRM": {
           "qty": 12.7877,
@@ -242,20 +242,10 @@
           "stop_loss_price": 150.14,
           "take_profit_pct": 10.0,
           "take_profit_price": 172.04
-        },
-        "APP": {
-          "qty": 1.9671,
-          "avg_cost": 508.35,
-          "buy_date": "2026-12-24 11:30",
-          "buy_reason": "アナリストによる適正株価引き上げと強い出来高を伴う上昇トレンドを追随。",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 482.93,
-          "take_profit_pct": 12.0,
-          "take_profit_price": 569.35
         }
       },
-      "total_fees": 4.51,
-      "last_market_view": "市場全体がリスクオフの恐怖感に包まれており、無理な新規ポジション構築は避けるべき局面。保有銘柄はホールド。",
+      "total_fees": 5.46,
+      "last_market_view": "市場全体がリスクオフの恐怖感に包まれており、新規買いは控え、既存ポジションの損切りラインを注視します。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
@@ -273,7 +263,7 @@
       "last_model": "rule"
     },
     "random": {
-      "cash": 1007.7182083889984,
+      "cash": 977.7873047279982,
       "positions": {
         "AAPL": {
           "qty": 8.7514,
@@ -285,16 +275,6 @@
           "take_profit_pct": 10.0,
           "take_profit_price": 375.89
         },
-        "BA": {
-          "qty": 18.6283,
-          "avg_cost": 162.08,
-          "buy_date": "2026-12-24 11:30",
-          "buy_reason": "ランダム購入",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 153.98,
-          "take_profit_pct": 10.0,
-          "take_profit_price": 178.29
-        },
         "XOM": {
           "qty": 18.6755,
           "avg_cost": 161.11,
@@ -304,10 +284,20 @@
           "stop_loss_price": 153.05,
           "take_profit_pct": 10.0,
           "take_profit_price": 177.22
+        },
+        "MSTR": {
+          "qty": 45.0925,
+          "avg_cost": 66.39,
+          "buy_date": "2026-12-31 10:33",
+          "buy_reason": "ランダム購入",
+          "stop_loss_pct": 5.0,
+          "stop_loss_price": 63.07,
+          "take_profit_pct": 10.0,
+          "take_profit_price": 73.03
         }
       },
-      "total_fees": 67.47,
-      "last_market_view": "ランダム判定：この時間は様子見。",
+      "total_fees": 76.28,
+      "last_market_view": "ランダムに銘柄を入れ替え。",
       "last_model": "rule"
     }
   }
