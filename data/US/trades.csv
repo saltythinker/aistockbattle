@@ -57,3 +57,4 @@ date,agent,action,ticker,qty,price,pnl_pct,reason,market_view,model
 2026-12-31 12:27,sentiment,SELL,CRM,12.7877,150.06,-4.25,[自動逆指値損切り] -4.0%ライン到達,場中トリガー自動約定,auto_sl
 2026-12-31 12:32,gemini_allrounder,SELL,CRM,9.5957,150.94,-3.97,保有7日経過もMACD下降・RSI24へ悪化し反発シナリオ崩れのため損切り。,年末の薄商いの中、金利上昇とリスクオフで全面安。XOM・LMTは維持し、現金比率を高め様子見。,gemini-4-hydrogen+rss
 2026-12-31 12:32,news_event,BUY,MSTR,30.4197,64.13,,ビットコイン反発とMSTRの優先株買い戻しによる需給改善の好材料が重なり、初動の勢いを確認。,主要銘柄は軟調だが、ビットコイン関連のMSTRが急反発の兆し。他は材料不足で様子見。,gemini-3.1-flash-lite
+2026-12-31 13:30,momentum,SELL,AVGO,5.032,386.51,-2.62,5日騰落率マイナス転落と高値乖離拡大でモメンタム失速のため撤退。,全体的に軟調で出来高も乏しく新規買い好機なし。5日勢いが失速したAVGOのみ撤退。,gemini-4-hydrogen

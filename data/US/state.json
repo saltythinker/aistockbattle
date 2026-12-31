@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-31",
   "last_session_id": "2026-12-31_mid",
-  "last_checked_utc": "2026-12-31T17:27:50.989476+00:00",
+  "last_checked_utc": "2026-12-31T18:23:05.019148+00:00",
   "trading_days": 7,
   "last_prices": {
-    "NVDA": 134.57,
-    "AAPL": 336.58,
-    "MSFT": 454.5,
-    "AMZN": 268.09,
-    "GOOGL": 278.72,
-    "META": 694.93,
-    "AVGO": 386.9,
-    "AMD": 461.93,
-    "TSM": 338.36,
-    "MU": 681.59,
-    "TSLA": 388.95,
-    "PLTR": 208.37,
-    "APP": 487.96,
-    "COIN": 94.23,
-    "MSTR": 64.1,
-    "NFLX": 61.81,
-    "UBER": 57.63,
-    "SPOT": 619.78,
-    "ORCL": 110.04,
-    "CRM": 151.02,
-    "JPM": 304.82,
-    "GS": 795.62,
-    "V": 434.7,
-    "LLY": 1325.65,
-    "UNH": 349.05,
-    "WMT": 122.81,
-    "COST": 1045.77,
-    "XOM": 162.42,
-    "LMT": 626.26,
-    "BA": 158.12,
-    "SPY": 720.83
+    "NVDA": 134.27,
+    "AAPL": 336.44,
+    "MSFT": 453.79,
+    "AMZN": 268.44,
+    "GOOGL": 278.54,
+    "META": 694.91,
+    "AVGO": 386.7,
+    "AMD": 461.71,
+    "TSM": 337.37,
+    "MU": 679.28,
+    "TSLA": 384.79,
+    "PLTR": 208.4,
+    "APP": 488.57,
+    "COIN": 93.71,
+    "MSTR": 63.85,
+    "NFLX": 61.73,
+    "UBER": 57.56,
+    "SPOT": 620.41,
+    "ORCL": 109.79,
+    "CRM": 151.38,
+    "JPM": 304.48,
+    "GS": 794.03,
+    "V": 434.75,
+    "LLY": 1324.04,
+    "UNH": 348.6,
+    "WMT": 122.73,
+    "COST": 1045.38,
+    "XOM": 162.67,
+    "LMT": 627.59,
+    "BA": 158.02,
+    "SPY": 720.17
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -65,7 +65,7 @@
         }
       },
       "total_fees": 26.93,
-      "last_market_view": "年末の薄商いの中、金利上昇とリスクオフで全面安。XOM・LMTは維持し、現金比率を高め様子見。",
+      "last_market_view": "全面安とインフレ・金利高懸念でリスクオフ鮮明。保有エネルギー・防衛は底堅く維持し、現金7割で待機。",
       "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
@@ -113,7 +113,7 @@
         }
       },
       "total_fees": 17.92,
-      "last_market_view": "市場全体が軟調でMACD悪化銘柄が多い。保有4銘柄は全て強気配列を維持しており、新規売買は見送り静観。",
+      "last_market_view": "市場全体が軟調でMACD減速銘柄が多く、新規買いの優位性なし。保有4銘柄は強気配列を維持しており静観。",
       "last_model": "gemini-4-hydrogen"
     },
     "news_event": {
@@ -141,11 +141,11 @@
         }
       },
       "total_fees": 22.51,
-      "last_market_view": "主要銘柄は軟調だが、ビットコイン関連のMSTRが急反発の兆し。他は材料不足で様子見。",
-      "last_model": "gemini-3.1-flash-lite"
+      "last_market_view": "年末最終日で市場全体が軟調。新規の強い初動好材料が見当たらず、既存ポジションを保有維持しつつ現金待機。",
+      "last_model": "gemini-4-hydrogen"
     },
     "momentum": {
-      "cash": 2419.851902757,
+      "cash": 4362.825304437,
       "positions": {
         "PLTR": {
           "qty": 9.6946,
@@ -167,16 +167,6 @@
           "take_profit_pct": 8.0,
           "take_profit_price": 293.99
         },
-        "AVGO": {
-          "qty": 5.032,
-          "avg_cost": 396.1,
-          "buy_date": "2026-12-23 10:31",
-          "buy_reason": "5日・20日の上昇率が極めて高く、場中・1時間足も急伸中で高値圏のため順張り。",
-          "stop_loss_pct": 5.0,
-          "stop_loss_price": 376.3,
-          "take_profit_pct": 12.0,
-          "take_profit_price": 443.63
-        },
         "V": {
           "qty": 3.3906,
           "avg_cost": 440.89,
@@ -188,9 +178,9 @@
           "take_profit_price": 476.16
         }
       },
-      "total_fees": 16.15,
-      "last_market_view": "全体的にモメンタムが減速しており、リスク回避を優先。保有銘柄のトレンド崩れを警戒しつつ、新規買いは見送る。",
-      "last_model": "gemini-3.1-flash-lite"
+      "total_fees": 19.05,
+      "last_market_view": "全体的に軟調で出来高も乏しく新規買い好機なし。5日勢いが失速したAVGOのみ撤退。",
+      "last_model": "gemini-4-hydrogen"
     },
     "contrarian": {
       "cash": 6613.133540311001,
@@ -217,14 +207,14 @@
         }
       },
       "total_fees": 8.5,
-      "last_market_view": "市場全体が軟調だが、売られすぎ銘柄には底堅さも見られる。保有株はシナリオ通りホールドし、反発を待つ。",
+      "last_market_view": "全体的に軟調だが、売られすぎ銘柄の反発を待つ。保有株はシナリオ内であり継続保有。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 9862.581802674,
       "positions": {},
       "total_fees": 7.38,
-      "last_market_view": "市場全体が恐怖感に包まれており、主要銘柄も軒並み下落。リスクオフの地合いが強いため、無理なエントリーは避け現金待機を継続する。",
+      "last_market_view": "市場全体がリスクオフの恐怖感に包まれており、主要銘柄も軒並み下落。明確な反転の兆しが見えないため、全額現金で待機し様子見を継続する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
