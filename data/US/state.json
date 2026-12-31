@@ -4,40 +4,40 @@
   "completed": false,
   "last_executed_date": "2026-12-31",
   "last_session_id": "2026-12-31_mid",
-  "last_checked_utc": "2026-12-31T19:27:03.534403+00:00",
+  "last_checked_utc": "2026-12-31T20:22:04.484989+00:00",
   "trading_days": 7,
   "last_prices": {
-    "NVDA": 134.21,
-    "AAPL": 336.83,
-    "MSFT": 455.3,
-    "AMZN": 269.34,
-    "GOOGL": 279.79,
-    "META": 697.66,
-    "AVGO": 387.39,
-    "AMD": 463.06,
-    "TSM": 337.36,
-    "MU": 678.53,
-    "TSLA": 387.66,
-    "PLTR": 209.32,
-    "APP": 490.81,
-    "COIN": 93.67,
-    "MSTR": 63.27,
-    "NFLX": 62.06,
-    "UBER": 57.81,
-    "SPOT": 622.0,
-    "ORCL": 110.17,
-    "CRM": 151.72,
-    "JPM": 305.11,
-    "GS": 794.23,
-    "V": 435.04,
-    "LLY": 1325.7,
-    "UNH": 348.83,
-    "WMT": 123.06,
-    "COST": 1049.48,
-    "XOM": 162.79,
-    "LMT": 627.48,
-    "BA": 158.49,
-    "SPY": 721.44
+    "NVDA": 135.08,
+    "AAPL": 337.42,
+    "MSFT": 456.82,
+    "AMZN": 270.25,
+    "GOOGL": 280.95,
+    "META": 701.22,
+    "AVGO": 388.74,
+    "AMD": 466.42,
+    "TSM": 339.23,
+    "MU": 682.97,
+    "TSLA": 390.99,
+    "PLTR": 210.8,
+    "APP": 494.98,
+    "COIN": 94.43,
+    "MSTR": 63.93,
+    "NFLX": 62.37,
+    "UBER": 58.33,
+    "SPOT": 623.84,
+    "ORCL": 110.82,
+    "CRM": 152.44,
+    "JPM": 305.4,
+    "GS": 797.95,
+    "V": 435.01,
+    "LLY": 1326.01,
+    "UNH": 348.92,
+    "WMT": 123.18,
+    "COST": 1050.07,
+    "XOM": 163.02,
+    "LMT": 629.04,
+    "BA": 158.85,
+    "SPY": 723.41
   },
   "portfolios": {
     "gemini_allrounder": {
@@ -65,11 +65,11 @@
         }
       },
       "total_fees": 26.93,
-      "last_market_view": "関税発動と金利上昇でリスクオフ地合い。軟調相場のため新規エントリーは見送り、保有株維持と現金待機を継続。",
+      "last_market_view": "年末薄商いで金利上昇とリスクオフが重石。XOM・LMTを継続保有し、約7割の現金で年明けの好機を待つ。",
       "last_model": "gemini-4-hydrogen+rss"
     },
     "technical": {
-      "cash": 1935.4473819660002,
+      "cash": 144.74660009600007,
       "positions": {
         "V": {
           "qty": 4.5546,
@@ -110,10 +110,20 @@
           "stop_loss_price": 340.15,
           "take_profit_pct": 8.0,
           "take_profit_price": 382.67
+        },
+        "TSLA": {
+          "qty": 4.573,
+          "avg_cost": 391.19,
+          "buy_date": "2026-12-31 15:23",
+          "buy_reason": "全SMA上抜けの強気配列でMACD上昇継続、日足・15分足RSI共に70未満で上値余地あり。",
+          "stop_loss_pct": 4.0,
+          "stop_loss_price": 375.54,
+          "take_profit_pct": 8.0,
+          "take_profit_price": 422.49
         }
       },
-      "total_fees": 17.92,
-      "last_market_view": "全体的に軟調な調整局面。保有4銘柄は強気配列を維持しており、新規エントリーは見送りホールド継続。",
+      "total_fees": 20.62,
+      "last_market_view": "全体は薄商いでやや軟調だが、強気配列とMACD上昇転換を示す個別銘柄には押し目買いの優位性あり。",
       "last_model": "gemini-4-hydrogen"
     },
     "news_event": {
@@ -141,8 +151,8 @@
         }
       },
       "total_fees": 22.51,
-      "last_market_view": "市場全体が軟調な中、直近好材料と初動急騰を伴う銘柄がなく、既存保有を維持し現金待機。",
-      "last_model": "gemini-4-hydrogen"
+      "last_market_view": "主要銘柄は底堅く推移。MSTRはビットコイン連動で反発の兆しあり、AVGOはホールド継続。",
+      "last_model": "gemini-3.1-flash-lite"
     },
     "momentum": {
       "cash": 4362.825304437,
@@ -179,7 +189,7 @@
         }
       },
       "total_fees": 19.05,
-      "last_market_view": "全体的に上値が重く、調整局面。保有銘柄はトレンド維持を確認しつつ、損切りラインを厳守してホールド。",
+      "last_market_view": "全体的に上値が重く、主要銘柄も調整局面。無理な追撃は避け、既存ポジションの損切りラインを厳守して様子見。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "contrarian": {
@@ -207,14 +217,14 @@
         }
       },
       "total_fees": 8.5,
-      "last_market_view": "全体的に軟調だが、売られすぎ銘柄には底堅さも見られる。現状の保有株はシナリオ通りホールド。",
+      "last_market_view": "主要銘柄は小幅な調整が続くが、売られすぎた銘柄には買い戻しの動きが見られる。ホールドを継続し反発を待つ。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "sentiment": {
       "cash": 9862.581802674,
       "positions": {},
       "total_fees": 7.38,
-      "last_market_view": "市場全体が恐怖感に包まれており、主要銘柄も軒並み下落。リスクオフの地合いが強いため、無理なエントリーは避け現金比率を維持します。",
+      "last_market_view": "市場全体が恐怖感に包まれ、主要銘柄も下落基調。明確な反転シグナルが確認できないため、全額現金で待機する。",
       "last_model": "gemini-3.1-flash-lite"
     },
     "index": {
@@ -266,7 +276,7 @@
         }
       },
       "total_fees": 83.5,
-      "last_market_view": "ランダムに銘柄を入れ替え。",
+      "last_market_view": "ランダム判定：この時間は様子見。",
       "last_model": "rule"
     }
   }

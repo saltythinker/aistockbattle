@@ -60,3 +60,4 @@ date,agent,action,ticker,qty,price,pnl_pct,reason,market_view,model
 2026-12-31 13:30,momentum,SELL,AVGO,5.032,386.51,-2.62,5日騰落率マイナス転落と高値乖離拡大でモメンタム失速のため撤退。,全体的に軟調で出来高も乏しく新規買い好機なし。5日勢いが失速したAVGOのみ撤退。,gemini-4-hydrogen
 2026-12-31 14:27,random,SELL,MSTR,45.0925,63.04,-5.24,[自動逆指値損切り] -5.0%ライン到達,場中トリガー自動約定,auto_sl
 2026-12-31 14:32,random,BUY,TSLA,7.5845,387.85,,ランダム購入,ランダムに銘柄を入れ替え。,rule
+2026-12-31 15:23,technical,BUY,TSLA,4.573,391.19,,全SMA上抜けの強気配列でMACD上昇継続、日足・15分足RSI共に70未満で上値余地あり。,全体は薄商いでやや軟調だが、強気配列とMACD上昇転換を示す個別銘柄には押し目買いの優位性あり。,gemini-4-hydrogen
